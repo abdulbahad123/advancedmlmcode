@@ -1,0 +1,20 @@
+# Release archives (exceed GitHub 100 MB limit)
+Affiliate_Management_system.zip
+Affiliate_Management_system/
+
+# Local SQL dumps & sensitive files
+*.sql
+.env
+info.php
+
+# Runtime logs & cache (preserve directory placeholders)
+application/logs/log-*.php
+application/logs/*.json
+application/cache/*.json
+application/cache/*.version
+!application/logs/index.html
+!application/cache/index.html
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
