@@ -27,19 +27,24 @@ $base = rtrim((string) base_url(), '/');
      data-glass-sub-login="<?= htmlspecialchars(__('front.enter_your_credentials'), ENT_QUOTES, 'UTF-8') ?>"
      data-glass-sub-register="<?= htmlspecialchars(__('front.join_us_get_started'), ENT_QUOTES, 'UTF-8') ?>"
      data-glass-sub-forgot="<?= htmlspecialchars(__('front.will_send_reset_link'), ENT_QUOTES, 'UTF-8') ?>">
-	<div class="offcanvas-header glass-auth-offcanvas-header border-0 flex-column align-items-stretch pb-0">
-		<div class="d-flex align-items-start justify-content-between gap-2 w-100">
-			<div class="pe-2">
-				<?php if ($initial === 'register' && $show_register_nav): ?>
-					<h5 class="offcanvas-title fw-bold mb-1" id="glassAuthOffcanvasLabel"><?= __('front.create_account') ?></h5>
-					<p class="small mb-0 glass-auth-offcanvas-sub text-white-50" id="glassAuthOffcanvasSubtitle"><?= __('front.join_us_get_started') ?></p>
-				<?php else: ?>
-					<h5 class="offcanvas-title fw-bold mb-1" id="glassAuthOffcanvasLabel"><?= __('front.idx1_drawer_heading_login') ?></h5>
-					<p class="small mb-0 glass-auth-offcanvas-sub text-white-50" id="glassAuthOffcanvasSubtitle"><?= __('front.enter_your_credentials') ?></p>
-				<?php endif; ?>
+	<div class="offcanvas-header glass-auth-offcanvas-header border-0 flex-column align-items-stretch">
+		<div class="d-flex align-items-center justify-content-between gap-3 w-100">
+			<div class="d-flex align-items-center gap-3 pe-2">
+				<span class="ny-drawer-icon flex-shrink-0">
+					<i class="bi bi-shield-lock-fill"></i>
+				</span>
+				<div>
+					<?php if ($initial === 'register' && $show_register_nav): ?>
+						<h5 class="offcanvas-title fw-bold mb-1" id="glassAuthOffcanvasLabel"><?= __('front.create_account') ?></h5>
+						<p class="small mb-0 glass-auth-offcanvas-sub" id="glassAuthOffcanvasSubtitle"><?= __('front.join_us_get_started') ?></p>
+					<?php else: ?>
+						<h5 class="offcanvas-title fw-bold mb-1" id="glassAuthOffcanvasLabel"><?= __('front.idx1_drawer_heading_login') ?></h5>
+						<p class="small mb-0 glass-auth-offcanvas-sub" id="glassAuthOffcanvasSubtitle"><?= __('front.enter_your_credentials') ?></p>
+					<?php endif; ?>
+				</div>
 			</div>
 			<button type="button"
-			        class="btn-close flex-shrink-0 mt-1"
+			        class="btn-close ny-drawer-close flex-shrink-0"
 			        data-bs-dismiss="offcanvas"
 			        aria-label="<?= htmlspecialchars(__('front.close'), ENT_QUOTES, 'UTF-8') ?>"></button>
 		</div>

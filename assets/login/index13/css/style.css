@@ -445,6 +445,10 @@ body.glass-pro-body {
 .glass-input-group .form-control:not(:placeholder-shown) ~ label {
     color: var(--gp-primary-light) !important;
 }
+.glass-input-group > .form-control:focus ~ label::after,
+.glass-input-group > .form-control:not(:placeholder-shown) ~ label::after {
+    background: transparent !important;
+}
 
 /* Password Toggle */
 .toggle-password {
@@ -1154,33 +1158,61 @@ form.reg_form label.aff-check-label { display: block !important; }
 
 /* ── Offcanvas — dark glass style ── */
 .glass-auth-offcanvas {
-    width: 420px;
-    background: rgba(15, 18, 40, 0.97);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-left: 1px solid rgba(255,255,255,0.07);
+    width: min(460px, 100vw) !important;
+    z-index: 1085 !important;
+    background: linear-gradient(180deg, rgba(16, 19, 44, 0.98) 0%, rgba(11, 14, 34, 0.99) 100%);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border-left: 1px solid rgba(255,255,255,0.12);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.55);
     color: #fff;
 }
+body.glass-offcanvas-open .offcanvas-backdrop.show,
+.offcanvas-backdrop.show {
+    z-index: 1075 !important;
+}
 .glass-auth-offcanvas-header {
-    background: rgba(255,255,255,0.03);
-    border-bottom: 1px solid rgba(255,255,255,0.07);
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
     padding: 1.25rem 1.5rem;
 }
-.glass-auth-offcanvas .offcanvas-title { color: #fff; font-weight: 700; }
-.glass-auth-offcanvas-sub { color: rgba(255,255,255,0.55); font-size: 0.875rem; }
-.glass-auth-offcanvas .btn-close { filter: brightness(0) invert(1); opacity: 0.7; }
-.glass-nav-pills .nav-link { color: rgba(255,255,255,0.55); }
+.ny-drawer-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(16, 185, 129, 0.18));
+    border: 1px solid rgba(165, 180, 252, 0.3);
+    color: #c7d2fe;
+    font-size: 1.1rem;
+}
+.glass-auth-offcanvas .offcanvas-title { color: #fff; font-weight: 700; font-size: 1.15rem; }
+.glass-auth-offcanvas-sub { color: rgba(226,232,240,0.72) !important; font-size: 0.84rem; }
+.glass-auth-offcanvas .btn-close,
+.glass-auth-offcanvas .ny-drawer-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+    padding: 0.55rem;
+    border-radius: 999px;
+}
+.glass-auth-offcanvas .btn-close:hover { opacity: 1; }
+.glass-auth-offcanvas-body {
+    padding: 1.25rem 1.5rem 2rem;
+}
+.glass-nav-pills .nav-link { color: rgba(255,255,255,0.68); }
 .glass-nav-pills .nav-link.active {
     background: var(--aff-primary, #4f46e5);
     color: #fff;
 }
 .glass-auth-offcanvas .glass-input {
-    background: rgba(255,255,255,0.07);
-    border-color: rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.18);
     color: #fff;
 }
 .glass-auth-offcanvas .glass-input::placeholder {
-    color: rgba(255,255,255,0.35);
+    color: rgba(226,232,240,0.65);
 }
 .glass-auth-offcanvas a.glass-link {
     color: var(--gp-primary-light);
@@ -1204,27 +1236,179 @@ form.reg_form label.aff-check-label { display: block !important; }
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
 }
+.glass-auth-offcanvas .glass-auth-mode-tabs {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+}
 .glass-auth-offcanvas .glass-auth-mode-tabs .nav-link {
     border: none;
-    color: rgba(255,255,255,0.6);
-    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    color: rgba(226,232,240,0.78);
+    background: transparent;
+    font-weight: 600;
+    padding: 0.6rem 0.9rem;
 }
 .glass-auth-offcanvas .glass-auth-mode-tabs .nav-link.active {
     background: linear-gradient(135deg, var(--gp-primary), var(--gp-primary-dark));
     color: #fff;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.38);
 }
-.glass-auth-offcanvas .glass-register-container {
+.glass-auth-offcanvas .glass-register-container,
+#glassAuthOffcanvas .registration-form-container .reg_form {
     background: transparent;
-    padding-top: 0;
+    padding: 0.25rem 0 0 !important;
+}
+#glassAuthOffcanvas .glass-info-banner {
+    background: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(165, 180, 252, 0.24);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    color: #e0e7ff;
+    margin-bottom: 1rem !important;
+}
+#glassAuthOffcanvas .aff-reg-tabs-card {
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(255,255,255,0.14) !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+    margin-bottom: 1rem !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+#glassAuthOffcanvas .aff-reg-tabs {
+    gap: 4px;
 }
 #glassAuthOffcanvas .aff-reg-tabs .list-group-item {
-    color: rgba(255,255,255,0.88) !important;
-    background: rgba(255,255,255,0.06) !important;
-    border-color: rgba(255,255,255,0.12) !important;
+    flex: 1 1 0;
+    text-align: center;
+    border: 0 !important;
+    border-radius: 9px !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.55rem 0.75rem;
+    color: rgba(226,232,240,0.84) !important;
+    background: transparent !important;
 }
 #glassAuthOffcanvas .aff-reg-tabs .list-group-item.active {
     background: linear-gradient(135deg, var(--gp-primary), var(--gp-primary-dark)) !important;
     color: #fff !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+#glassAuthOffcanvas .registration-form-container .form-control,
+#glassAuthOffcanvas .registration-form-container .form-select,
+#glassAuthOffcanvas .registration-form-container .custom_input {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 11px !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #f8fafc !important;
+    min-height: 46px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.92rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+#glassAuthOffcanvas .registration-form-container .form-control::placeholder,
+#glassAuthOffcanvas .registration-form-container .custom_input::placeholder,
+#glassAuthOffcanvas .registration-form-container textarea::placeholder {
+    color: rgba(226, 232, 240, 0.74) !important;
+    -webkit-text-fill-color: rgba(226, 232, 240, 0.74) !important;
+    opacity: 1 !important;
+}
+#glassAuthOffcanvas .registration-form-container .form-control:focus,
+#glassAuthOffcanvas .registration-form-container .form-select:focus,
+#glassAuthOffcanvas .registration-form-container .custom_input:focus {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #818cf8 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28) !important;
+}
+#glassAuthOffcanvas .registration-form-container .input-group .form-control {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+#glassAuthOffcanvas .registration-form-container .input-group .btn,
+#glassAuthOffcanvas .registration-form-container .input-group .btn-outline-secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+    border-left: 0 !important;
+    border-top-right-radius: 11px !important;
+    border-bottom-right-radius: 11px !important;
+    color: rgba(226, 232, 240, 0.85) !important;
+    padding: 0 0.9rem;
+}
+#glassAuthOffcanvas .registration-form-container .input-group .btn:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #fff !important;
+}
+#glassAuthOffcanvas .reg-phone-field-wrap {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 11px !important;
+    padding: 0 !important;
+    overflow: visible;
+}
+#glassAuthOffcanvas .reg-phone-field-wrap .iti {
+    width: 100%;
+    display: block;
+}
+#glassAuthOffcanvas .reg-phone-field-wrap .form-control,
+#glassAuthOffcanvas .reg-phone-field-wrap .tel_input {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+}
+#glassAuthOffcanvas .iti--separate-dial-code .iti__selected-flag {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px 0 0 10px;
+    color: #f8fafc !important;
+}
+#glassAuthOffcanvas .iti__selected-dial-code {
+    color: #f8fafc !important;
+    font-weight: 600;
+}
+#glassAuthOffcanvas .iti__arrow {
+    border-top-color: rgba(226, 232, 240, 0.85) !important;
+}
+#glassAuthOffcanvas .iti__arrow--up {
+    border-top-color: transparent !important;
+    border-bottom-color: rgba(226, 232, 240, 0.85) !important;
+}
+#glassAuthOffcanvas .iti__country-list,
+#glassAuthOffcanvas .iti__country-list.bg-white,
+#glassAuthOffcanvas .iti__country-list.text-dark {
+    background-color: #131633 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55) !important;
+    z-index: 1095 !important;
+}
+#glassAuthOffcanvas .iti__country,
+#glassAuthOffcanvas .iti__country.text-dark {
+    color: #e2e8f0 !important;
+}
+#glassAuthOffcanvas .iti__country.iti__highlight {
+    background-color: rgba(99, 102, 241, 0.25) !important;
+}
+#glassAuthOffcanvas .iti__dial-code {
+    color: #94a3b8 !important;
+}
+#glassAuthOffcanvas .registration-form-container label,
+#glassAuthOffcanvas .aff-terms-check .form-check-label {
+    color: rgba(226, 232, 240, 0.86) !important;
+}
+#glassAuthOffcanvas .registration-form-container .form-control:-webkit-autofill,
+#glassAuthOffcanvas .registration-form-container .form-control:-webkit-autofill:hover,
+#glassAuthOffcanvas .registration-form-container .form-control:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f8fafc !important;
+    -webkit-box-shadow: 0 0 0 1000px #1e2246 inset !important;
+    caret-color: #f8fafc !important;
 }
 body.glass-offcanvas-open #aff-live-pulse-toast-host[data-aff-pulse-position="bottom-right"] {
     z-index: 1020 !important;
