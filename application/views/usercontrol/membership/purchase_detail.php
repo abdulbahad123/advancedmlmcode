@@ -21,7 +21,7 @@ $payment_details = json_decode($plan->payment_details);
                         <span class="fw-bold mship-card-title"><?= ($plan->plan ? $plan->plan->name : '') ?></span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center px-3">
-                        <span class="mship-card-subtitle"><i class="bi bi-currency-dollar me-2 text-primary"></i><?= __('user.price') ?></span>
+                        <span class="mship-card-subtitle"><i class="bi bi-currency-rupee me-2 text-primary"></i><?= __('user.price') ?></span>
                         <span class="fw-bold text-success"><?= c_format(($plan->plan ? $plan->plan->price : 0)) ?></span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center px-3">
@@ -159,7 +159,7 @@ $payment_details = json_decode($plan->payment_details);
                         </span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center px-3">
-                        <span class="mship-card-subtitle"><i class="bi bi-currency-dollar me-2 text-success"></i><?= __('user.price') ?></span>
+                        <span class="mship-card-subtitle"><i class="bi bi-currency-rupee me-2 text-success"></i><?= __('user.price') ?></span>
                         <span class="fw-bold text-success"><?= c_format(($plan->plan ? $plan->plan->price : 0)) ?></span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center px-3">

@@ -232,7 +232,7 @@
                   </div>
                   <h5 class="fw-bold mb-0">Currency Settings</h5>
                </div>
-               <p class="text-muted small mb-3">Every API endpoint that returns monetary values automatically includes the platform's currency settings. Use these to format amounts correctly in your app instead of hardcoding <code>$</code>.</p>
+               <p class="text-muted small mb-3">Every API endpoint that returns monetary values automatically includes the platform's currency settings. Use these to format amounts correctly in your app instead of hardcoding <code>₹</code>.</p>
                <div class="table-responsive">
                   <table class="table table-sm table-hover mb-0">
                      <thead class="table-light">
@@ -247,7 +247,7 @@
                         <tr>
                            <td><code>currency_symbol</code></td>
                            <td><code>string</code></td>
-                           <td><code>$</code></td>
+                           <td><code>₹</code></td>
                            <td>The default currency symbol from the platform settings</td>
                         </tr>
                         <tr>

@@ -125,7 +125,7 @@
       <div class="card-body">
         <div class="d-flex align-items-center mb-2">
           <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3">
-            <i class="fas fa-dollar-sign text-primary fs-4"></i>
+            <i class="fas fa-rupee-sign text-primary fs-4"></i>
           </div>
           <div class="flex-grow-1">
             <h6 class="text-muted mb-1 small text-uppercase"><?= __( 'admin.total_sale') ?></h6>
@@ -199,7 +199,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th><i class="fas fa-hashtag me-1"></i><?= __('admin.order_id') ?></th>
-                                <th><i class="fas fa-dollar-sign me-1"></i><?= __('admin.price') ?></th>
+                                <th><i class="fas fa-rupee-sign me-1"></i><?= __('admin.price') ?></th>
                                 <th class="text-center"><i class="fas fa-info-circle me-1"></i><?= __('admin.order_status') ?></th>
                                 <th><i class="fas fa-credit-card me-1"></i><?= __('admin.payment_method') ?></th>
                                 <th><i class="fas fa-globe me-1"></i><?= __('admin.ip') ?></th>

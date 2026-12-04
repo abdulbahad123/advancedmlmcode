@@ -495,7 +495,7 @@
 
 					<!-- Action Admin Commission fee -->
 					<div class="card intg-section-card single-action-integration">
-					    <div class="card-header"><i class="bi bi-currency-dollar me-2 text-primary"></i><?= __('admin.admin_commission_fee') ?></div>
+					    <div class="card-header"><i class="bi bi-currency-rupee me-2 text-primary"></i><?= __('admin.admin_commission_fee') ?></div>
 						    <div class="card-body">
 						        <div class="row">
 						            <div class="col-sm-6">
@@ -556,7 +556,7 @@
 				<div class="card intg-section-card">
 					<!--General Click Commission Settings-->
 						<div class="card-header">
-						    <i class="bi bi-currency-dollar me-2 text-primary"></i><?= __('admin.admin_commission_fee') ?>
+						    <i class="bi bi-currency-rupee me-2 text-primary"></i><?= __('admin.admin_commission_fee') ?>
 						</div>
 							  <div class="card-body">
 							    <div class="row">

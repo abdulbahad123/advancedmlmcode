@@ -110,7 +110,7 @@
                             <!-- Minimum Earning -->
                             <div class="col-md-6 mb-4">
                                 <label class="form-label fw-semibold">
-                                    <i class="bi bi-currency-dollar text-success me-1"></i>
+                                    <i class="bi bi-currency-rupee text-success me-1"></i>
                                     <?= __('admin.minimum_earning') ?>
                                     <span class="text-danger">*</span>
                                     <i class="bi bi-info-circle text-muted ms-1" 

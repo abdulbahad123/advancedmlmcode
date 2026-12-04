@@ -37,7 +37,7 @@
                                         </td>
                                         <td>
                                             <div class="input-group input-group-sm" style="max-width: 150px;">
-                                                <span class="input-group-text">$</span>
+                                                <span class="input-group-text">₹</span>
                                                 <input type="number" class="form-control funnel-price-input" 
                                                        value="<?= $product->funnel_price ?>" 
                                                        step="0.01" min="0"

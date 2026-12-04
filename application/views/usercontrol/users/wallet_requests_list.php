@@ -15,7 +15,7 @@
 									<th class="text-nowrap"><i class="fas fa-hashtag me-2"></i><?= __('user.id') ?></th>
 									<th class="text-nowrap"><i class="fas fa-calendar me-2"></i><?= __('user.date') ?></th>
 									<th class="text-nowrap text-center"><i class="fas fa-eye me-2"></i><?= __('user.transactions_ids') ?></th>
-									<th class="text-nowrap"><i class="fas fa-dollar-sign me-2"></i><?= __('user.total') ?></th>
+									<th class="text-nowrap"><i class="fas fa-rupee-sign me-2"></i><?= __('user.total') ?></th>
 									<th class="text-nowrap"><i class="fas fa-info-circle me-2"></i><?= __('user.status') ?></th>
 									<th class="text-nowrap text-end"><?= __('user.actions') ?></th>
 								</tr>

@@ -63,7 +63,7 @@
 										</div>
 										<div class="notification_on_pages reg_notis reg_fixed_notis">
 											<div class="alert alert-success d-flex align-items-center">
-												<i class="fas fa-dollar-sign me-2"></i>
+												<i class="fas fa-rupee-sign me-2"></i>
 												<span><?= __('admin.registration_comission_type_3_notif') ?></span>
 											</div>
 										</div>

@@ -301,7 +301,7 @@
 												<div class="card border-0 shadow-sm">
 													<div class="card-header bg-light border-0">
 														<h6 class="mb-0 fw-semibold">
-															<i class="fas fa-dollar-sign me-2"></i><?= __('admin.vendor_min_deposit') ?>
+															<i class="fas fa-rupee-sign me-2"></i><?= __('admin.vendor_min_deposit') ?>
 														</h6>
 													</div>
 													<div class="card-body">

@@ -68,7 +68,7 @@
                             <div class="card-body">
                                 <div class="d-flex align-items-center">
                                     <div class="icon-shape bg-success bg-opacity-10 text-success rounded-3 me-3">
-                                        <i class="bi bi-currency-dollar fs-4"></i>
+                                        <i class="bi bi-currency-rupee fs-4"></i>
                                     </div>
                                     <div>
                                         <h6 class="text-muted mb-1"><?= __('admin.total_earnings') ?></h6>

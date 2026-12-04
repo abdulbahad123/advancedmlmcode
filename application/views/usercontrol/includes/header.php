@@ -682,44 +682,6 @@
                             <i class="fas fa-sun"></i>
                         </button>
 
-                        <div class="dropdown">
-                            <button class="btn btn-sm btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown">
-                                <i class="fas <?= (isset($_SESSION['userCurrency']) && $_SESSION['userCurrency'] === 'USD') ? 'fa-dollar-sign' : 'fa-rupee-sign' ?>"></i>
-                                <span class="small"><?= isset($_SESSION['userCurrency']) ? $_SESSION['userCurrency'] : 'INR' ?></span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end shadow">
-                                <li><h6 class="dropdown-header"><i class="fas fa-coins me-2"></i><?= __('user.select_currency') ?></h6></li>
-                                <?php
-                                $currencies = $this->db->query("SELECT * FROM currency WHERE status=1")->result_array();
-                                $currency_icons = ['fa-dollar-sign text-success', 'fa-euro-sign text-primary', 'fa-pound-sign text-warning', 'fa-yen-sign text-danger', 'fa-bitcoin text-info'];
-                                foreach($currencies as $key => $curr): 
-                                    $icon_class = $currency_icons[$key % count($currency_icons)];
-                                ?>
-                                <li><a class="dropdown-item" href="<?= base_url('usercontrol/change_currency/'.$curr['code']) ?>">
-                                    <i class="fas <?= $icon_class ?> me-2"></i><?= $curr['code'] ?>
-                                </a></li>
-                                <?php endforeach; ?>
-                            </ul>
-            </div>
-
-                        <div class="dropdown">
-                            <button class="btn btn-sm btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown">
-                                <i class="fas fa-language"></i>
-                                <span class="small"><?= isset($_SESSION['userLangName']) ? $_SESSION['userLangName'] : __('user.language') ?></span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end shadow">
-                                <li><h6 class="dropdown-header"><i class="fas fa-globe me-2"></i><?= __('user.select_language') ?></h6></li>
-                                <?php 
-                                $languages = $this->db->query("SELECT * FROM language WHERE status=1")->result_array();
-                                foreach($languages as $lang_item): ?>
-                                <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?= base_url('usercontrol/change_language/'.$lang_item['id']) ?>">
-                                    <img src="<?= base_url($lang_item['flag']) ?>" alt="<?= $lang_item['name'] ?>" width="20" class="rounded-1 flex-shrink-0">
-                                    <?= $lang_item['name'] ?>
-                                </a></li>
-                                <?php endforeach; ?>
-                            </ul>
-            </div>
-
                         <div class="d-none">
                             <?= $CurrencyHtml ?>
                             <?= $LanguageHtml ?>
@@ -761,7 +723,7 @@
             $u_notif_types = [
                 ['icon' => 'fas fa-user-plus',   'color' => '#28c76f', 'bg' => 'rgba(40,199,111,0.12)'],
                 ['icon' => 'fas fa-shield-alt',  'color' => '#ff9f43', 'bg' => 'rgba(255,159,67,0.12)'],
-                ['icon' => 'fas fa-dollar-sign', 'color' => '#00cfe8', 'bg' => 'rgba(0,207,232,0.12)'],
+                ['icon' => 'fas fa-rupee-sign', 'color' => '#00cfe8', 'bg' => 'rgba(0,207,232,0.12)'],
                 ['icon' => 'fas fa-cog',         'color' => '#7367f0', 'bg' => 'rgba(115,103,240,0.12)'],
                 ['icon' => 'fas fa-sync-alt',    'color' => '#ea5455', 'bg' => 'rgba(234,84,85,0.12)'],
             ];

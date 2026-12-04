@@ -77,10 +77,10 @@
 							<div class="col-md-6">
 								<div class="mb-4">
 									<label class="form-label fw-bold">
-										<i class="fas fa-dollar-sign me-1 text-info"></i><?= __('user.product_msrp') ?>
+										<i class="fas fa-rupee-sign me-1 text-info"></i><?= __('user.product_msrp') ?>
 									</label>
 									<div class="input-group input-group-lg">
-										<span class="input-group-text">$</span>
+										<span class="input-group-text">₹</span>
 										<input placeholder="<?= __('user.product_msrp_placeholder') ?>" name="product_msrp" class="form-control" value="<?php echo $product['product_msrp']; ?>" type="number" step="0.01">
 									</div>
 									<small class="text-muted"><?= __('user.original_retail_price') ?></small>
@@ -93,7 +93,7 @@
 										<span class="text-danger">*</span>
 									</label>
 									<div class="input-group input-group-lg">
-										<span class="input-group-text">$</span>
+										<span class="input-group-text">₹</span>
 										<input placeholder="<?= __('user.enter_your_product_price') ?>" name="product_price" class="form-control" value="<?php echo $product['product_price']; ?>" type="number" step="0.01" required>
 									</div>
 									<small class="text-muted"><?= __('user.your_selling_price') ?></small>
@@ -203,10 +203,10 @@
 				
 				<div class="mb-4">
 					<label class="form-label fw-bold">
-						<i class="fas fa-dollar-sign me-1 text-danger"></i><?= __('user.product_sale_period_price') ?>
+						<i class="fas fa-rupee-sign me-1 text-danger"></i><?= __('user.product_sale_period_price') ?>
 					</label>
 					<div class="input-group input-group-lg">
-						<span class="input-group-text">$</span>
+						<span class="input-group-text">₹</span>
 						<input placeholder="<?= __('user.product_sale_period_price') ?>" name="product_sale_price" class="form-control" type="number" step="0.01" value="<?= $product['_meta_product_sale_price']; ?>">
 					</div>
 					<small class="text-muted"><?= __('user.special_price_during_sale_period') ?></small>

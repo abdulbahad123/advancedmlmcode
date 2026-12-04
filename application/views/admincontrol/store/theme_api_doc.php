@@ -598,7 +598,7 @@ pre.api-pre { background: #0f172a; color: #e2e8f0; border: 0; border-radius: .3r
                                     <table class="table table-sm table-bordered field-table mb-0">
                                         <thead class="table-light"><tr><th>Library</th><th>Global</th><th>Provides</th></tr></thead>
                                         <tbody>
-                                            <tr><td><code>jquery.min.js</code></td><td><code>$</code> / <code>jQuery</code></td><td>DOM manipulation, AJAX, events</td></tr>
+                                            <tr><td><code>jquery.min.js</code></td><td><code>₹</code> / <code>jQuery</code></td><td>DOM manipulation, AJAX, events</td></tr>
                                             <tr><td><code>bootstrap.bundle.min.js</code> <span class="badge bg-success ms-1">v5 + Popper</span></td><td><code>bootstrap</code></td><td>Modals, dropdowns, tooltips, tabs, offcanvas</td></tr>
                                         </tbody>
                                     </table>

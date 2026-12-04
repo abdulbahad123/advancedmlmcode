@@ -135,7 +135,7 @@
             <div class="row">
               <div class="col-sm-6">
                 <div class="card intg-section-card shadow-sm">
-                  <div class="card-header bg-light border-bottom"><h6 class="mb-0 fw-bold"><i class="bi bi-currency-dollar me-2"></i><?= __('admin.admin_sale_settings') ?></h6></div>
+                  <div class="card-header bg-light border-bottom"><h6 class="mb-0 fw-bold"><i class="bi bi-currency-rupee me-2"></i><?= __('admin.admin_sale_settings') ?></h6></div>
 
                   <div class="card-body">
                     <?php $readonly = $programs['sale_status'] ? '' : 'readonly'; ?>
@@ -216,7 +216,7 @@
             <div class="row">
               <div class="col-sm-6">
                 <div class="card intg-section-card shadow-sm">
-                  <div class="card-header bg-light border-bottom"><h6 class="mb-0 fw-bold"><i class="bi bi-currency-dollar me-2"></i><?= __('admin.sale_settings') ?></h6></div>
+                  <div class="card-header bg-light border-bottom"><h6 class="mb-0 fw-bold"><i class="bi bi-currency-rupee me-2"></i><?= __('admin.sale_settings') ?></h6></div>
 
                   <div class="card-body">
                     <div class="form-group">

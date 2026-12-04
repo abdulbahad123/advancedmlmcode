@@ -64,7 +64,7 @@
 					<tr>
 						<th><i class="fas fa-hashtag me-1"></i>#</th>
 						<th><i class="fas fa-receipt me-1"></i><?= __('user.order_id') ?></th>
-						<th><i class="fas fa-dollar-sign me-1"></i><?= __('user.total') ?></th>
+						<th><i class="fas fa-rupee-sign me-1"></i><?= __('user.total') ?></th>
 						<th><i class="fas fa-flag me-1"></i><?= __('user.country') ?></th>
 						<th><i class="fas fa-store me-1"></i><?= __('user.store') ?></th>
 						<th><i class="fas fa-info-circle me-1"></i><?= __('user.status') ?></th>

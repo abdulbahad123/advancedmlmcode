@@ -53,7 +53,7 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center mb-2">
                         <div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center me-3" style="width:45px;height:45px;">
-                            <i class="fas fa-dollar-sign text-success"></i>
+                            <i class="fas fa-rupee-sign text-success"></i>
                         </div>
                         <div>
                             <h3 class="mb-0 fw-bold"><?= $fun_c_format($s2s_totals['total_revenue']) ?></h3>

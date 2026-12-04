@@ -35,7 +35,7 @@
                                         </th>
                                         <th scope="col" class="sortTr <?= sort_order('wallet.amount') ?>">
                                             <a href="<?= sortable_link('ReportController/admin_transaction','wallet.amount') ?>" class="text-white text-decoration-none">
-                                                <i class="fas fa-dollar-sign me-1"></i><?= __('admin.commission') ?>
+                                                <i class="fas fa-rupee-sign me-1"></i><?= __('admin.commission') ?>
                                                 <?php if(sort_order('wallet.amount') == 'asc') echo '<i class="fas fa-sort-up ms-1"></i>'; elseif(sort_order('wallet.amount') == 'desc') echo '<i class="fas fa-sort-down ms-1"></i>'; ?>
                                             </a>
                                         </th>

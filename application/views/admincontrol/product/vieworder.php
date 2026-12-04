@@ -50,7 +50,7 @@
             <div class="col-md-3">
                 <div class="d-flex align-items-center">
                     <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
-                        <i class="bi bi-currency-dollar text-success fs-5"></i>
+                        <i class="bi bi-currency-rupee text-success fs-5"></i>
                     </div>
                     <div>
                         <div class="text-muted small"><?= __('admin.total_amount') ?></div>

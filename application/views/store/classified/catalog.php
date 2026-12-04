@@ -99,7 +99,7 @@
                         <div class="accordion-item border-0 mb-3">
                            <h2 class="accordion-header" id="headingPrice">
                               <button class="accordion-button bg-light fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
-                                 <i class="fas fa-dollar-sign me-2 text-warning"></i><?= __('store.price_range')?>
+                                 <i class="fas fa-rupee-sign me-2 text-warning"></i><?= __('store.price_range')?>
                               </button>
                            </h2>
                            <div id="collapseFour" class="accordion-collapse collapse show" aria-labelledby="headingPrice" data-bs-parent="#accordion">

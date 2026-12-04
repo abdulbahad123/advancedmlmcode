@@ -52,7 +52,7 @@
                     <div ng-show='plan.type == "paid"' class="row mb-4">
                         <div class="col-12 mb-3">
                             <h5 class="text-success fw-semibold border-bottom pb-2">
-                                <i class="fas fa-dollar-sign me-2"></i><?= __('admin.pricing') ?>
+                                <i class="fas fa-rupee-sign me-2"></i><?= __('admin.pricing') ?>
                             </h5>
                         </div>
                         <div class="col-md-4 mb-3">

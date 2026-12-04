@@ -331,7 +331,7 @@
 
 						<?php if($tool['_tool_type'] == 'program' && $tool['sale_status']) { ?>
 							<div class="intg-modal-card mb-2">
-								<div class="intg-modal-card-title"><i class="bi bi-currency-dollar"></i> <?= __('admin.sale_commisssion') ?></div>
+								<div class="intg-modal-card-title"><i class="bi bi-currency-rupee"></i> <?= __('admin.sale_commisssion') ?></div>
 								<div class="row g-2">
 									<div class="col-md-6">
 										<div class="intg-modal-stat">
@@ -405,7 +405,7 @@
 							<?php if($tool['_tool_type'] == 'program' && $tool['sale_status']) { ?>
 								<div class="col-md-6">
 									<div class="intg-modal-card">
-										<div class="intg-modal-card-title"><i class="bi bi-currency-dollar"></i> <?= __('admin.sale_commisssion') ?></div>
+										<div class="intg-modal-card-title"><i class="bi bi-currency-rupee"></i> <?= __('admin.sale_commisssion') ?></div>
 										<div class="d-flex justify-content-between mb-1"><span class="intg-modal-stat-label"><?= __('admin.admin_count') ?></span><span class="intg-modal-stat-value"><?= number_format((int)$tool['total_sale_count']) ?></span></div>
 										<div class="d-flex justify-content-between"><span class="intg-modal-stat-label"><?= __('admin.admin_amount') ?></span><span class="intg-modal-stat-value"><?= $tool['total_sale_amount'] ?></span></div>
 									</div>

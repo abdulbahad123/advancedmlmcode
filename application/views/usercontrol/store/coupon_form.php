@@ -77,7 +77,7 @@
 
                         <div class="mb-3">
                             <label class="form-label fw-semibold">
-                                <i class="fas fa-dollar-sign text-primary me-1"></i><?php echo __('admin.discount'); echo $coupon['type']=="F" ? ' ('.$_SESSION['userCurrency'].')' :' (%)';?>
+                                <i class="fas fa-rupee-sign text-primary me-1"></i><?php echo __('admin.discount'); echo $coupon['type']=="F" ? ' ('.$_SESSION['userCurrency'].')' :' (%)';?>
                             </label>
                             <input type="text" class="form-control" name="discount" value="<?= getDecimalNumberFormat($coupon['discount'],$_SESSION['userDecimalPlace']) ?>" placeholder="0.00">
                         </div>

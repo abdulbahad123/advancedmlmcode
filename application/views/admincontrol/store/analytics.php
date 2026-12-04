@@ -19,7 +19,7 @@
                             <h3 class="fw-bold mb-0"><?= number_format($today_revenue, 2) ?></h3>
                             <small class="text-muted"><?= $today_orders ?> <?= __('admin.orders') ?></small>
                         </div>
-                        <div class="rounded-3 bg-primary bg-opacity-10 p-3"><i class="fas fa-dollar-sign text-primary fa-lg"></i></div>
+                        <div class="rounded-3 bg-primary bg-opacity-10 p-3"><i class="fas fa-rupee-sign text-primary fa-lg"></i></div>
                     </div>
                 </div>
             </div>

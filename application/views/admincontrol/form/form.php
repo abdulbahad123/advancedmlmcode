@@ -301,7 +301,7 @@
                             <div class="card border-0 bg-light">
                                 <div class="card-header bg-transparent border-bottom pb-3">
                                     <h6 class="mb-0 fw-semibold text-success">
-                                        <i class="fas fa-dollar-sign me-2"></i><?= __('admin.form_sale_commission') ?>
+                                        <i class="fas fa-rupee-sign me-2"></i><?= __('admin.form_sale_commission') ?>
                                     </h6>
                                 </div>
                                 <div class="card-body">
@@ -418,7 +418,7 @@
                                                 <div class="col-md-6">
                                                     <label class="form-label fw-medium"><?= __('admin.amount') ?></label>
                                                     <div class="input-group">
-                                                        <span class="input-group-text">$</span>
+                                                        <span class="input-group-text">₹</span>
                                                         <input placeholder="<?= __('admin.admin_amount') ?>" name="form_click_commision_per" id="form_click_commision_value" class="form-control" value="<?php echo $form_click_commision_per; ?>" type="number" step="0.01">
                                                     </div>
                                                     <small class="text-muted"><?= __('admin.commission_per_clicks') ?></small>

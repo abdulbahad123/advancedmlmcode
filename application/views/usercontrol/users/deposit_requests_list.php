@@ -80,7 +80,7 @@
 						?>
 						<div class="mb-4">
 							<label class="form-label fw-bold fs-5">
-								<i class="fas fa-dollar-sign me-1 text-primary"></i><?= __('user.enter_amount_to_deposit') ?>
+								<i class="fas fa-rupee-sign me-1 text-primary"></i><?= __('user.enter_amount_to_deposit') ?>
 							</label>
 							<div class="input-group input-group-lg">
 								<span class="input-group-text bg-primary text-white fs-4">

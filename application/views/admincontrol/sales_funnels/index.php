@@ -64,7 +64,7 @@
                                                                     <div>
                                                                         <strong><?= $product->product_name ?></strong>
                                                                         <br>
-                                                                        <small class="text-muted">$<?= $product->product_price ?></small>
+                                                                        <small class="text-muted">₹<?= $product->product_price ?></small>
                                                                     </div>
                                                                     <i class="fas fa-plus-circle text-success"></i>
                                                                 </div>
@@ -188,7 +188,7 @@
                                                                         <div class="badge bg-primary me-2">1</div>
                                                                         <div>
                                                                             <strong><?= $frontend_product->product_name ?></strong><br>
-                                                                            <small class="text-muted">$<?= $frontend_product->product_price ?> (<?= $frontend_product->product_sku ?>)</small>
+                                                                            <small class="text-muted">₹<?= $frontend_product->product_price ?> (<?= $frontend_product->product_sku ?>)</small>
                                                                         </div>
                                                                     </div>
                                                                 </td>

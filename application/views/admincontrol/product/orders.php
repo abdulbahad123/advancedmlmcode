@@ -618,7 +618,7 @@ $(document).ready(function() {
                                 <div class="card bg-light">
                                     <div class="card-body">
                                         <h6 class="card-title text-success">
-                                            <i class="bi bi-currency-dollar me-1"></i><?= __('admin.amount') ?>
+                                            <i class="bi bi-currency-rupee me-1"></i><?= __('admin.amount') ?>
                                         </h6>
                                         <p class="card-text fw-semibold text-success">${amount}</p>
                                     </div>

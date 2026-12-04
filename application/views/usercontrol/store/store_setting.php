@@ -56,7 +56,7 @@
 			                                    </div>
 			                                    <div class="input-group input-group-lg">
 			                                        <span class="input-group-text bg-light">
-			                                            <i class="fas fa-dollar-sign me-1"></i><?= $CurrencySymbol ?>
+			                                            <i class="fas fa-rupee-sign me-1"></i><?= $CurrencySymbol ?>
 			                                        </span>
 			                                        <input name="affiliate_click_amount" class="form-control" value="<?php echo $setting['affiliate_click_amount']; ?>" type="text" placeholder='<?= __('user.amount') ?>'>
 			                                    </div>
@@ -86,7 +86,7 @@
 			                                        <?php if ($setting['affiliate_sale_commission_type'] == 'percentage'){ ?>
 			                                            <span class="input-group-text bg-light"><i class="fas fa-percentage me-1"></i>%</span>
 			                                        <?php } else { ?>
-			                                            <span class="input-group-text bg-light"><i class="fas fa-dollar-sign me-1"></i><?= $CurrencySymbol ?></span>
+			                                            <span class="input-group-text bg-light"><i class="fas fa-rupee-sign me-1"></i><?= $CurrencySymbol ?></span>
 			                                        <?php } ?>
 			                                        <input name="affiliate_commission_value" id="affiliate_commission_value" class="form-control" value="<?php echo $setting['affiliate_commission_value']; ?>" type="text" placeholder='<?= __('user.sale_commission') ?>'>
 			                                    </div>

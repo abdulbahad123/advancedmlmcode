@@ -253,7 +253,7 @@ $storelogowidthstr='';
 							{{#SelectedCurrency}}
 							<div class="dropdown">
 								<button class="btn btn-outline-success dropdown-toggle rounded-pill px-3" type="button" id="currencyDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select Currency">
-									<i class="fas fa-dollar-sign me-1" aria-hidden="true"></i>
+									<i class="fas fa-rupee-sign me-1" aria-hidden="true"></i>
 									<span class="d-none d-sm-inline">{{SelectedCurrency}}</span>
 								</button>
 								<ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3" aria-labelledby="currencyDropdown">
@@ -352,7 +352,7 @@ $storelogowidthstr='';
 							{{#SelectedCurrency}}
 							<div class="dropdown">
 								<button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" id="mobileCurrencyDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select Currency">
-									<i class="fas fa-dollar-sign" aria-hidden="true"></i>
+									<i class="fas fa-rupee-sign" aria-hidden="true"></i>
 								</button>
 								<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="mobileCurrencyDropdown">
 									{{#CurrencyHtml}}

@@ -84,7 +84,7 @@
                                         <?= __('admin.jump_level') ?>
                                     </th>
                                     <th class="fw-semibold">
-                                        <i class="bi bi-currency-dollar me-1"></i>
+                                        <i class="bi bi-currency-rupee me-1"></i>
                                         <?= __('admin.minimum_earning') ?>
                                     </th>
                                     <th class="fw-semibold text-center">

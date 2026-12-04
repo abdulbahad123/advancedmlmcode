@@ -96,7 +96,7 @@
 								<div class="card border-0 bg-light">
 									<div class="card-header bg-transparent border-0 pb-0">
 										<h6 class="mb-0 text-primary">
-											<i class="fas fa-dollar-sign me-2"></i><?= __('admin.amount_limits') ?>
+											<i class="fas fa-rupee-sign me-2"></i><?= __('admin.amount_limits') ?>
 										</h6>
 									</div>
 									<div class="card-body">

@@ -3,7 +3,7 @@ $topThree = array_slice($populer_users ?? [], 0, 3);
 $currentUserId = (int)($userdetails['id'] ?? 0);
 $myRank = null;
 foreach (($populer_users ?? []) as $idx => $u) {
-    if ((int)($u['id'] ?? 0) === $currentUserId) {
+    if ((int)($u['user_id'] ?? $u['id'] ?? 0) === $currentUserId) {
         $myRank = $idx + 1;
         break;
     }
@@ -98,7 +98,7 @@ foreach (($populer_users ?? []) as $idx => $u) {
             $paName = trim(($pu['firstname'] ?? '') . ' ' . ($pu['lastname'] ?? ''));
             if ($paName === '') $paName = $pu['username'] ?? 'Affiliate';
             $paAvatar = $products->getAvatar($pu['avatar'] ?? '');
-            $isMe = ((int)($pu['id'] ?? 0) === $currentUserId);
+            $isMe = ((int)($pu['user_id'] ?? $pu['id'] ?? 0) === $currentUserId);
         ?>
         <div class="col-md-4">
             <div class="card lb-podium-card shadow-sm h-100 <?= $pm['cls'] ?>">
@@ -168,7 +168,7 @@ foreach (($populer_users ?? []) as $idx => $u) {
                                 $paName = trim(($pu['firstname'] ?? '') . ' ' . ($pu['lastname'] ?? ''));
                                 if ($paName === '') $paName = $pu['username'] ?? 'Affiliate';
                                 $paAvatar = $products->getAvatar($pu['avatar'] ?? '');
-                                $isMe = ((int)($pu['id'] ?? 0) === $currentUserId);
+                                $isMe = ((int)($pu['user_id'] ?? $pu['id'] ?? 0) === $currentUserId);
                             ?>
                             <tr class="<?= $isMe ? 'lb-row-me' : '' ?>">
                                 <td class="ps-4">
@@ -213,3 +213,4 @@ foreach (($populer_users ?? []) as $idx => $u) {
         </div>
     </div>
 </div>
+

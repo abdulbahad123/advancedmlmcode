@@ -118,7 +118,7 @@
 											<th class="text-nowrap"><i class="fas fa-calendar me-2"></i><?= __('user.date') ?></th>
 											<th class="text-nowrap"><i class="fas fa-user me-2"></i><?= __('user.user') ?></th>
 											<th class="text-nowrap"><i class="fas fa-shopping-bag me-2"></i><?= __('user.order') ?></th>
-											<th class="text-nowrap"><i class="fas fa-dollar-sign me-2"></i><?= __('user.commission') ?></th>
+											<th class="text-nowrap"><i class="fas fa-rupee-sign me-2"></i><?= __('user.commission') ?></th>
 											<th class="text-nowrap"><i class="fas fa-tag me-2"></i><?= __('user.type') ?></th>
 											<th class="text-nowrap"><i class="fas fa-info-circle me-2"></i><?= __('user.status') ?></th>
 											<th></th>

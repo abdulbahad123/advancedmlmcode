@@ -863,7 +863,7 @@
 											</div>
 											<div>
 												<div class="input-group mt-2">
-													<div class="input-group-prepend"><span class="input-group-text">$</span></div>
+													<div class="input-group-prepend"><span class="input-group-text">₹</span></div>
 													<input name="admin_click_amount" class="form-control" value="<?php echo $seller->admin_click_amount; ?>" type="text" placeholder='<?= __('admin.amount') ?>'>
 												</div>
 											</div>
@@ -1048,7 +1048,7 @@
 									</div>
 									<div>
 										<div class="input-group mt-2">
-										  	<div class="input-group-prepend"><span class="input-group-text">$</span></div>
+										  	<div class="input-group-prepend"><span class="input-group-text">₹</span></div>
 											<input name="affiliate_click_amount" class="form-control" value="<?php echo $seller->affiliate_click_amount; ?>" type="text" placeholder='Amount'>
 										</div>
 									</div>
@@ -1184,7 +1184,7 @@
 									</div>
 									<div>
 										<div class="input-group mt-2">
-											<div class="input-group-prepend"><span class="input-group-text">$</span></div>
+											<div class="input-group-prepend"><span class="input-group-text">₹</span></div>
 											<input placeholder="<?= __('admin.commission_amount') ?>" name="product_click_commision_ppc" id="product_click_commision_ppc" class="form-control" value="<?php echo $product_click_commision_ppc; ?>" type="text">
 										</div>
 									</div>

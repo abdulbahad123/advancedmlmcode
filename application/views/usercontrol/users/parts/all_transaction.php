@@ -16,7 +16,7 @@
 				</th>
 				<th class="border-0 py-3 px-4 text-end">
 					<div class="d-flex align-items-center justify-content-end">
-						<i class="fas fa-dollar-sign me-2 text-muted"></i>
+						<i class="fas fa-rupee-sign me-2 text-muted"></i>
 						<span class="fw-semibold"><?= __('user.price') ?></span>
 					</div>
 				</th>

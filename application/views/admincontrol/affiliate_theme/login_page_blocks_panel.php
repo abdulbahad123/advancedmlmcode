@@ -56,7 +56,7 @@ $aff_feature_icon_picker_choices = [
 	['c' => 'bi-clock-history', 'lang' => 'block_features_icon_choice_clock'],
 	['c' => 'bi-globe2', 'lang' => 'block_features_icon_choice_globe'],
 	['c' => 'bi-lock-fill', 'lang' => 'block_features_icon_choice_lock'],
-	['c' => 'bi-currency-dollar', 'lang' => 'block_features_icon_choice_money'],
+	['c' => 'bi-currency-rupee', 'lang' => 'block_features_icon_choice_money'],
 	['c' => 'bi-chat-dots-fill', 'lang' => 'block_features_icon_choice_chat'],
 	['c' => 'bi-check-circle-fill', 'lang' => 'block_features_icon_choice_check'],
 ];

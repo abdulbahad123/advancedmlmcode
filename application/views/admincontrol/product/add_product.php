@@ -91,7 +91,7 @@ $userdetails=$db->userdetails();
 			</div>
 			<div class="form-group mb-3">
 				<label class="col-form-label fw-semibold">
-					<i class="bi bi-currency-dollar me-2"></i><?= __('admin.product_price') ?>
+					<i class="bi bi-currency-rupee me-2"></i><?= __('admin.product_price') ?>
 				</label>
 				<div>
 					<div class="input-group">

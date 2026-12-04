@@ -182,7 +182,7 @@
                   <div class="card border-0 bg-light h-100 shadow-sm">
                     <div class="card-body text-center p-3">
                       <div class="mb-3">
-                        <i class="bi bi-currency-dollar fs-1 text-primary"></i>
+                        <i class="bi bi-currency-rupee fs-1 text-primary"></i>
                       </div>
                       <h6 class="card-title mb-2"><?= __( 'admin.currency') ?></h6>
                       <p class="card-text text-muted small mb-3"><?= __('admin.currency_management') ?></p>

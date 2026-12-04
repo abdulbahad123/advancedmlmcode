@@ -385,7 +385,7 @@ if (isset($userdetails['is_vendor']) && $userdetails['is_vendor'] == 1) {
                 <div class="d-flex align-items-center">
                     <div class="flex-shrink-0">
                         <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                            <i class="bi bi-currency-dollar text-success fs-4"></i>
+                            <i class="bi bi-currency-rupee text-success fs-4"></i>
                         </div>
                     </div>
                     <div class="flex-grow-1 ms-3">
