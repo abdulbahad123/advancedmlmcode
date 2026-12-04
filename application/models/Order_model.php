@@ -144,6 +144,9 @@ class Order_model extends MY_Model{
             
             $this->Mail_model->send_commition_mail($order_id, true);
 
+            $this->load->model('Milestone_model');
+            $this->Milestone_model->evaluatePurchaseMilestonesForOrder((int)$order_id);
+
             
 
             $order_info = $this->getOrder($order_id, 'store');

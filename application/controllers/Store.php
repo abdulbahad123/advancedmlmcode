@@ -2494,6 +2494,11 @@ public function ajax_login(){
                     $this->IntegrationModel->addLogBatch($logsData);
 				}
 
+				if((int)$status == 1) {
+					$this->load->model('Milestone_model');
+					$this->Milestone_model->evaluatePurchaseMilestonesForOrder((int)$order_id);
+				}
+
 
 				if(!empty($logsData)) {
 					$this->IntegrationModel->addLogBatch($logsData);

@@ -421,6 +421,12 @@
                                                     <span><?= __('admin.nav_rewards') ?></span>
                                                 </a>
                                                 <?php endif; ?>
+                                                <?php if(can_admin('marketing')): ?>
+                                                <a href="<?= base_url('admincontrol/milestones') ?>" class="mobile-nav-subitem">
+                                                    <i class="fas fa-trophy"></i>
+                                                    <span>Milestones &amp; Rewards</span>
+                                                </a>
+                                                <?php endif; ?>
                                                 <?php if(can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>
                                                 <a href="<?= base_url('admincontrol/saas_setting') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-building"></i>
@@ -732,6 +738,12 @@
                                 <?php if(can_admin('marketing') && $sidebar_data['award_level_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/award_level') ?>">
                                     <i class="fas fa-award"></i> <?= __('admin.nav_rewards') ?>
+                                </a>
+                                <?php endif; ?>
+
+                                <?php if(can_admin('marketing')): ?>
+                                <a class="dropdown-item" href="<?= base_url('admincontrol/milestones') ?>">
+                                    <i class="fas fa-trophy"></i> Milestones &amp; Rewards
                                 </a>
                                 <?php endif; ?>
 
