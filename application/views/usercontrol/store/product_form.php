@@ -99,10 +99,10 @@
 								<div class="row mb-4">
 									<div class="col-md-6">
 										<label class="form-label fw-semibold">
-											<i class="fas fa-dollar-sign me-1"></i><?= __('user.product_sale_price') ?>
+											<i class="fas fa-rupee-sign me-1"></i><?= __('user.product_sale_price') ?>
 										</label>
 										<div class="input-group">
-											<span class="input-group-text">$</span>
+											<span class="input-group-text"><?= htmlspecialchars($CurrencySymbol ?? '₹') ?></span>
 											<input placeholder="MSRP" 
 												   name="product_msrp" 
 												   class="form-control" 
@@ -119,7 +119,7 @@
 											<i class="fas fa-money-bill-wave me-1"></i><?= __('user.product_price') ?>
 										</label>
 										<div class="input-group">
-											<span class="input-group-text">$</span>
+											<span class="input-group-text"><?= htmlspecialchars($CurrencySymbol ?? '₹') ?></span>
 											<input placeholder="<?= __('user.enter_your_product_price') ?>" 
 												   name="product_price" 
 												   class="form-control" 

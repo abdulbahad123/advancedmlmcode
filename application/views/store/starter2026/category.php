@@ -367,6 +367,9 @@ $(document).ready(function() {
 function load_Product(search, postData) {
     postData = postData || {};
     var data = postData;
+    if (typeof data.category_slug === 'undefined') {
+        data.category_slug = '<?= (isset($category['slug'])) ? addslashes($category['slug']) : ""; ?>';
+    }
     data.search = search;
     data.order_by = $('#sort-by').val();
     data.min_price = $('input[name="min-value"]').val();
@@ -418,7 +421,7 @@ function load_Product(search, postData) {
                     $('.see-more').show();
                 }
 
-                if(res.category.total_count) {
+                if(typeof res.category.total_count !== 'undefined') {
                     $('#total-count').text(res.category.total_count);
                 }
 
@@ -444,13 +447,14 @@ $(document).ready(function() {
     });
     var rangeSlider = document.getElementById('slider-range');
     if (rangeSlider && typeof wNumb !== 'undefined' && typeof noUiSlider !== 'undefined') {
+        var currencySymbol = $('a[data-currency-symbol]').data('currency-symbol') || '₹';
         var moneyFormat = wNumb({
             decimals: 0,
             thousand: ',',
-            prefix: $('a[data-currency-symbol]').data('currency-symbol'),
+            prefix: currencySymbol,
             edit: function(value){
-                if(value == "$10,000") {
-                    return "$10,000 +";
+                if(value == currencySymbol + "10,000") {
+                    return currencySymbol + "10,000 +";
                 } else {
                     return value;
                 }
@@ -471,8 +475,11 @@ $(document).ready(function() {
         rangeSlider.noUiSlider.on('update', function(values, handle) {
             document.getElementById('slider-range-value1').innerHTML = values[0];
             document.getElementById('slider-range-value2').innerHTML = values[1];
-            $('input[name="min-value"]').val(moneyFormat.from(values[0]));
-            $('input[name="max-value"]').val(moneyFormat.from(values[1]));
+            var rawValues = rangeSlider.noUiSlider.get(true);
+            var minVal = Math.round(parseFloat(rawValues[0]));
+            var maxVal = Math.round(parseFloat(rawValues[1]));
+            $('input[name="min-value"]').val(isNaN(minVal) ? 0 : minVal);
+            $('input[name="max-value"]').val(isNaN(maxVal) ? 10000 : maxVal);
         });
     }
 });

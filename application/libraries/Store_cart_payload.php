@@ -1550,9 +1550,12 @@ class Store_cart_payload {
 			if(isset($postData['category_slug']) && !empty($postData['category_slug'])){
 				$categorySlug = $postData['category_slug'];
 				$categoryInfo = $this->CI->Product_model->categoryInfo($categorySlug);
-				$categoryId = $categoryInfo[0]->id;
-				if($categoryId!="")
-				$sql .= " AND pc.category_id =" . $categoryId;
+				if(!empty($categoryInfo) && isset($categoryInfo[0]->id)) {
+					$categoryId = (int)$categoryInfo[0]->id;
+					if($categoryId > 0) {
+						$sql .= " AND pc.category_id =" . $categoryId;
+					}
+				}
 			}
 			 
 
@@ -1712,7 +1715,7 @@ class Store_cart_payload {
 					break;
 					case 'category':
 					$category_sql = $sql;
-					if($postData['category_slug']){
+					if(!empty($postData['category_slug'])){
 						$category = $this->CI->db->query("SELECT * FROM categories WHERE slug = ". $this->CI->db->escape($postData['category_slug']))->row_array();
 						if(is_array($category) && isset($category['id'])){
 							$category_sql .= " AND pc.category_id = ". $category['id'];
@@ -1747,8 +1750,8 @@ class Store_cart_payload {
 						$category_sql .= " AND p.product_avg_rating = ".$postData['product_avg_rating'];
 					}
 
-				$_max_price = isset($postData['max_price']) && $postData['max_price'] !== '' ? (float)$postData['max_price'] : 10000;
-				$_min_price = isset($postData['min_price']) && $postData['min_price'] !== '' ? (float)$postData['min_price'] : 0;
+				$_max_price = (isset($postData['max_price']) && $postData['max_price'] !== '' && is_numeric($postData['max_price'])) ? (float)$postData['max_price'] : 10000;
+				$_min_price = (isset($postData['min_price']) && $postData['min_price'] !== '' && is_numeric($postData['min_price'])) ? (float)$postData['min_price'] : 0;
 
 				if ($_max_price < 10000) {
 					$category_sql .= " AND p.product_price <= " . $_max_price;
