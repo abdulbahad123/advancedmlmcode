@@ -61,6 +61,18 @@ if ( ! function_exists('c_format')){
 	}
 
 	function wallet_type($value, $flag=null){
+		if(isset($value['type']) && $value['type'] == 'milestone_bonus'){
+			$isPurchase = (isset($value['dis_type']) && $value['dis_type'] === 'referral_purchase_count')
+				|| (isset($value['comment']) && stripos($value['comment'], 'purchased ') !== false);
+			if($flag == 'code' || $flag == 'text'){
+				return $isPurchase ? 'Product Orders Milestone' : 'Referred Affiliates Milestone';
+			}
+			if($isPurchase){
+				return '<span class="badge rounded-pill" style="background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;font-weight:600;padding:5px 11px;font-size:.75rem;"><i class="fas fa-box-open me-1"></i>Product Orders Milestone</span>';
+			}
+			return '<span class="badge rounded-pill" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:600;padding:5px 11px;font-size:.75rem;"><i class="fas fa-users me-1"></i>Referred Affiliates Milestone</span>';
+		}
+
 		if($value['user_id'] == 1 && $value['type'] == 'vendor_sale_commission'){
 			$value['type'] = "admin_sale_commission";
 		}

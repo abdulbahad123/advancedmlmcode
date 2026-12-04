@@ -76,21 +76,25 @@ $logo = !empty($setting['admin-side-logo']) && (strpos($setting['admin-side-logo
                 </div>
                 <p class="admin-login-subtitle"><?= __('admin.admin_login_subtitle') ?></p>
                 <form class="form-login">
-                                    <div class="form-group position-relative mb-3">
+                                    <div class="form-group mb-3">
                                         <input name="type" type="hidden" value="admin"/>
-                                        <input type="text" id="username-field" class="form-control form-control-lg ps-5" placeholder="<?= __('admin.username') ?>" name="username" required autocomplete="username">
-                                        <i class="bi bi-person position-absolute top-50 start-0 translate-middle-y text-muted ps-3"></i>
-                                        <div class="form-text text-muted small">
+                                        <div class="position-relative">
+                                            <i class="bi bi-person position-absolute top-50 start-0 translate-middle-y text-muted ms-3" style="z-index:5;pointer-events:none;"></i>
+                                            <input type="text" id="username-field" class="form-control form-control-lg ps-5" placeholder="<?= __('admin.username') ?>" name="username" required autocomplete="username" style="border-radius:12px;">
+                                        </div>
+                                        <div class="form-text text-muted small mt-1">
                                             <i class="bi bi-info-circle me-1"></i>
                                             <?= __('admin.username_hint') ?>
                                         </div>
                                     </div>
 
-                                    <div class="form-group position-relative mb-3">
-                                        <input type="password" id="password-field" class="form-control form-control-lg ps-5 pe-5" placeholder="<?= __('admin.password') ?>" name="password" required autocomplete="current-password">
-                                        <i class="bi bi-lock position-absolute top-50 start-0 translate-middle-y text-muted ps-3"></i>
-                                        <i id="toggle-password" class="bi bi-eye-fill position-absolute top-50 end-0 translate-middle-y text-muted pe-3 admin-login-toggle-pwd" title="<?= __('admin.show_hide_password') ?>"></i>
-                                        <div class="form-text text-muted small">
+                                    <div class="form-group mb-3">
+                                        <div class="position-relative">
+                                            <i class="bi bi-lock position-absolute top-50 start-0 translate-middle-y text-muted ms-3" style="z-index:5;pointer-events:none;"></i>
+                                            <input type="password" id="password-field" class="form-control form-control-lg ps-5 pe-5" placeholder="<?= __('admin.password') ?>" name="password" required autocomplete="current-password" style="border-radius:12px;">
+                                            <i id="toggle-password" class="bi bi-eye-fill position-absolute top-50 end-0 translate-middle-y text-muted me-3 admin-login-toggle-pwd" style="z-index:5;cursor:pointer;" title="<?= __('admin.show_hide_password') ?>"></i>
+                                        </div>
+                                        <div class="form-text text-muted small mt-1">
                                             <i class="bi bi-shield-check me-1"></i>
                                             <?= __('admin.password_hint') ?>
                                         </div>

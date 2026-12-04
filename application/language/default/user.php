@@ -5509,3 +5509,5 @@ $lang['disable_membership_module'] = 'Disable Membership Module';
 $lang['disable_membership_module_confirm'] = 'This will turn off the Membership module immediately so it stops being shown to your users. You can re-enable it any time from Membership > Settings (no data is deleted). Continue?';
 
 $lang['membership_module_disabled'] = 'Membership module has been disabled. You can re-enable it from Membership > Settings whenever you upgrade your license.';
+
+$lang['milestone_bonus'] = 'Milestone Bonus';

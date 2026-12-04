@@ -954,6 +954,22 @@ public function change_currency($currency_code = null){
 	}
 
 
+	public function leaderboard(){
+		$userdetails = $this->userdetails();
+		if(empty($userdetails)){ redirect('/login'); }
+
+		$hcurrency = $this->Product_model->getSettings('site', 'hide_currency_from');
+		$data['hcurrency'] = (isset($hcurrency['hide_currency_from']) && str_contains($hcurrency['hide_currency_from'], 'user'));
+		$data['fun_c_format'] = $data['hcurrency'] ? 'c_format_nosym' : 'c_format';
+
+		$data['title'] = __('user.leaderboard') ?: 'Leaderboard';
+		$data['userdetails'] = $userdetails;
+		$data['products'] = $this->Product_model;
+		$data['populer_users'] = $this->Product_model->getPopulerUsers(array("limit" => 25));
+
+		$this->view($data, 'leaderboard/index', 'usercontrol');
+	}
+
 	public function dashboard(){
 		$userdetails = $this->userdetails();
 

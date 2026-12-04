@@ -967,6 +967,11 @@
                                         <span><?= __('user.analytics') ?></span>
                                     </a>
 
+                                    <a href="<?= base_url('usercontrol/leaderboard') ?>" class="mobile-nav-item">
+                                        <i class="fas fa-trophy"></i>
+                                        <span><?= __('user.leaderboard') ?: 'Leaderboard' ?></span>
+                                    </a>
+
                                     <!-- Business Section -->
                                     <div class="mobile-nav-section">
                                         <button class="mobile-nav-section-header" type="button" data-bs-toggle="collapse" data-bs-target="#mobileBusinessCollapse" aria-expanded="false" aria-controls="mobileBusinessCollapse">
@@ -1265,6 +1270,12 @@
                                 <i class="fas fa-chart-line me-2"></i><?= __('user.analytics') ?>
                             </a>
                 </li>
+
+                        <li class="nav-item">
+                            <a href="<?= base_url('usercontrol/leaderboard') ?>" class="nav-link text-white px-3 py-2 rounded">
+                                <i class="fas fa-trophy me-2"></i><?= __('user.leaderboard') ?: 'Leaderboard' ?>
+                            </a>
+                        </li>
 
                 <li class="nav-item dropdown">
                             <a href="#" class="nav-link text-white px-3 py-2 rounded dropdown-toggle" data-bs-toggle="dropdown">

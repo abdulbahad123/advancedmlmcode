@@ -507,76 +507,8 @@ else                 $greeting = __('user.good_evening');
     <?php endif; ?>
 
     <!-- ══════════════════════════════════════════════
-         ROW 5 — TOP AFFILIATES LEADERBOARD
-    ══════════════════════════════════════════════ -->
-    <?php
-    $_show_top_aff = false;
-    if (isset($userdashboard_settings['top_affiliate'])) {
-        $_show_top_aff = ((int)($userdashboard_settings['top_affiliate']['setting_value'] ?? 0) === 1);
-    }
-    if ($_show_top_aff && !empty($populer_users)):
-    ?>
-    <div class="col-12">
-      <div class="v15-chart-card">
-        <div class="v15-section-hdr">
-          <h6><i class="fas fa-trophy text-warning me-2"></i><?= __('user.top_affiliates') ?></h6>
-          <span class="badge rounded-pill bg-warning text-dark small"><?= __('user.leaderboard') ?></span>
-        </div>
-        <div class="table-responsive px-3 pb-3">
-          <table class="table table-hover align-middle mb-0">
-            <thead>
-              <tr style="font-size:.72rem; text-transform:uppercase; letter-spacing:.5px" class="text-muted">
-                <th class="border-0 ps-2" style="width:44px">#</th>
-                <th class="border-0"><?= __('user.affiliate') ?></th>
-                <th class="border-0 d-none d-md-table-cell"><?= __('user.country') ?></th>
-                <th class="border-0 text-end"><?= __('user.earnings') ?></th>
-                <th class="border-0 text-end d-none d-sm-table-cell"><?= __('user.conversions') ?></th>
-                <th class="border-0 text-end d-none d-sm-table-cell"><?= __('user.clicks') ?></th>
-              </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($populer_users as $paIdx => $pu):
-              $paPos    = $paIdx + 1;
-              $paName   = trim(($pu['firstname'] ?? '') . ' ' . ($pu['lastname'] ?? ''));
-              if ($paName === '') $paName = __('user.affiliate');
-              $paAvatar = $products->getAvatar($pu['avatar'] ?? '');
-              $paMedal  = ['', 'text-warning', 'text-secondary', 'text-danger'];
-            ?>
-            <tr>
-              <td class="ps-2">
-                <?php if ($paPos <= 3): ?>
-                <span class="fw-bold <?= $paMedal[$paPos] ?>" style="font-size:1rem"><i class="fas fa-medal"></i></span>
-                <?php else: ?>
-                <span class="text-muted fw-semibold" style="font-size:.8rem">#<?= $paPos ?></span>
-                <?php endif; ?>
-              </td>
-              <td>
-                <div class="d-flex align-items-center gap-2">
-                  <img src="<?= $paAvatar ?>" alt="" class="rounded-circle flex-shrink-0"
-                       style="width:32px; height:32px; object-fit:cover">
-                  <span class="fw-semibold" style="font-size:.85rem"><?= htmlspecialchars($paName) ?></span>
-                </div>
-              </td>
-              <td class="d-none d-md-table-cell text-muted" style="font-size:.8rem">
-                <?php if (!empty($pu['country_code'])): ?>
-                <span class="badge rounded-pill bg-light text-dark me-1"><?= htmlspecialchars($pu['country_code']) ?></span>
-                <?php endif; ?>
-                <?= htmlspecialchars($pu['country_name'] ?? '') ?>
-              </td>
-              <td class="text-end fw-bold text-primary" style="font-size:.85rem"><?= $fun_c_format($pu['amount'] ?? 0) ?></td>
-              <td class="text-end text-muted d-none d-sm-table-cell" style="font-size:.8rem"><?= number_format((int)($pu['total_conversions'] ?? 0)) ?></td>
-              <td class="text-end text-muted d-none d-sm-table-cell" style="font-size:.8rem"><?= number_format((int)($pu['total_clicks'] ?? 0)) ?></td>
-            </tr>
-            <?php endforeach; ?>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <?php endif; ?>
-
     <!-- ══════════════════════════════════════════════
-         ROW 6 — AFFILIATE LINKS (unchanged)
+         ROW 5 — AFFILIATE LINKS (unchanged)
     ══════════════════════════════════════════════ -->
     <div class="col-12">
       <div class="card border-0 shadow-sm rounded-4">
@@ -724,6 +656,7 @@ else                 $greeting = __('user.good_evening');
               'admin_transaction'             => ['icon' => 'fa-user-shield',       'bg' => '#f8fafc', 'color' => '#475569'],
               'membership_plan_bonus'         => ['icon' => 'fa-crown',             'bg' => '#fefce8', 'color' => '#d97706'],
               'award_level_comission'         => ['icon' => 'fa-trophy',            'bg' => '#fef9c3', 'color' => '#ca8a04'],
+              'milestone_bonus'               => ['icon' => 'fa-trophy',            'bg' => '#eef2ff', 'color' => '#4f46e5'],
           ];
           $status_cfg = [
               'accept'  => ['label' => __('user.paid'),    'bg' => '#dcfce7', 'color' => '#15803d'],
@@ -736,7 +669,22 @@ else                 $greeting = __('user.good_evening');
             <?php foreach ($recent_wallet as $row):
               $meta   = $wallet_type_meta[$row['type']] ?? ['icon' => 'fa-coins', 'bg' => '#f8fafc', 'color' => '#64748b'];
               $sc     = $status_cfg[$row['status']] ?? ['label' => ucfirst($row['status']), 'bg' => '#f1f5f9', 'color' => '#475569'];
-              $label  = __('user.' . $row['type']) ?: ucwords(str_replace('_', ' ', $row['type']));
+              $milestoneBadge = null;
+              if ($row['type'] === 'milestone_bonus') {
+                  $isPurchaseMilestone = (($row['dis_type'] ?? '') === 'referral_purchase_count')
+                      || stripos((string)($row['comment'] ?? ''), 'purchased ') !== false;
+                  if ($isPurchaseMilestone) {
+                      $label = 'Product Orders Milestone';
+                      $meta = ['icon' => 'fa-box-open', 'bg' => '#eef2ff', 'color' => '#4f46e5'];
+                      $milestoneBadge = ['label' => 'Product Goal', 'bg' => '#e0e7ff', 'color' => '#3730a3'];
+                  } else {
+                      $label = 'Referred Affiliates Milestone';
+                      $meta = ['icon' => 'fa-users', 'bg' => '#ecfdf5', 'color' => '#059669'];
+                      $milestoneBadge = ['label' => 'Affiliate Goal', 'bg' => '#d1fae5', 'color' => '#065f46'];
+                  }
+              } else {
+                  $label  = __('user.' . $row['type']) ?: ucwords(str_replace('_', ' ', $row['type']));
+              }
               $ago    = _v15_time_ago($row['created_at']);
             ?>
             <div class="v15-activity-item">
@@ -747,6 +695,9 @@ else                 $greeting = __('user.good_evening');
                 <div class="fw-semibold text-dark" style="font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis"><?= htmlspecialchars($label) ?></div>
                 <div class="d-flex align-items-center gap-2 mt-1">
                   <span class="badge rounded-pill" style="background:<?= $sc['bg'] ?>; color:<?= $sc['color'] ?>; font-size:.65rem; padding:2px 8px"><?= $sc['label'] ?></span>
+                  <?php if ($milestoneBadge): ?>
+                    <span class="badge rounded-pill" style="background:<?= $milestoneBadge['bg'] ?>; color:<?= $milestoneBadge['color'] ?>; font-size:.65rem; padding:2px 8px"><?= $milestoneBadge['label'] ?></span>
+                  <?php endif; ?>
                   <span class="text-muted" style="font-size:.72rem"><?= $ago ?></span>
                 </div>
               </div>

@@ -16223,3 +16223,5 @@ $lang['test_gateway_phone_placeholder'] = 'Enter your phone number';
 $lang['test_gateway_account_label'] = 'Account Number';
 $lang['test_gateway_account_placeholder'] = 'Enter your account number';
 $lang['test_gateway_account_help'] = 'Optional: Your payment account number';
+
+$lang['milestone_bonus'] = 'Milestone Bonus';

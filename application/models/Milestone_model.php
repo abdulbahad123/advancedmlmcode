@@ -262,7 +262,7 @@ class Milestone_model extends CI_Model {
             'amount'         => (float)$rule['bonus_amount'],
             'comment'        => $comment,
             'type'           => 'milestone_bonus',
-            'dis_type'       => '',
+            'dis_type'       => (string)$rule['rule_type'],
             'comm_from'      => 'mlm',
             'reference_id'   => (int)$rule['id'],
             'reference_id_2' => (int)$relatedUserId,
