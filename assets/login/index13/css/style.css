@@ -676,8 +676,8 @@ body.glass-pro-body {
 }
 
 .glass-footer-link {
-    color: rgba(255,255,255,0.6) !important;
-    font-size: 0.82rem;
+    color: rgba(241,245,249,0.85) !important;
+    font-size: 0.88rem;
     font-weight: 600;
     transition: all 0.3s ease;
     text-decoration: none;
@@ -695,8 +695,9 @@ body.glass-pro-body {
 }
 
 .glass-footer-text {
-    color: rgba(255,255,255,0.4);
-    font-size: 0.78rem;
+    color: rgba(241,245,249,0.82);
+    font-size: 0.88rem;
+    font-weight: 500;
 }
 
 .glass-footer .navbar-toggler {
@@ -1667,4 +1668,226 @@ body.glass-offcanvas-open #aff-live-pulse-toast-host[data-aff-pulse-position="bo
 .ny-page-prose .text-muted,
 .ny-page-prose .text-secondary {
     color: rgba(203, 213, 225, 0.78) !important;
+}
+
+/* === Landing Page Ecommerce Showcase === */
+.ny-landing-ecom {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+}
+.ny-ecom-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+@media (max-width: 991.98px) {
+    .ny-ecom-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 479.98px) {
+    .ny-ecom-cat-grid { grid-template-columns: 1fr; }
+}
+.ny-ecom-cat-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ny-ecom-cat-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(165, 180, 252, 0.45);
+}
+.ny-ecom-cat-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+.ny-ecom-cat-sub {
+    font-size: 0.78rem;
+    color: rgba(203, 213, 225, 0.8);
+}
+.ny-ecom-showcase-box {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1.35rem;
+    padding: 1.35rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+.ny-scroll-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.ny-scroll-btn:hover {
+    background: rgba(99, 102, 241, 0.45);
+    transform: translateY(-1px);
+}
+.ny-prod-marquee-wrap {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 4px;
+}
+.ny-prod-marquee-wrap::-webkit-scrollbar { display: none; }
+.ny-prod-track {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+}
+.ny-prod-card {
+    width: 262px;
+    flex: 0 0 262px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1.05rem;
+    overflow: hidden;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+.ny-prod-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(165, 180, 252, 0.5);
+}
+.ny-prod-media {
+    position: relative;
+    height: 158px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.7);
+}
+.ny-prod-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.ny-prod-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.84);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.18);
+}
+.ny-prod-reward {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.92);
+    color: #052e16;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+.ny-prod-body {
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+.ny-prod-cat {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #a5b4fc;
+    font-weight: 700;
+}
+.ny-prod-rate {
+    font-size: 0.74rem;
+    color: rgba(241, 245, 249, 0.85);
+}
+.ny-prod-title {
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0.25rem 0 0.45rem;
+    line-height: 1.35;
+}
+.ny-prod-price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fff;
+}
+.ny-prod-mrp {
+    font-size: 0.78rem;
+    color: rgba(203, 213, 225, 0.55);
+    text-decoration: line-through;
+    margin-left: 5px;
+}
+.ny-prod-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.25);
+    border: 1px solid rgba(165, 180, 252, 0.38);
+    color: #e0e7ff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.ny-prod-cta:hover {
+    background: #6366f1;
+    color: #fff;
+}
+.ny-promo-banner {
+    border-radius: 1.25rem;
+    padding: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ny-promo-banner--store {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.78) 0%, rgba(49, 46, 129, 0.65) 100%);
+}
+.ny-promo-banner--partner {
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.78) 0%, rgba(16, 185, 129, 0.18) 100%);
+}
+.ny-promo-thumb {
+    border-radius: 0.95rem;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.ny-promo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.ny-disclaimer-btn {
+    background: rgba(245, 158, 11, 0.16) !important;
+    border: 1px solid rgba(251, 191, 36, 0.45) !important;
+    color: #fde68a !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.ny-disclaimer-btn:hover {
+    background: rgba(245, 158, 11, 0.28) !important;
+    color: #fff !important;
 }

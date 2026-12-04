@@ -86,7 +86,7 @@
             <img src="<?= base_url($logo) ?>"
                  <?= ($SiteSetting['front_custom_logo_size']) ? 'class="customLogoClass me-2"' : 'class="me-2"' ?>
                  style="height:36px;width:auto;"
-                 alt="<?= htmlspecialchars($SiteSetting['name'] ?? 'Nooryak') ?>">
+                 alt="<?= htmlspecialchars($SiteSetting['name'] ?? 'Nooryak-Network') ?>">
         </a>
 
         <div class="d-flex align-items-center gap-2 gap-md-3 ms-auto">
@@ -127,7 +127,7 @@
                 <div class="left-panel-content text-center text-lg-start text-white">
                     <div class="ny-hero-eyebrow mb-3">
                         <span class="ny-hero-dot"></span>
-                        <span>Nooryak Commerce &amp; Partner Platform</span>
+                        <span>Nooryak-Network Commerce &amp; Partner Platform</span>
                     </div>
                     <h1 class="display-5 fw-bold mb-3 ny-hero-title" style="color:#fff"><?= $setting['heading'] ?? '' ?></h1>
 <?php endif; ?>

@@ -380,14 +380,14 @@ if (($store_setting['homepage_features_enabled'] ?? '1') !== '0'):
             <div class="ny-store-empty-icon mb-3">
                 <i class="fas fa-shopping-bag"></i>
             </div>
-            <p class="s26-section-eyebrow mb-1">Nooryak Store</p>
+            <p class="s26-section-eyebrow mb-1">Nooryak-Network Store</p>
             <h3 class="fw-bold mb-2">Curated Catalog Launching Shortly</h3>
             <p class="text-muted mx-auto mb-4" style="max-width:540px;">
-                Every product on Nooryak is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
+                Every product on Nooryak-Network is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-3">
                 <a href="<?= base_url('store/about') ?>" class="s26-btn-outline s26-btn--sm">
-                    <i class="fas fa-info-circle me-1"></i>About Nooryak
+                    <i class="fas fa-info-circle me-1"></i>About Nooryak-Network
                 </a>
                 <a href="<?= base_url('login') ?>" class="s26-btn-primary s26-btn--sm">
                     <i class="fas fa-user-plus me-1"></i>Partner / Vendor Portal
@@ -414,7 +414,7 @@ if (($store_setting['homepage_features_enabled'] ?? '1') !== '0'):
                 <div class="ny-benefit-card">
                     <div class="ny-benefit-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-share-alt"></i></div>
                     <h5 class="fw-bold mb-1">Share &amp; Earn Rewards</h5>
-                    <p class="text-muted small mb-0">Join the Nooryak partner network to share links and earn commissions.</p>
+                    <p class="text-muted small mb-0">Join the Nooryak-Network partner network to share links and earn commissions.</p>
                 </div>
             </div>
         </div>
@@ -506,14 +506,14 @@ if (($store_setting['homepage_features_enabled'] ?? '1') !== '0'):
             <div class="ny-store-empty-icon mb-3">
                 <i class="fas fa-shopping-bag"></i>
             </div>
-            <p class="s26-section-eyebrow mb-1">Nooryak Store</p>
+            <p class="s26-section-eyebrow mb-1">Nooryak-Network Store</p>
             <h3 class="fw-bold mb-2">Curated Catalog Launching Shortly</h3>
             <p class="text-muted mx-auto mb-4" style="max-width:540px;">
-                Every product on Nooryak is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
+                Every product on Nooryak-Network is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-3">
                 <a href="<?= base_url('store/about') ?>" class="s26-btn-outline s26-btn--sm">
-                    <i class="fas fa-info-circle me-1"></i>About Nooryak
+                    <i class="fas fa-info-circle me-1"></i>About Nooryak-Network
                 </a>
                 <a href="<?= base_url('login') ?>" class="s26-btn-primary s26-btn--sm">
                     <i class="fas fa-user-plus me-1"></i>Partner / Vendor Portal
@@ -540,7 +540,7 @@ if (($store_setting['homepage_features_enabled'] ?? '1') !== '0'):
                 <div class="ny-benefit-card">
                     <div class="ny-benefit-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-share-alt"></i></div>
                     <h5 class="fw-bold mb-1">Share &amp; Earn Rewards</h5>
-                    <p class="text-muted small mb-0">Join the Nooryak partner network to share links and earn commissions.</p>
+                    <p class="text-muted small mb-0">Join the Nooryak-Network partner network to share links and earn commissions.</p>
                 </div>
             </div>
         </div>
@@ -601,14 +601,14 @@ if (($store_setting['homepage_features_enabled'] ?? '1') !== '0'):
             <div class="ny-store-empty-icon mb-3">
                 <i class="fas fa-shopping-bag"></i>
             </div>
-            <p class="s26-section-eyebrow mb-1">Nooryak Store</p>
+            <p class="s26-section-eyebrow mb-1">Nooryak-Network Store</p>
             <h3 class="fw-bold mb-2">Curated Catalog Launching Shortly</h3>
             <p class="text-muted mx-auto mb-4" style="max-width:540px;">
-                Every product on Nooryak is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
+                Every product on Nooryak-Network is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-3">
                 <a href="<?= base_url('store/about') ?>" class="s26-btn-outline s26-btn--sm">
-                    <i class="fas fa-info-circle me-1"></i>About Nooryak
+                    <i class="fas fa-info-circle me-1"></i>About Nooryak-Network
                 </a>
                 <a href="<?= base_url('login') ?>" class="s26-btn-primary s26-btn--sm">
                     <i class="fas fa-user-plus me-1"></i>Partner / Vendor Portal
@@ -635,7 +635,7 @@ if (($store_setting['homepage_features_enabled'] ?? '1') !== '0'):
                 <div class="ny-benefit-card">
                     <div class="ny-benefit-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-share-alt"></i></div>
                     <h5 class="fw-bold mb-1">Share &amp; Earn Rewards</h5>
-                    <p class="text-muted small mb-0">Join the Nooryak partner network to share links and earn commissions.</p>
+                    <p class="text-muted small mb-0">Join the Nooryak-Network partner network to share links and earn commissions.</p>
                 </div>
             </div>
         </div>
@@ -680,7 +680,7 @@ if (($store_setting['homepage_banner_enabled'] ?? '1') !== '0'):
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
                         <span class="ny-banner-eyebrow">
-                            <i class="fas fa-bolt"></i> Nooryak Special
+                            <i class="fas fa-bolt"></i> Nooryak-Network Special
                         </span>
                         <h2 class="s26-bottom-banner__title"><?= htmlspecialchars($banner->title) ?></h2>
                         <?php if (!empty($banner->content)): ?>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 48" width="210" height="48" role="img" aria-label="Nooryak">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 48" width="296" height="48" role="img" aria-label="Nooryak-Network">
   <defs>
     <linearGradient id="nyGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38bdf8"/>
@@ -12,5 +12,5 @@
   </defs>
   <rect x="2" y="4" width="40" height="40" rx="12" fill="url(#nyGradLight)" mask="url(#nyCutout)"/>
   <circle cx="35" cy="11" r="3" fill="#34d399"/>
-  <text x="54" y="32" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6" fill="#ffffff">Nooryak</text>
+  <text x="52" y="31" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#ffffff">Nooryak-Network</text>
 </svg>

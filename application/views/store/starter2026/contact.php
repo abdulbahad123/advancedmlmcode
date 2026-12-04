@@ -173,7 +173,7 @@
                 <?php else: ?>
                     <div class="ny-contact-care-card">
                         <div>
-                            <span class="badge rounded-pill px-3 py-2 mb-3" style="background:rgba(99,102,241,0.28);color:#e0e7ff;">Nooryak Customer Care</span>
+                            <span class="badge rounded-pill px-3 py-2 mb-3" style="background:rgba(99,102,241,0.28);color:#e0e7ff;">Nooryak-Network Customer Care</span>
                             <h3 class="fw-bold mb-2">We Are Here to Help</h3>
                             <p class="small mb-4" style="color:rgba(255,255,255,0.72);">
                                 Have a question about an order, product availability, or partner payouts? Send us a message using the form and our team will reply promptly.
@@ -197,14 +197,14 @@
                                     <span class="ny-care-item-ico"><i class="fas fa-handshake"></i></span>
                                     <div>
                                         <div class="fw-semibold small">Partner &amp; Vendor Inquiries</div>
-                                        <div class="small" style="color:rgba(255,255,255,0.68);">Already registered? Open a ticket anytime from your Nooryak dashboard.</div>
+                                        <div class="small" style="color:rgba(255,255,255,0.68);">Already registered? Open a ticket anytime from your Nooryak-Network dashboard.</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="pt-4 mt-4 border-top border-white border-opacity-10 d-flex align-items-center justify-content-between">
                             <span class="small" style="color:rgba(255,255,255,0.7);">100% INR Checkout &amp; Buyer Protection</span>
-                            <a href="<?= base_url('store/about') ?>" class="btn btn-sm btn-light rounded-pill px-3 fw-semibold">About Nooryak</a>
+                            <a href="<?= base_url('store/about') ?>" class="btn btn-sm btn-light rounded-pill px-3 fw-semibold">About Nooryak-Network</a>
                         </div>
                     </div>
                 <?php endif; ?>

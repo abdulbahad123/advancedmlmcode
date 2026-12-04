@@ -151,29 +151,8 @@ class Admincontrol extends MY_Controller {
 	}
 
 	public function script_details(){
-		$userdetails = $this->userdetails();
-
-		$details = function_exists('license_easy_fetch_details') ? license_easy_fetch_details() : [];
-		$licenseKey = $details && isset($details['license_key']) ? $details['license_key'] : (defined('CODECANYON_LICENCE') ? CODECANYON_LICENCE : '');
-
-		$data['licence'] = array(
-			'code' => $licenseKey,
-			'amount' => isset($details['amount']) ? $details['amount'] : '0.00',
-			'support_amount' => isset($details['support_amount']) ? $details['support_amount'] : '0.00',
-			'sold_at' => isset($details['purchase_date']) ? $details['purchase_date'] : '',
-			'license' => isset($details['license_type']) ? $details['license_type'] : '',
-			'supported_until' => isset($details['supported_until']) ? $details['supported_until'] : '',
-			'buyer' => isset($details['buyer']) ? $details['buyer'] : 'Licensed User',
-			'domain' => isset($details['website_url']) ? $details['website_url'] : (function_exists('base_url') ? base_url() : ''),
-			'activated_at' => isset($details['activated_at']) ? $details['activated_at'] : '',
-			'status' => isset($details['status']) ? $details['status'] : 'unknown',
-			'customer_email' => isset($details['customer_email']) ? $details['customer_email'] : ''
-		);
-
-		$data['product'] = array('name' => 'AffiliatePorSaaS');
-		$data['versions'] = array();
-
-		$this->view($data,'script_details/index');
+		redirect(base_url('admincontrol/dashboard'));
+		return;
 	}
 
 	public function update_langueges_data() {

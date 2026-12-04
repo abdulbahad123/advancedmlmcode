@@ -70,7 +70,7 @@ $logo = !empty($setting['admin-side-logo']) && (strpos($setting['admin-side-logo
                 <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
                     <div>
                         <span class="badge rounded-pill text-bg-primary mb-1" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;">Admin Console</span>
-                        <h4 class="fw-bold mb-0 text-dark">Sign in to Nooryak</h4>
+                        <h4 class="fw-bold mb-0 text-dark">Sign in to Nooryak-Network</h4>
                     </div>
                     <i class="bi bi-shield-lock-fill fs-3 text-primary opacity-75"></i>
                 </div>

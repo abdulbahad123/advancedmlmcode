@@ -9,9 +9,9 @@ include_once "header.php";
             <div>
                 <div class="ny-hero-eyebrow mb-2">
                     <span class="ny-hero-dot"></span>
-                    <span>About Nooryak</span>
+                    <span>About Nooryak-Network</span>
                 </div>
-                <h1 class="h2 fw-bold text-white mb-1"><?= htmlspecialchars($SiteSetting['name'] ?? 'Nooryak') ?> — About Us</h1>
+                <h1 class="h2 fw-bold text-white mb-1"><?= htmlspecialchars($SiteSetting['name'] ?? 'Nooryak-Network') ?> — About Us</h1>
                 <p class="text-white-50 mb-0 small">Curated e-commerce &amp; transparent partner rewards in INR (₹).</p>
             </div>
             <div class="d-flex flex-wrap gap-2">
@@ -34,7 +34,7 @@ include_once "header.php";
                 <div class="ny-page-prose">
                     <?= !empty($setting['about_content'])
                         ? $setting['about_content']
-                        : '<p>Welcome to Nooryak — a modern multi-vendor marketplace and referral partner network built around transparent INR (₹) pricing, verified sellers, and real-time reward tracking.</p>'; ?>
+                        : '<p>Welcome to Nooryak-Network — a modern multi-vendor marketplace and referral partner network built around transparent INR (₹) pricing, verified sellers, and real-time reward tracking.</p>'; ?>
                 </div>
             </div>
         </div>

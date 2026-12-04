@@ -74,6 +74,15 @@ $this->load->view('usercontrol/login/index13/glass_auth_offcanvas', $__glass_off
                                 </li>
                             <?php } ?>
 
+                            <li class="nav-item me-2 mb-2">
+                                <button type="button"
+                                        class="nav-link glass-footer-link ny-disclaimer-btn px-3 py-2 rounded-pill"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#nyDisclaimerModal">
+                                    <i class="bi bi-exclamation-triangle me-1"></i>Demo Disclaimer
+                                </button>
+                            </li>
+
                         </ul>
                     </div>
                 </nav>
@@ -81,7 +90,7 @@ $this->load->view('usercontrol/login/index13/glass_auth_offcanvas', $__glass_off
 
             <!-- Footer Contact & Copyright -->
             <div class="col-lg-4 text-center text-lg-end mt-3 mt-lg-0">
-                <div class="d-flex flex-wrap justify-content-center justify-content-lg-end gap-3 small mb-1" style="color:rgba(226,232,240,0.75);">
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-end gap-3 mb-1" style="font-size:0.9rem;color:#e2e8f0;font-weight:500;">
                     <a href="mailto:support@nooryak.com" class="text-decoration-none" style="color:inherit;">
                         <i class="bi bi-envelope me-1"></i>support@nooryak.com
                     </a>
@@ -97,6 +106,37 @@ $this->load->view('usercontrol/login/index13/glass_auth_offcanvas', $__glass_off
         </div>
     </div>
 </footer>
+
+<!-- Demo Site Disclaimer Modal -->
+<div class="modal fade" id="nyDisclaimerModal" tabindex="-1" aria-labelledby="nyDisclaimerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background:#131633;color:#f1f5f9;border:1px solid rgba(255,255,255,0.16);border-radius:1.25rem;">
+            <div class="modal-header border-bottom border-white border-opacity-10">
+                <h5 class="modal-title fw-bold d-flex align-items-center gap-2 text-white" id="nyDisclaimerModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+                    <span>Demonstration Notice &amp; Disclaimer</span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="line-height:1.7;color:#e2e8f0;font-size:0.95rem;">
+                <p class="mb-3">
+                    <strong>Nooryak-Network</strong> is a <strong>demonstration &amp; showcase website</strong> created solely for software demonstration, UI/UX preview, and technical evaluation purposes.
+                </p>
+                <ul class="ps-3 mb-3">
+                    <li class="mb-2">This is <strong>not a live commercial client platform</strong> or an active public MLM/investment offering.</li>
+                    <li class="mb-2">All products, INR (&#8377;) prices, referral trees, wallet balances, and payout flows shown here are simulated demo data.</li>
+                    <li>No real financial solicitation, income guarantee, or binding legal offer is made through this demonstration site.</li>
+                </ul>
+                <div class="p-3 rounded-3 small" style="background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.3);color:#fde68a;">
+                    <i class="bi bi-shield-check me-1"></i> Intended strictly for preview &amp; evaluation.
+                </div>
+            </div>
+            <div class="modal-footer border-top border-white border-opacity-10">
+                <button type="button" class="btn ny-nav-cta px-4" data-bs-dismiss="modal">I Understand</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Bootstrap 5 JS Files -->
 <script src="<?= base_url('assets/template/js/jquery-3.6.0.min.js'); ?>?v=<?= av() ?>"></script>

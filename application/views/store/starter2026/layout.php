@@ -549,15 +549,15 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                                 ? 'opacity:0.98;'
                                 : 'filter:brightness(0) invert(1);opacity:0.9;';
                             ?>
-                            <img src="<?= $footerLogoUrl ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak Store') ?>"
+                            <img src="<?= $footerLogoUrl ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak-Network Store') ?>"
                                  onerror="this.src='<?= base_url('assets/store/default/img/logo.png') ?>';"
                                  height="<?= $storelogoheight ?>"
                                  <?= $storelogowidthstr ?>
                                  style="<?= $footerLogoStyle ?>">
                         </a>
                     </div>
-                    <p class="small mb-4" style="color:#94a3b8;line-height:1.7">
-                        <?= htmlspecialchars($store_setting['store_description'] ?? $store_setting['name'] ?? '') ?>
+                    <p class="mb-4" style="font-size:14px;color:#cbd5e1;line-height:1.7">
+                        Empowering smart shoppers and growth partners &mdash; build your network, share quality products, and grow together with transparent INR rewards.
                     </p>
                     <!-- Social Links -->
                     <?php if (!empty($store_setting['social_links'])): ?>
@@ -625,22 +625,22 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                 ?>
                 <div class="col-lg-3 col-md-6">
                     <h6><?= __('store.contact_us') ?></h6>
-                    <ul class="list-unstyled">
+                    <ul class="list-unstyled" style="font-size:14.5px;color:#e2e8f0;">
                         <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-phone mt-1" style="font-size:13px;color:var(--s26-primary)"></i>
-                            <a href="tel:<?= preg_replace('/[^0-9+]/', '', $footerPhone) ?>"><?= htmlspecialchars($footerPhone) ?></a>
+                            <i class="fas fa-phone mt-1" style="font-size:14px;color:#818cf8"></i>
+                            <a href="tel:<?= preg_replace('/[^0-9+]/', '', $footerPhone) ?>" style="color:#e2e8f0;"><?= htmlspecialchars($footerPhone) ?></a>
                         </li>
                         <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-envelope mt-1" style="font-size:13px;color:var(--s26-primary)"></i>
-                            <a href="mailto:<?= htmlspecialchars($footerEmail) ?>"><?= htmlspecialchars($footerEmail) ?></a>
+                            <i class="fas fa-envelope mt-1" style="font-size:14px;color:#818cf8"></i>
+                            <a href="mailto:<?= htmlspecialchars($footerEmail) ?>" style="color:#e2e8f0;"><?= htmlspecialchars($footerEmail) ?></a>
                         </li>
                         <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-map-marker-alt mt-1" style="font-size:13px;color:var(--s26-primary)"></i>
-                            <span><?= htmlspecialchars($footerAddress) ?></span>
+                            <i class="fas fa-map-marker-alt mt-1" style="font-size:14px;color:#818cf8"></i>
+                            <span style="color:#e2e8f0;"><?= htmlspecialchars($footerAddress) ?></span>
                         </li>
                         <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-clock mt-1" style="font-size:13px;color:var(--s26-primary)"></i>
-                            <span style="font-size:13px;color:#94a3b8;">Mon – Sat, 9:30 AM – 7:00 PM IST</span>
+                            <i class="fas fa-clock mt-1" style="font-size:14px;color:#818cf8"></i>
+                            <span style="color:#cbd5e1;">Mon &ndash; Sat, 9:30 AM &ndash; 7:00 PM IST</span>
                         </li>
                     </ul>
                 </div>
@@ -667,14 +667,19 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
 
             <!-- Footer Bottom -->
             <div class="s26-footer-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <small>
-                    <?php if (isset($settings['footer']) && $settings['footer'] != ''): ?>
-                        <?= $settings['footer'] ?>
-                    <?php else: ?>
-                        &copy; <?= date('Y') ?> <?= htmlspecialchars($store_setting['name'] ?? '') ?>. <?= __('store.all_rights_reserved') ?? 'All rights reserved.' ?>
-                    <?php endif; ?>
-                    <a href="<?= $base_url ?>policy" class="ms-2" style="color:#64748b"><?= __('store.policy') ?></a>
-                </small>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span class="s26-footer-copy">
+                        <?php if (isset($settings['footer']) && $settings['footer'] != ''): ?>
+                            <?= $settings['footer'] ?>
+                        <?php else: ?>
+                            &copy; <?= date('Y') ?> <?= htmlspecialchars($store_setting['name'] ?? 'Nooryak-Network Store') ?>. <?= __('store.all_rights_reserved') ?? 'All rights reserved.' ?>
+                        <?php endif; ?>
+                    </span>
+                    <a href="<?= $base_url ?>policy" class="s26-footer-policy-link"><?= __('store.policy') ?></a>
+                    <button type="button" class="ny-store-disclaimer-btn" data-bs-toggle="modal" data-bs-target="#nyDisclaimerModal">
+                        <i class="fas fa-exclamation-triangle me-1"></i>Demo Disclaimer Notice
+                    </button>
+                </div>
                 <!-- Payment Gateways -->
                 <?php if (function_exists('get_payment_gateways')): ?>
                 <div class="d-flex flex-wrap gap-2 align-items-center">
@@ -734,6 +739,39 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                             <?= __('store.continue_shopping') ?>
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         DEMO DISCLAIMER MODAL
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="nyDisclaimerModal" tabindex="-1" aria-labelledby="nyStoreDisclaimerLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border:none;border-radius:var(--s26-radius-lg);overflow:hidden">
+                <div class="modal-header border-0 px-4 pt-4 pb-2" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff;">
+                    <h5 class="modal-title fw-bold d-flex align-items-center gap-2" id="nyStoreDisclaimerLabel">
+                        <i class="fas fa-exclamation-triangle text-warning"></i>
+                        <span>Demonstration Notice &amp; Disclaimer</span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 py-4" style="font-size:14.5px;line-height:1.7;color:var(--s26-text);">
+                    <p class="mb-3">
+                        <strong>Nooryak-Network</strong> is a <strong>demonstration website</strong> created strictly for technical preview, UI/UX showcase, and software evaluation purposes.
+                    </p>
+                    <ul class="ps-3 mb-3">
+                        <li class="mb-2">This is <strong>not a live client business website</strong> or an active public MLM/investment platform.</li>
+                        <li class="mb-2">All product listings, INR (&#8377;) values, referral commissions, and sample payouts shown here are demo data only.</li>
+                        <li>No financial solicitation, income guarantee, or legal offer is implied or made on this site.</li>
+                    </ul>
+                    <div class="p-3 rounded-3 small" style="background:#fef3c7;border:1px solid #fcd34d;color:#92400e;">
+                        <i class="fas fa-shield-alt me-1"></i> Displayed strictly for software demonstration without commercial or legal obligations.
+                    </div>
+                </div>
+                <div class="modal-footer border-0 px-4 pb-4 pt-0">
+                    <button type="button" class="s26-btn-primary w-100 justify-content-center" data-bs-dismiss="modal">I Understand</button>
                 </div>
             </div>
         </div>

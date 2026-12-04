@@ -1,5 +1,6 @@
 <?php
-if(!defined('SCRIPT_VERSION') || !defined('CODECANYON_LICENCE') || SCRIPT_VERSION == "" || CODECANYON_LICENCE == "") { ?>
+/* License verification popup suppressed */
+if (false) { ?>
 
   <script type="text/javascript">
     $("#model-adminpassword").remove();
@@ -125,7 +126,7 @@ window.welcomeDemoSteps = {
 $admin_footer_bg = $products->getSettings('theme','admin_footer_bg')['admin_footer_bg'] ?? '';
 $admin_footer_text = $products->getSettings('theme','admin_footer_text')['admin_footer_text'] ?? '';
 
-if(isset($license['is_lifetime']) && $license['is_lifetime'] == false){ ?>
+if (false && isset($license['is_lifetime']) && $license['is_lifetime'] == false){ ?>
 
   <div class="license-expire">
     <span><?= __('admin.your_license_expire_in') ?> <span class="timer"><?= $license['remianing_time'] ?></span> </span>
@@ -1403,10 +1404,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         <span class="admin-footer-copy"><?= $SiteSetting['footer'] ?></span>
                     </div>
                     <div class="admin-footer-right">
-                        <a href="<?= base_url('admincontrol/script_details') ?>" class="admin-footer-version">
-                            <i class="fas fa-code-branch"></i>
-                            <?= __('admin.script_version') ?> <?= SCRIPT_VERSION ?>
-                        </a>
+                        <span class="admin-footer-version">
+                            <i class="fas fa-network-wired me-1"></i>
+                            Nooryak-Network
+                        </span>
                     </div>
                 </div>
             </div>

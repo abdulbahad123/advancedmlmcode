@@ -99,7 +99,7 @@
                         <input type="hidden" name="g-recaptcha-response" id="recaptcha_token">
                     </form>
                         <div class="s26-auth-switch">
-                            New to Nooryak? <a href="#" data-switch-auth="register">Create an account</a>
+                            New to Nooryak-Network? <a href="#" data-switch-auth="register">Create an account</a>
                         </div>
                     </div>
 

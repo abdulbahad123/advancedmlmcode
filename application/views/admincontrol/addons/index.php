@@ -477,19 +477,6 @@
                   <div class="card border-0 bg-light h-100 shadow-sm">
                     <div class="card-body text-center p-3">
                       <div class="mb-3">
-                        <i class="bi bi-patch-check-fill fs-1 text-warning"></i>
-                      </div>
-                      <h6 class="card-title mb-2"><?= __( 'admin.system_license') ?></h6>
-                      <p class="card-text text-muted small mb-3"><?= __('admin.license_information') ?></p>
-                      <a href="<?= base_url('admincontrol/script_details') ?>" target="_blank" role="button" class="btn btn-outline-warning btn-sm w-100"><?php echo __( 'admin.go_to_module') ?></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col">
-                  <div class="card border-0 bg-light h-100 shadow-sm">
-                    <div class="card-body text-center p-3">
-                      <div class="mb-3">
                         <i class="bi bi-brush-fill fs-1 text-warning"></i>
                       </div>
                       <h6 class="card-title mb-2"><?= __( 'admin.admin_user_theme') ?></h6>

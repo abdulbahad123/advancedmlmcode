@@ -118,9 +118,6 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
                                         <span class="dash-hero-tag dash-hero-tag-outline d-none d-sm-inline-flex">
                                             <i class="fas fa-clock"></i> <span id="session-countdown">--:--</span>
                                         </span>
-                                        <span class="dash-hero-tag dash-hero-tag-outline d-none d-md-inline-flex">
-                                            v<?= SCRIPT_VERSION ?>
-                                        </span>
                                         <span class="dash-hero-tag dash-hero-tag-outline d-none d-lg-inline-flex">
                                             <i class="fas fa-globe"></i>
                                             <?php if ($geolocation_status['status'] === 'working'): ?>
@@ -228,7 +225,7 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
             <!-- Key Metrics Row -->
             <div class="row mb-4">
                 <!-- Admin Balance -->
-                <div class="col-6 col-md-6 col-lg-3 mb-3 card-animate" data-animate-index="0">
+                <div class="col-12 col-md-6 mb-3 card-animate" data-animate-index="0">
                     <div class="dash-stat-card h-100" style="--sc-accent:#3b82f6">
                         <div class="dash-sc-top">
                             <div class="dash-sc-icon" style="background:rgba(59,130,246,.12);color:#3b82f6">
@@ -267,7 +264,7 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
                 </div>
 
                 <!-- Online Users -->
-                <div class="col-6 col-md-6 col-lg-3 mb-3 card-animate" data-animate-index="1">
+                <div class="col-12 col-md-6 mb-3 card-animate" data-animate-index="1">
                     <div class="dash-stat-card h-100" style="--sc-accent:#10b981">
                         <div class="dash-sc-top">
                             <div class="dash-sc-icon" style="background:rgba(16,185,129,.12);color:#10b981">
@@ -305,174 +302,6 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
                             </button>
                             <a href="<?= base_url('admincontrol/userslist') ?>" class="dash-sc-btn" target="_blank">
                                 <i class="fas fa-users me-1"></i><?= __('admin.users') ?>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- System Status -->
-                <div class="col-6 col-md-6 col-lg-3 mb-3 card-animate" data-animate-index="2">
-                    <?php
-                        $last_db_backup_time = 0;
-                        if (!empty($backups) && isset($backups[0]['file'])) {
-                            $filename = $backups[0]['file'];
-                            if (preg_match('/_(\d{10,})\.zip$/', $filename, $matches)) {
-                                $last_db_backup_time = (int)$matches[1];
-                            }
-                        }
-
-                        $last_script_backup_time = 0;
-                        if (!empty($script_backups) && isset($script_backups[0]['file'])) {
-                            $filename = $script_backups[0]['file'];
-                            if (preg_match('/_(\d{8}_\d{6})\.zip$/', $filename, $matches)) {
-                                $date = DateTime::createFromFormat('Ymd_His', $matches[1]);
-                                if ($date) {
-                                    $last_script_backup_time = $date->getTimestamp();
-                                }
-                            }
-                        }
-
-                        $last_backup_time = max($last_db_backup_time, $last_script_backup_time);
-                        
-                        $has_any_backups = (!empty($backups) || !empty($script_backups));
-                    ?>
-
-                    <?php if (!empty($backup_warnings)): ?>
-                        <div class="dash-stat-card h-100" style="--sc-accent:#f59e0b">
-                            <div class="dash-sc-top">
-                                <div class="dash-sc-icon" style="background:rgba(245,158,11,.12);color:#f59e0b">
-                                    <i class="fas fa-shield-alt"></i>
-                                </div>
-                                <div class="dash-sc-meta">
-                                    <div class="dash-sc-label"><?= __('admin.backup_status') ?></div>
-                                    <div class="dash-sc-value" style="color:#f59e0b">
-                                        <i class="fas fa-exclamation-triangle me-1"></i><?= __('admin.backup_warnings') ?>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="px-2 px-sm-3 pb-2 flex-grow-1">
-                                <?php foreach ($backup_warnings as $warning): ?>
-                                    <div class="dash-sc-warn-item">
-                                        <i class="fas fa-dot-circle text-warning me-1 flex-shrink-0" style="font-size:.5rem"></i>
-                                        <small><?= $warning ?></small>
-                                    </div>
-                                <?php endforeach; ?>
-                            </div>
-                            <div class="dash-sc-footer">
-                                <a href="<?= base_url('admincontrol/backup') ?>" class="dash-sc-btn w-100" target="_blank">
-                                    <i class="fas fa-tools me-1"></i><?= __('admin.go_to_backup_page') ?>
-                                </a>
-                            </div>
-                        </div>
-                    <?php else: ?>
-                        <?php
-                        $total_size = 0;
-                        $backup_dir = APPPATH . 'backup/mysql/';
-                        foreach ($backups as $backup) {
-                            $file_path = $backup_dir . $backup['file'];
-                            if (file_exists($file_path)) $total_size += filesize($file_path);
-                        }
-                        $script_backup_dir = APPPATH . 'backup/script/';
-                        foreach ($script_backups as $backup) {
-                            $file_path = $script_backup_dir . $backup['file'];
-                            if (file_exists($file_path)) $total_size += filesize($file_path);
-                        }
-                        $sc_bkp_color = $has_any_backups ? '#10b981' : '#f59e0b';
-                        ?>
-                        <div class="dash-stat-card h-100" style="--sc-accent:<?= $sc_bkp_color ?>">
-                            <div class="dash-sc-top">
-                                <div class="dash-sc-icon" style="background:<?= $has_any_backups ? 'rgba(16,185,129,.12)' : 'rgba(245,158,11,.12)' ?>;color:<?= $sc_bkp_color ?>">
-                                    <i class="fas fa-<?= $has_any_backups ? 'shield-alt' : 'exclamation-triangle' ?>"></i>
-                                </div>
-                                <div class="dash-sc-meta">
-                                    <div class="dash-sc-label"><?= __('admin.backup_status') ?></div>
-                                    <div class="dash-sc-value" style="font-size:1rem;color:<?= $sc_bkp_color ?>">
-                                        <?php if ($has_any_backups): ?>
-                                            <?php if ($last_backup_time > 0): ?>
-                                                <i class="fas fa-check-circle me-1"></i><?= date('M d, H:i', $last_backup_time) ?>
-                                            <?php else: ?>
-                                                <i class="fas fa-check-circle me-1"></i><?= __('admin.backups_available') ?>
-                                            <?php endif; ?>
-                                        <?php else: ?>
-                                            <i class="fas fa-exclamation-triangle me-1"></i><?= __('admin.no_backup_found') ?>
-                                        <?php endif; ?>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="dash-sc-chips">
-                                <div class="dash-sc-chip <?= empty($backups) ? 'dash-sc-chip-warn' : '' ?>">
-                                    <i class="fas fa-database me-1" style="color:<?= empty($backups) ? '#f59e0b' : '#3b82f6' ?>"></i>
-                                    <span class="dash-sc-chip-val"><?= empty($backups) ? '0' : count($backups) ?></span>
-                                    <span class="dash-sc-chip-lbl"><?= __('admin.database') ?></span>
-                                </div>
-                                <div class="dash-sc-chip <?= empty($script_backups) ? 'dash-sc-chip-warn' : '' ?>">
-                                    <i class="fas fa-code me-1" style="color:<?= empty($script_backups) ? '#f59e0b' : '#6366f1' ?>"></i>
-                                    <span class="dash-sc-chip-val"><?= empty($script_backups) ? '0' : count($script_backups) ?></span>
-                                    <span class="dash-sc-chip-lbl"><?= __('admin.script') ?></span>
-                                </div>
-                                <?php if ($total_size > 0): ?>
-                                <div class="dash-sc-chip" style="flex:1 1 100%">
-                                    <i class="fas fa-hdd me-1 text-muted"></i>
-                                    <span class="dash-sc-chip-val">
-                                        <?php
-                                        if ($total_size < 1024) echo number_format($total_size, 2) . ' B';
-                                        elseif ($total_size < 1048576) echo number_format($total_size / 1024, 2) . ' KB';
-                                        else echo number_format($total_size / 1048576, 2) . ' MB';
-                                        ?>
-                                    </span>
-                                    <span class="dash-sc-chip-lbl"><?= __('admin.total_size') ?></span>
-                                </div>
-                                <?php endif; ?>
-                            </div>
-                            <div class="dash-sc-footer">
-                                <a href="<?= base_url('admincontrol/backup') ?>" class="dash-sc-btn w-100" target="_blank">
-                                    <i class="fas fa-cog me-1"></i><?= __('admin.my_backups') ?>
-                                </a>
-                            </div>
-                        </div>
-                    <?php endif; ?>
-                </div>
-
-                <!-- System Info -->
-                <div class="col-6 col-md-6 col-lg-3 mb-3 card-animate" data-animate-index="3">
-                    <?php 
-                    $license_data = function_exists('license_easy_get_local_data') ? license_easy_get_local_data() : [];
-                    $license_type = isset($license_data['license_type']) ? $license_data['license_type'] : '';
-                    $is_extended = stripos($license_type, 'extended') !== false;
-                    $mysql_version = $this->db->query('SELECT VERSION() as version')->row()->version;
-                    ?>
-                    <div class="dash-stat-card h-100" style="--sc-accent:#8b5cf6">
-                        <div class="dash-sc-top">
-                            <div class="dash-sc-icon" style="background:rgba(139,92,246,.12);color:#8b5cf6">
-                                <i class="fas fa-server"></i>
-                            </div>
-                            <div class="dash-sc-meta">
-                                <div class="dash-sc-label"><?= __('admin.system_info') ?></div>
-                                <div class="dash-sc-value" style="font-size:1.1rem">
-                                    <span style="color:#8b5cf6">v<?= $current_version ?></span>
-                                    <?php if ($license_type): ?>
-                                        <span class="badge d-none d-sm-inline-block" style="font-size:.65rem;background:<?= $is_extended ? '#f59e0b' : '#6366f1' ?>;padding:3px 8px;border-radius:20px">
-                                            <i class="fas fa-<?= $is_extended ? 'crown' : 'star' ?> me-1"></i><?= htmlspecialchars($license_type) ?>
-                                        </span>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="dash-sc-chips">
-                            <div class="dash-sc-chip">
-                                <i class="fab fa-php me-1" style="color:#6366f1"></i>
-                                <span class="dash-sc-chip-val"><?= phpversion() ?></span>
-                                <span class="dash-sc-chip-lbl"><?= __('admin.php') ?></span>
-                            </div>
-                            <div class="dash-sc-chip">
-                                <i class="fas fa-database me-1" style="color:#3b82f6"></i>
-                                <span class="dash-sc-chip-val"><?= explode('-', $mysql_version)[0] ?></span>
-                                <span class="dash-sc-chip-lbl"><?= __('admin.database') ?></span>
-                            </div>
-                        </div>
-                        <div class="dash-sc-footer">
-                            <a href="<?= base_url('admincontrol/script_details') ?>" class="dash-sc-btn w-100" target="_blank">
-                                <i class="fas fa-key me-1"></i><?= __('admin.license_details') ?>
                             </a>
                         </div>
                     </div>
@@ -1807,15 +1636,11 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
     }
 
     function updateBackupStatus(data) {
-        if (data.backup_warnings && data.backup_warnings.length > 0) {
-            $('.backup-warnings').show();
-        }
+        /* Backup warnings hidden */
     }
 
     function updateVersionStatus(data) {
-        if (data.show_update) {
-            $('.version-update-notice').show();
-        }
+        /* Version update notice hidden */
     }
 </script>
 

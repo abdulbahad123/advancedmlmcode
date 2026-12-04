@@ -1238,8 +1238,8 @@
                     </a>
                     <div class="aup-stat-sep"></div>
                     <div class="aup-stat">
-                        <div class="aup-stat-val"><?= defined('SCRIPT_VERSION') ? SCRIPT_VERSION : 'v14' ?></div>
-                        <div class="aup-stat-lbl"><?= __('admin.current_version') ?></div>
+                        <div class="aup-stat-val">INR ₹</div>
+                        <div class="aup-stat-lbl">Nooryak-Network</div>
                     </div>
                     <div class="aup-stat-sep"></div>
                     <?php if (can_admin('settings.system')): ?>
@@ -1326,16 +1326,9 @@
             <!-- Content Area -->
             <div class="content-area">
             <?php
+            /* License Notice banner hidden */
             $lg_warning = null;
-            if (isset($GLOBALS['_license_guard_status']) && is_array($GLOBALS['_license_guard_status'])) {
-                $lg_warning = $GLOBALS['_license_guard_status']['warning'];
-            } elseif (function_exists('license_guard_get_cached_status')) {
-                $lg_cached = license_guard_get_cached_status();
-                if ($lg_cached && isset($lg_cached['status']) && $lg_cached['status'] === 'invalid') {
-                    $lg_warning = 'License may not be valid for this domain. Please verify your license.';
-                }
-            }
-            if ($lg_warning): ?>
+            if (false && $lg_warning): ?>
             <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center mx-3 mt-3 mb-0 border-0 shadow-sm" role="alert" style="border-left: 4px solid #ffc107 !important;">
                 <i class="fas fa-exclamation-triangle me-2 fs-5"></i>
                 <div>
@@ -1346,7 +1339,8 @@
             <?php endif; ?>
 
             <?php
-            $aff_lic = function_exists('aff_license_compliance_status') ? aff_license_compliance_status() : null;
+            /* CodeCanyon/Extended license banners hidden */
+            $aff_lic = null;
             if ($aff_lic && ($aff_lic['should_warn'] || $aff_lic['needs_acknowledgement'])):
             ?>
             <div class="modal fade" id="affDisableMembershipConfirmModal" tabindex="-1" aria-labelledby="affDisableMembershipConfirmModalLabel" aria-hidden="true">
