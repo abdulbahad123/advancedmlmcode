@@ -189,14 +189,15 @@ $review_list = $review_list ?? [];
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 16px;
+    padding: 0;
 }
 .s26-gallery-main img {
+    width: 100%;
     max-width: 100%;
-    max-height: 390px;
-    width: auto;
+    max-height: 500px;
     height: auto;
     object-fit: contain;
+    display: block;
     transition: transform .3s ease;
 }
 .s26-gallery-main:hover img {
@@ -259,8 +260,8 @@ $review_list = $review_list ?? [];
 @media (max-width: 767.98px) {
     .s26-product-detail { padding: 16px 0 40px; }
     .s26-gallery { padding: 12px; border-radius: 14px; }
-    .s26-gallery-main { min-height: 250px; padding: 10px; }
-    .s26-gallery-main img { max-height: 250px; }
+    .s26-gallery-main { min-height: 240px; padding: 0; }
+    .s26-gallery-main img { width: 100%; max-height: 360px; }
     .s26-product-info { padding: 18px 16px; border-radius: 14px; }
     .s26-product-info .product-title { font-size: 20px; }
     .s26-add-to-cart { flex-wrap: wrap; gap: 10px; }
