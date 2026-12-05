@@ -396,6 +396,49 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
     .s26-mobile-nav a.active span {
         color: #fb923c !important;
     }
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+    }
+    img, video, iframe {
+        max-width: 100%;
+    }
+    .s26-main, main, section {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+    @media (max-width: 991.98px) {
+        body {
+            padding-bottom: 66px;
+        }
+        .s26-announcement-bar {
+            font-size: 12px !important;
+            padding: 6px 32px 6px 12px !important;
+        }
+    }
+    @media (max-width: 575.98px) {
+        .s26-breadcrumb {
+            font-size: 12px;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 10px 0;
+        }
+        .s26-checkout-card,
+        .s26-cart-summary,
+        .s26-profile-card,
+        .s26-auth-card,
+        .s26-contact-form-card {
+            padding: 16px !important;
+        }
+        .s26-coupon-input-group {
+            max-width: 100%;
+            flex-wrap: nowrap;
+        }
+        .s26-coupon-input-group input {
+            min-width: 0;
+            flex: 1;
+        }
+    }
     </style>
 
     <header class="s26-header bg-white border-bottom" id="s26Header">

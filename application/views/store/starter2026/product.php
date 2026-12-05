@@ -192,7 +192,11 @@ $review_list = $review_list ?? [];
     padding: 16px;
 }
 .s26-gallery-main img {
+    max-width: 100%;
     max-height: 390px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
     transition: transform .3s ease;
 }
 .s26-gallery-main:hover img {
@@ -251,6 +255,17 @@ $review_list = $review_list ?? [];
 .s26-btn-addcart:hover,
 .btn-cart-add:hover {
     filter: brightness(1.05);
+}
+@media (max-width: 767.98px) {
+    .s26-product-detail { padding: 16px 0 40px; }
+    .s26-gallery { padding: 12px; border-radius: 14px; }
+    .s26-gallery-main { min-height: 250px; padding: 10px; }
+    .s26-gallery-main img { max-height: 250px; }
+    .s26-product-info { padding: 18px 16px; border-radius: 14px; }
+    .s26-product-info .product-title { font-size: 20px; }
+    .s26-add-to-cart { flex-wrap: wrap; gap: 10px; }
+    .s26-add-to-cart .s26-btn-primary { width: 100%; }
+    .s26-trust-strip { flex-wrap: wrap; gap: 10px; }
 }
 </style>
 <section class="s26-product-detail single-product" data-product-id="<?= $product['product_id'] ?>" data-product-image="<?= htmlspecialchars($product_featured_image) ?>">
