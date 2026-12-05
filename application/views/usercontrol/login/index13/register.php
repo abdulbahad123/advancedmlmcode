@@ -67,7 +67,7 @@ include_once "header.php";
                 <div class="glass-stats-zone glass-stats-zone--side w-100">
                     <div class="ny-showcase-card">
                         <div class="ny-showcase-media mb-3">
-                            <img src="<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>" alt="Nooryak-Network Store Preview" class="ny-showcase-img">
+                            <img src="<?= base_url('assets/images/site/why-nooryak-banner.jpg') ?>" onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';" alt="Why Nooryak-Network" class="ny-showcase-img">
                             <div class="ny-showcase-media-badges">
                                 <span class="ny-showcase-badge"><i class="bi bi-stars me-1"></i>Why Nooryak-Network</span>
                                 <span class="ny-inr-chip"><i class="bi bi-currency-rupee"></i>INR Ready</span>

@@ -36,9 +36,11 @@ if (!empty($allHomeIds)) {
 }
 
 $heroImg = $sfVal('hero_image', 'assets/images/site/nooryak-store-hero.jpg');
+$hero2Img = $sfVal('hero2_image', $heroImg);
+$hero3Img = $sfVal('hero3_image', $heroImg);
 $promo1Img = $sfVal('promo1_image', 'assets/images/site/nooryak-store-hero.jpg');
 $promo2Img = $sfVal('promo2_image', 'assets/images/site/nooryak-store-hero.jpg');
-$splitImg = $sfVal('split_promo_image', '');
+$splitImg = $sfVal('split_promo_image', 'assets/images/site/nooryak-store-hero.jpg');
 $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg');
 ?>
 
@@ -72,67 +74,76 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
 .ny-bento-hero {
     border-radius: 16px;
     overflow: hidden;
-    background: linear-gradient(125deg, #f3fae8 0%, #d9f2c8 45%, #86c94f 100%);
     min-height: 390px;
     position: relative;
     display: flex;
     align-items: center;
+    background: #0f172a;
+}
+.ny-bento-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.48) 55%, rgba(15,23,42,0.18) 100%);
+    z-index: 1;
 }
 .ny-bento-hero__content {
     position: relative;
     z-index: 2;
     padding: 36px 40px;
-    max-width: 440px;
+    max-width: 470px;
 }
 .ny-bento-pill {
     display: inline-block;
-    background: rgba(254, 215, 170, 0.85);
+    background: rgba(255, 255, 255, 0.92);
     color: #9a3412;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 700;
     padding: 7px 14px;
     border-radius: 8px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 .ny-bento-title {
     font-size: 32px;
     font-weight: 800;
-    color: #1e293b;
+    color: #ffffff;
     line-height: 1.2;
     margin-bottom: 22px;
 }
 .ny-bento-hero__img {
     position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 54%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    mask-image: linear-gradient(to right, transparent 0%, black 22%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
+    z-index: 0;
 }
 .ny-side-promo {
     border-radius: 14px;
     overflow: hidden;
-    background: linear-gradient(125deg, #fef3c7 0%, #fde68a 55%, #f59e0b 100%);
+    background: #1e293b;
     min-height: 185px;
     position: relative;
     display: flex;
     align-items: center;
     padding: 24px 26px;
 }
-.ny-side-promo__content { position: relative; z-index: 2; max-width: 60%; }
-.ny-side-promo h4 { font-size: 19px; font-weight: 800; color: #1e293b; margin-bottom: 14px; }
+.ny-side-promo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15,23,42,0.78) 0%, rgba(15,23,42,0.38) 65%, rgba(15,23,42,0.12) 100%);
+    z-index: 1;
+}
+.ny-side-promo__content { position: relative; z-index: 2; max-width: 72%; }
+.ny-side-promo h4 { font-size: 19px; font-weight: 800; color: #ffffff; margin-bottom: 14px; }
 .ny-side-promo img {
     position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 48%;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    mask-image: linear-gradient(to right, transparent 0%, black 30%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
+    z-index: 0;
 }
 .ny-cat-strip {
     display: flex;
@@ -311,36 +322,73 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
     <div class="container">
         <div class="row g-3">
             <div class="col-lg-8">
-                <div class="ny-bento-hero shadow-sm">
-                    <div class="ny-bento-hero__content">
-                        <span class="ny-bento-pill"><?= htmlspecialchars($sfVal('hero_badge', 'Get fresh curated products delivered to your doorstep')) ?></span>
-                        <h1 class="ny-bento-title"><?= htmlspecialchars($sfVal('hero_title', 'Fresh Curated Deals 20% OFF Today')) ?></h1>
-                        <a href="<?= htmlspecialchars($sfVal('hero_btn_link', base_url('store/category'))) ?>" class="btn btn-success px-4 py-2 fw-semibold rounded-3" style="background:#3bb77e;border-color:#3bb77e;">
-                            <?= htmlspecialchars($sfVal('hero_btn_text', 'Shop Now')) ?>
-                        </a>
+                <div id="nyHeroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+                    <div class="carousel-indicators" style="z-index:3;">
+                        <button type="button" data-bs-target="#nyHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                        <button type="button" data-bs-target="#nyHeroCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#nyHeroCarousel" data-bs-slide-to="2"></button>
                     </div>
-                    <img src="<?= base_url($heroImg) ?>" alt="Hero Banner" class="ny-bento-hero__img d-none d-sm-block"
-                         onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
+                    <div class="carousel-inner" style="border-radius:16px;">
+                        <div class="carousel-item active">
+                            <div class="ny-bento-hero shadow-sm">
+                                <img src="<?= base_url($heroImg) ?>" alt="Hero Banner 1" class="ny-bento-hero__img"
+                                     onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
+                                <div class="ny-bento-hero__content">
+                                    <span class="ny-bento-pill"><?= htmlspecialchars($sfVal('hero_badge', 'Get fresh curated products delivered to your doorstep')) ?></span>
+                                    <h1 class="ny-bento-title"><?= htmlspecialchars($sfVal('hero_title', 'Fresh Curated Deals 20% OFF Today')) ?></h1>
+                                    <a href="<?= htmlspecialchars($sfVal('hero_btn_link', base_url('store/category'))) ?>" class="btn btn-success px-4 py-2 fw-semibold rounded-3" style="background:#3bb77e;border-color:#3bb77e;">
+                                        <?= htmlspecialchars($sfVal('hero_btn_text', 'Shop Now')) ?>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="ny-bento-hero shadow-sm">
+                                <img src="<?= base_url($hero2Img) ?>" alt="Hero Banner 2" class="ny-bento-hero__img"
+                                     onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
+                                <div class="ny-bento-hero__content">
+                                    <span class="ny-bento-pill"><?= htmlspecialchars($sfVal('hero2_badge', 'Limited Time Flash Deals')) ?></span>
+                                    <h2 class="ny-bento-title"><?= htmlspecialchars($sfVal('hero2_title', 'Trending Lifestyle & Beauty Offers')) ?></h2>
+                                    <a href="<?= htmlspecialchars($sfVal('hero_btn_link', base_url('store/category'))) ?>" class="btn btn-success px-4 py-2 fw-semibold rounded-3" style="background:#3bb77e;border-color:#3bb77e;">
+                                        <?= htmlspecialchars($sfVal('hero2_btn_text', 'Explore Deals')) ?>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="ny-bento-hero shadow-sm">
+                                <img src="<?= base_url($hero3Img) ?>" alt="Hero Banner 3" class="ny-bento-hero__img"
+                                     onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
+                                <div class="ny-bento-hero__content">
+                                    <span class="ny-bento-pill"><?= htmlspecialchars($sfVal('hero3_badge', 'Partner Exclusive Rewards')) ?></span>
+                                    <h2 class="ny-bento-title"><?= htmlspecialchars($sfVal('hero3_title', 'New Arrivals With Fast INR Cashback')) ?></h2>
+                                    <a href="<?= htmlspecialchars($sfVal('hero_btn_link', base_url('store/category'))) ?>" class="btn btn-success px-4 py-2 fw-semibold rounded-3" style="background:#3bb77e;border-color:#3bb77e;">
+                                        <?= htmlspecialchars($sfVal('hero3_btn_text', 'Browse Store')) ?>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-4 d-flex flex-column gap-3">
                 <div class="ny-side-promo shadow-sm flex-fill">
+                    <img src="<?= base_url($promo1Img) ?>" alt="Promo 1" onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
                     <div class="ny-side-promo__content">
                         <h4><?= htmlspecialchars($sfVal('promo1_title', 'GET 20% DISCOUNT')) ?></h4>
-                        <a href="<?= htmlspecialchars($sfVal('promo1_link', base_url('store/category'))) ?>" class="btn btn-sm px-3 py-2 fw-semibold text-white rounded-3" style="background:#1e3a5f;">
+                        <a href="<?= htmlspecialchars($sfVal('promo1_link', base_url('store/category'))) ?>" class="btn btn-sm px-3 py-2 fw-semibold text-white rounded-3" style="background:#f97316;">
                             <?= htmlspecialchars($sfVal('promo1_btn_text', 'Explore More')) ?> <i class="fas fa-arrow-right ms-1"></i>
                         </a>
                     </div>
-                    <img src="<?= base_url($promo1Img) ?>" alt="Promo 1" onerror="this.style.display='none';">
                 </div>
-                <div class="ny-side-promo shadow-sm flex-fill" style="background:linear-gradient(125deg,#ecfccb 0%,#fef08a 55%,#eab308 100%);">
+                <div class="ny-side-promo shadow-sm flex-fill">
+                    <img src="<?= base_url($promo2Img) ?>" alt="Promo 2" onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
                     <div class="ny-side-promo__content">
                         <h4><?= htmlspecialchars($sfVal('promo2_title', 'GET 10% DISCOUNT')) ?></h4>
-                        <a href="<?= htmlspecialchars($sfVal('promo2_link', base_url('store/category'))) ?>" class="btn btn-sm px-3 py-2 fw-semibold text-white rounded-3" style="background:#1e3a5f;">
+                        <a href="<?= htmlspecialchars($sfVal('promo2_link', base_url('store/category'))) ?>" class="btn btn-sm px-3 py-2 fw-semibold text-white rounded-3" style="background:#3bb77e;">
                             <?= htmlspecialchars($sfVal('promo2_btn_text', 'Explore More')) ?> <i class="fas fa-arrow-right ms-1"></i>
                         </a>
                     </div>
-                    <img src="<?= base_url($promo2Img) ?>" alt="Promo 2" onerror="this.style.display='none';">
                 </div>
             </div>
         </div>
@@ -353,7 +401,7 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
 <section class="py-4">
     <div class="container">
         <div class="ny-section-head">
-            <h2 class="ny-section-title"><?= __('store.featured_categories') ?? 'Featured Categories' ?></h2>
+            <h2 class="ny-section-title"><?= __('store.featured_categories') ?: 'Categories' ?></h2>
             <div class="d-flex gap-2">
                 <button type="button" class="btn btn-sm btn-light border rounded-circle" onclick="document.getElementById('nyCatStrip').scrollBy({left:-260,behavior:'smooth'})"><i class="fas fa-chevron-left"></i></button>
                 <button type="button" class="btn btn-sm btn-light border rounded-circle" onclick="document.getElementById('nyCatStrip').scrollBy({left:260,behavior:'smooth'})"><i class="fas fa-chevron-right"></i></button>

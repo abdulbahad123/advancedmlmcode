@@ -954,6 +954,18 @@ public function change_currency($currency_code = null){
 	}
 
 
+	public function milestones(){
+		$userdetails = $this->userdetails();
+		if(empty($userdetails)){ redirect('/login'); }
+
+		$this->load->model('Milestone_model');
+		$data['title'] = 'Milestones & Rewards';
+		$data['userdetails'] = $userdetails;
+		$data['progress'] = $this->Milestone_model->getUserProgress((int)$userdetails['id']);
+
+		$this->view($data, 'milestones/index', 'usercontrol');
+	}
+
 	public function leaderboard(){
 		$userdetails = $this->userdetails();
 		if(empty($userdetails)){ redirect('/login'); }

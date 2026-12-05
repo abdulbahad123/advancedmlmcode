@@ -1585,3 +1585,6 @@ $lang['leave_blank_to_keep']  = 'Leave blank to keep current password';
  * Missing keys — added for theme compatibility (default & starter2026)
  * ----------------------------------------------------------------------- */
 /* ── Keys added for generated theme (SSR) ── */
+
+$lang['shop'] = 'Shop';
+$lang['featured_categories'] = 'Categories';

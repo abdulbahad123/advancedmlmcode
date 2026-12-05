@@ -5,7 +5,7 @@
     if($SiteSetting['google_analytics']){ echo $SiteSetting['google_analytics']; }
     if($SiteSetting['faceboook_pixel']){ echo $SiteSetting['faceboook_pixel']; }
 
-    $logo = $SiteSetting['front-side-themes-logo'] ? 'assets/images/site/'.$SiteSetting['front-side-themes-logo'] : 'assets/login/index1/img/logo.png';
+    $logo = 'assets/images/nooryak_networkloog.png';
     echo '<link rel="icon" href="'. base_url('assets/images/' . ($SiteSetting['favicon'] ? 'site/'.$SiteSetting['favicon'] : 'fav.png')) .'" type="image/*" sizes="16x16">';
 
     $global_script_status = (array)json_decode($SiteSetting['global_script_status'],1);
@@ -85,8 +85,8 @@
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="<?= base_url() ?>">
             <img src="<?= base_url($logo) ?>"
-                 <?= ($SiteSetting['front_custom_logo_size']) ? 'class="customLogoClass me-2"' : 'class="me-2"' ?>
-                 style="height:36px;width:auto;"
+                 class="me-2"
+                 style="height:60px;max-height:60px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(0,0,0,0.45));"
                  alt="<?= htmlspecialchars($SiteSetting['name'] ?? 'Nooryak-Network') ?>">
         </a>
 

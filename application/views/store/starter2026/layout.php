@@ -374,10 +374,14 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
     }
     .s26-nav-link { font-weight: 600; font-size: 14.5px; color: #1e293b !important; }
     .s26-nav-link.active { color: #22a06b !important; }
-    .s26-footer { background: #ffffff !important; color: #334155 !important; border-top: 1px solid #e2e8f0; padding: 54px 0 28px !important; }
-    .s26-footer h6 { color: #0f172a !important; font-weight: 700 !important; font-size: 16px !important; margin-bottom: 16px !important; }
-    .s26-footer ul li a { color: #475569 !important; font-size: 14px !important; }
-    .s26-footer ul li a:hover { color: #16a34a !important; }
+    .s26-footer { background: #0b0f19 !important; color: #e2e8f0 !important; border-top: 1px solid #1e293b; padding: 54px 0 28px !important; }
+    .s26-footer h6 { color: #ffffff !important; font-weight: 700 !important; font-size: 16px !important; margin-bottom: 16px !important; }
+    .s26-footer ul li, .s26-footer ul li span, .s26-footer p, .s26-footer small { color: #cbd5e1 !important; }
+    .s26-footer ul li a { color: #e2e8f0 !important; font-size: 14px !important; }
+    .s26-footer ul li a:hover { color: #fb923c !important; }
+    .s26-footer .text-dark, .s26-footer .text-muted { color: #e2e8f0 !important; }
+    .s26-footer-bottom { border-top: 1px solid #1e293b; padding-top: 20px; margin-top: 28px; color: #cbd5e1 !important; }
+    .s26-footer-copy { color: #cbd5e1 !important; }
     </style>
 
     <header class="s26-header bg-white border-bottom" id="s26Header">
@@ -386,11 +390,11 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
 
                 <!-- Logo -->
                 <a class="s26-logo flex-shrink-0" href="<?= $home_link ?>">
-                    <img alt="<?= htmlspecialchars($store_setting['name'] ?? 'Store') ?>"
-                         src="<?= $logo ?>"
-                         onerror="this.src='<?= base_url('assets/store/default/img/logo.png') ?>';"
-                         height="<?= $storelogoheight ?>"
-                         <?= $storelogowidthstr ?>
+                    <img alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak Network') ?>"
+                         src="<?= base_url('assets/images/nooryak_networkloog.png') ?>"
+                         onerror="this.src='<?= $logo ?>';"
+                         height="48"
+                         style="width:auto;max-height:50px;object-fit:contain;"
                     >
                 </a>
 
@@ -639,10 +643,10 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                 <div class="col-lg-3 col-md-6">
                     <div class="mb-3">
                         <a href="<?= $home_link ?>">
-                            <img src="<?= $logo ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Store') ?>"
-                                 onerror="this.src='<?= base_url('assets/store/default/img/logo.png') ?>';"
-                                 height="<?= $storelogoheight ?>"
-                                 <?= $storelogowidthstr ?>>
+                            <img src="<?= base_url('assets/images/nooryak_networkloog.png') ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak Network') ?>"
+                                 onerror="this.src='<?= $logo ?>';"
+                                 height="48"
+                                 style="width:auto;max-height:52px;object-fit:contain;">
                         </a>
                     </div>
                     <ul class="list-unstyled small" style="color:#475569;">
@@ -744,24 +748,11 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                             &copy; <?= date('Y') ?> <?= htmlspecialchars($store_setting['name'] ?? 'Nooryak-Network Store') ?>. <?= __('store.all_rights_reserved') ?? 'All rights reserved.' ?>
                         <?php endif; ?>
                     </span>
-                    <a href="<?= $base_url ?>policy" class="s26-footer-policy-link"><?= __('store.policy') ?></a>
+                    <a href="<?= $base_url ?>policy" class="s26-footer-policy-link text-light"><?= __('store.policy') ?></a>
                     <button type="button" class="ny-store-disclaimer-btn" data-bs-toggle="modal" data-bs-target="#nyDisclaimerModal">
                         <i class="fas fa-exclamation-triangle me-1"></i>Demo Disclaimer Notice
                     </button>
                 </div>
-                <!-- Payment Gateways -->
-                <?php if (function_exists('get_payment_gateways')): ?>
-                <div class="d-flex flex-wrap gap-2 align-items-center">
-                    <?php
-                    $payments = get_payment_gateways();
-                    foreach ($payments as $payment) {
-                        if (!empty($payment['status'])) {
-                            echo '<img alt="' . htmlspecialchars($payment['title']) . '" src="' . base_url($payment['icon']) . '" width="48" height="24" style="opacity:0.6;filter:grayscale(50%)" title="' . htmlspecialchars($payment['title']) . '" onerror="this.onerror=null;this.style.display=\'none\'">';
-                        }
-                    }
-                    ?>
-                </div>
-                <?php endif; ?>
             </div>
         </div>
     </footer>

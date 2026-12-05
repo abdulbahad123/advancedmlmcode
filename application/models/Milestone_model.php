@@ -286,5 +286,114 @@ class Milestone_model extends CI_Model {
 
         return true;
     }
+
+    public function getUserProgress($userId) {
+        $userId = (int)$userId;
+        $rules = $this->getRules(true);
+
+        $affCntRow = $this->db->query(
+            "SELECT COUNT(*) AS cnt FROM users WHERE refid = ? AND type = 'user'",
+            [$userId]
+        )->row_array();
+        $affiliateCount = (int)($affCntRow['cnt'] ?? 0);
+
+        $payoutRows = $this->db->query(
+            "SELECT * FROM milestone_payouts WHERE user_id = ? ORDER BY id DESC",
+            [$userId]
+        )->result_array();
+
+        $paidMap = [];
+        $totalEarned = 0.0;
+        foreach ($payoutRows as $pr) {
+            $paidMap[(int)$pr['rule_id'] . ':' . (int)$pr['related_user_id']] = $pr;
+            $totalEarned += (float)$pr['bonus_amount'];
+        }
+
+        $referralRules = [];
+        $purchaseRules = [];
+        foreach ($rules as $r) {
+            $target = max(1, (int)$r['target_count']);
+            if ($r['rule_type'] === 'referral_count') {
+                $paid = isset($paidMap[(int)$r['id'] . ':0']);
+                $pct = min(100, (int)round(($affiliateCount / $target) * 100));
+                $referralRules[] = array_merge($r, [
+                    'current_count' => $affiliateCount,
+                    'remaining'     => max(0, $target - $affiliateCount),
+                    'pct'           => $pct,
+                    'achieved'      => $paid,
+                ]);
+            } else {
+                $purchaseRules[] = $r;
+            }
+        }
+
+        // Per-referred-buyer product purchase progress
+        $buyers = $this->db->query(
+            "SELECT u.id, u.username, u.firstname, u.lastname,
+                    COALESCE(SUM(CASE WHEN o.status = 1 THEN op.quantity ELSE 0 END), 0) AS total_qty
+             FROM users u
+             LEFT JOIN `order` o ON o.user_id = u.id
+             LEFT JOIN order_products op ON op.order_id = o.id
+             WHERE u.refid = ? AND u.type = 'user'
+             GROUP BY u.id
+             ORDER BY total_qty DESC, u.id DESC",
+            [$userId]
+        )->result_array();
+
+        $maxPurchaseTarget = 0;
+        foreach ($purchaseRules as $pr) {
+            if ((int)$pr['target_count'] > $maxPurchaseTarget) {
+                $maxPurchaseTarget = (int)$pr['target_count'];
+            }
+        }
+
+        $buyerProgress = [];
+        foreach ($buyers as $b) {
+            $qty = (int)($b['total_qty'] ?? 0);
+            $nextTarget = $maxPurchaseTarget;
+            $nextRuleTitle = '';
+            $nextBonus = 0;
+            $unlockedForBuyer = 0;
+            foreach ($purchaseRules as $pr) {
+                $key = (int)$pr['id'] . ':' . (int)$b['id'];
+                if (isset($paidMap[$key])) {
+                    $unlockedForBuyer++;
+                } elseif ($nextRuleTitle === '' && $qty < (int)$pr['target_count']) {
+                    $nextTarget = (int)$pr['target_count'];
+                    $nextRuleTitle = $pr['title'];
+                    $nextBonus = (float)$pr['bonus_amount'];
+                }
+            }
+            if ($nextRuleTitle === '' && !empty($purchaseRules)) {
+                $last = end($purchaseRules);
+                $nextTarget = (int)$last['target_count'];
+                $nextRuleTitle = $last['title'];
+                $nextBonus = (float)$last['bonus_amount'];
+            }
+            $pct = $nextTarget > 0 ? min(100, (int)round(($qty / $nextTarget) * 100)) : 0;
+            $buyerProgress[] = [
+                'id'            => (int)$b['id'],
+                'username'      => $b['username'],
+                'name'          => trim(($b['firstname'] ?? '') . ' ' . ($b['lastname'] ?? '')) ?: $b['username'],
+                'total_qty'     => $qty,
+                'next_target'   => $nextTarget,
+                'next_title'    => $nextRuleTitle,
+                'next_bonus'    => $nextBonus,
+                'remaining'     => max(0, $nextTarget - $qty),
+                'pct'           => $pct,
+                'unlocked_cnt'  => $unlockedForBuyer,
+                'all_unlocked'  => !empty($purchaseRules) && $unlockedForBuyer >= count($purchaseRules),
+            ];
+        }
+
+        return [
+            'affiliate_count' => $affiliateCount,
+            'total_earned'    => $totalEarned,
+            'unlocked_count'  => count($payoutRows),
+            'referral_rules'  => $referralRules,
+            'purchase_rules'  => $purchaseRules,
+            'buyer_progress'  => $buyerProgress,
+        ];
+    }
 }
 

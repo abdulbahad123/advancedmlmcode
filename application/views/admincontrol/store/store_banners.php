@@ -71,9 +71,52 @@ $val = function($key, $default = '') use ($sf) {
 								</div>
 							</div>
 							<div class="mb-2">
-								<label class="form-label small fw-semibold">Hero Image Upload (or URL below)</label>
+								<label class="form-label small fw-semibold">Hero Slide 1 Image Upload (or URL below)</label>
 								<input type="file" name="hero_image_file" class="form-control form-control-sm mb-1" accept="image/*">
 								<input type="text" name="sf[hero_image]" class="form-control form-control-sm" value="<?= htmlspecialchars($val('hero_image', 'assets/images/site/nooryak-store-hero.jpg')) ?>">
+							</div>
+						</div>
+
+						<div class="border rounded p-3 mt-3">
+							<h6 class="fw-bold text-primary mb-2">Hero Slide 2 &amp; Slide 3 (Carousel)</h6>
+							<div class="row g-2 mb-2">
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 2 Badge</label>
+									<input type="text" name="sf[hero2_badge]" class="form-control form-control-sm" value="<?= htmlspecialchars($val('hero2_badge', 'Limited Time Flash Deals')) ?>">
+								</div>
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 2 Headline</label>
+									<input type="text" name="sf[hero2_title]" class="form-control form-control-sm" value="<?= htmlspecialchars($val('hero2_title', 'Trending Lifestyle & Beauty Offers')) ?>">
+								</div>
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 2 Button Text</label>
+									<input type="text" name="sf[hero2_btn_text]" class="form-control form-control-sm" value="<?= htmlspecialchars($val('hero2_btn_text', 'Explore Deals')) ?>">
+								</div>
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 2 Image Upload</label>
+									<input type="file" name="hero2_image_file" class="form-control form-control-sm" accept="image/*">
+									<input type="hidden" name="sf[hero2_image]" value="<?= htmlspecialchars($val('hero2_image', '')) ?>">
+								</div>
+							</div>
+							<hr class="my-2">
+							<div class="row g-2">
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 3 Badge</label>
+									<input type="text" name="sf[hero3_badge]" class="form-control form-control-sm" value="<?= htmlspecialchars($val('hero3_badge', 'Partner Exclusive Rewards')) ?>">
+								</div>
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 3 Headline</label>
+									<input type="text" name="sf[hero3_title]" class="form-control form-control-sm" value="<?= htmlspecialchars($val('hero3_title', 'New Arrivals With Fast INR Cashback')) ?>">
+								</div>
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 3 Button Text</label>
+									<input type="text" name="sf[hero3_btn_text]" class="form-control form-control-sm" value="<?= htmlspecialchars($val('hero3_btn_text', 'Browse Store')) ?>">
+								</div>
+								<div class="col-6">
+									<label class="form-label small fw-semibold">Slide 3 Image Upload</label>
+									<input type="file" name="hero3_image_file" class="form-control form-control-sm" accept="image/*">
+									<input type="hidden" name="sf[hero3_image]" value="<?= htmlspecialchars($val('hero3_image', '')) ?>">
+								</div>
 							</div>
 						</div>
 					</div>
@@ -222,3 +265,4 @@ $val = function($key, $default = '') use ($sf) {
 		</form>
 	</div>
 </div>
+

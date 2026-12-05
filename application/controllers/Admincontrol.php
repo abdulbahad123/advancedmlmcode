@@ -22081,6 +22081,8 @@ class Admincontrol extends MY_Controller {
 
 			$uploadMap = [
 				'hero_image_file'        => 'hero_image',
+				'hero2_image_file'       => 'hero2_image',
+				'hero3_image_file'       => 'hero3_image',
 				'promo1_image_file'      => 'promo1_image',
 				'promo2_image_file'      => 'promo2_image',
 				'split_promo_image_file' => 'split_promo_image',

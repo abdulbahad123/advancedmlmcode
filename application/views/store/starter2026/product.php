@@ -168,8 +168,91 @@ $review_list = $review_list ?? [];
 
 
 <!-- ═══════════════════════════════════════════════════════════════
-     PRODUCT DETAIL — Main Grid
+     PRODUCT DETAIL — Main Grid (Enhanced Modern UI/UX)
      ═══════════════════════════════════════════════════════════════ -->
+<style>
+.s26-product-detail {
+    padding: 28px 0 60px;
+}
+.s26-gallery {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+.s26-gallery-main {
+    background: #f8fafc;
+    border-radius: 14px;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 16px;
+}
+.s26-gallery-main img {
+    max-height: 390px;
+    transition: transform .3s ease;
+}
+.s26-gallery-main:hover img {
+    transform: scale(1.04);
+}
+.s26-gallery-thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+.s26-gallery-thumbs img {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.s26-gallery-thumbs img.active,
+.s26-gallery-thumbs img:hover {
+    border-color: #22a06b;
+    transform: translateY(-2px);
+}
+.s26-product-info {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+.s26-product-info .product-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+.s26-price-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+.s26-btn-addcart,
+.btn-cart-add {
+    background: linear-gradient(135deg, #22a06b, #15803d) !important;
+    border: 0 !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    padding: 12px 24px !important;
+    box-shadow: 0 8px 18px rgba(34, 160, 107, 0.25);
+}
+.s26-btn-addcart:hover,
+.btn-cart-add:hover {
+    filter: brightness(1.05);
+}
+</style>
 <section class="s26-product-detail single-product" data-product-id="<?= $product['product_id'] ?>" data-product-image="<?= htmlspecialchars($product_featured_image) ?>">
     <div class="container">
         <div class="row g-4 g-lg-5">
