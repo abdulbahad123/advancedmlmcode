@@ -99,7 +99,7 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
 .ny-bento-title {
     font-size: 32px;
     font-weight: 800;
-    color: #ffffff;
+    color: #0f172a;
     line-height: 1.2;
     margin-bottom: 22px;
 }
@@ -122,7 +122,7 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
     padding: 24px 26px;
 }
 .ny-side-promo__content { position: relative; z-index: 2; max-width: 72%; }
-.ny-side-promo h4 { font-size: 19px; font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+.ny-side-promo h4 { font-size: 19px; font-weight: 800; color: #0f172a; margin-bottom: 14px; }
 .ny-side-promo img {
     position: absolute;
     inset: 0;
