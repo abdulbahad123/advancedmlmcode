@@ -1,255 +1,270 @@
 <?php
-/**
- * Starter 2026 — Category / Product Listing Page
- *
- * @contract  Store API v1 — page: category
- * @endpoint  GET store/api/v1/pages/category/{slug}
- *
- * GLOBALS  $store_setting, $client, $home_link, $base_url, $category_tree, $add_tocart_url
- *
- * PAGE VARIABLES
- *   $settings      array   Store settings
- *   $category      array   Current category row (id, name, slug, image). Empty for "all"
- *   $category_tree array   Full category tree for sidebar nav
- *   $colors        array   All distinct product variation colours
- *   $tags          array   All distinct product tags
- *   $user_id       int     Affiliate user ID (0 if none)
- */
+$catCounts = $category_counts ?? [];
+$allCount = (int)($all_products_count ?? 0);
+$activeSlug = isset($category['slug']) ? $category['slug'] : '';
+$initialSearch = $this->input->get('search', true) ?: '';
 ?>
+<style>
+.ny-shop-banner {
+    background: linear-gradient(120deg, #f1f5f9 0%, #e2e8f0 50%, #f8fafc 100%);
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin: 18px 0 24px;
+}
+.ny-shop-cat-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 2px;
+}
+.ny-shop-cat-strip::-webkit-scrollbar { display: none; }
+.ny-shop-cat-pill {
+    flex: 0 0 auto;
+    text-align: center;
+    text-decoration: none;
+    color: #334155;
+    width: 78px;
+}
+.ny-shop-cat-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    overflow: hidden;
+    transition: all .15s ease;
+}
+.ny-shop-cat-pill.active .ny-shop-cat-circle,
+.ny-shop-cat-pill:hover .ny-shop-cat-circle {
+    border-color: #22a06b;
+    box-shadow: 0 4px 12px rgba(34, 160, 107, 0.18);
+}
+.ny-shop-cat-circle img { width: 100%; height: 100%; object-fit: cover; }
+.ny-shop-sidebar {
+    background: #fff;
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 20px;
+}
+.ny-shop-sidebar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.ny-cat-radio-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 4px;
+    text-decoration: none;
+    color: #334155;
+    font-size: 13.5px;
+    border-radius: 8px;
+}
+.ny-cat-radio-row:hover,
+.ny-cat-radio-row.active {
+    background: #f0f9ff;
+    color: #0369a1;
+    font-weight: 600;
+}
+.ny-cat-radio-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.ny-cat-radio-row.active .ny-cat-radio-dot {
+    border-color: #0284c7;
+    background: radial-gradient(circle, #0284c7 45%, transparent 50%);
+}
+</style>
 
-<?php if($category) { ?>
-<?php
-    $image = $category['image'] != '' ? 'assets/images/product/upload/thumb/' . $category['image'] : '';
-    $background_image = $category['background_image'] != '' ? 'assets/images/product/upload/thumb/' . $category['background_image'] : '';
-?>
-<!-- Category Banner -->
-<section class="s26-category-banner" <?php if($background_image): ?>style="background-image: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(37,99,235,0.7)), url(<?= base_url($background_image) ?>); background-size: cover; background-position: center;"<?php endif; ?>>
-    <div class="container">
-        <div class="s26-category-banner__inner">
-            <?php if($image): ?>
-            <div class="s26-category-banner__img">
-                <img src="<?= base_url($image) ?>" alt="<?= htmlspecialchars($category['name']) ?>">
+<!-- Shop Top Banner + Circular Category Strip -->
+<div class="container">
+    <div class="ny-shop-banner">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-3">
+                <h2 class="fw-bold mb-1 text-dark"><?= isset($category['name']) ? htmlspecialchars($category['name']) : 'Shop' ?></h2>
+                <nav class="small text-muted" aria-label="Breadcrumb">
+                    <a href="<?= $home_link ?>" class="text-decoration-none text-muted"><?= __('store.home') ?? 'Home' ?></a>
+                    <span class="mx-1">/</span>
+                    <a href="<?= $base_url ?>category" class="text-decoration-none text-primary">Shop</a>
+                    <?php if (isset($category['name'])): ?>
+                        <span class="mx-1">/</span>
+                        <span class="text-dark fw-semibold"><?= htmlspecialchars($category['name']) ?></span>
+                    <?php endif; ?>
+                </nav>
             </div>
-            <?php endif; ?>
-            <div class="s26-category-banner__text">
-                <h1><?= htmlspecialchars($category['name']) ?></h1>
-                <p><?= (!empty($category['description'])) ? $category['description'] : __('store.category_description_if_not_exist') ?? 'Explore our curated collection' ?></p>
+            <div class="col-lg-9 d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-light border rounded-circle flex-shrink-0" onclick="document.getElementById('nyShopCatStrip').scrollBy({left:-220,behavior:'smooth'})"><i class="fas fa-chevron-left"></i></button>
+                <div class="ny-shop-cat-strip flex-grow-1" id="nyShopCatStrip">
+                    <a href="<?= $base_url ?>category" class="ny-shop-cat-pill <?= $activeSlug === '' ? 'active' : '' ?>">
+                        <div class="ny-shop-cat-circle"><i class="fas fa-th-large text-success fs-5"></i></div>
+                        <div class="small fw-semibold">All</div>
+                    </a>
+                    <?php if (!empty($category_tree)): foreach ($category_tree as $cat):
+                        $cImg = !empty($cat['image'])
+                            ? base_url('assets/images/product/upload/thumb/' . $cat['image'])
+                            : base_url('assets/store/default/img/no-image.png');
+                    ?>
+                    <a href="<?= base_url('store/category/' . $cat['slug']) ?>" class="ny-shop-cat-pill <?= $activeSlug === $cat['slug'] ? 'active' : '' ?>">
+                        <div class="ny-shop-cat-circle">
+                            <img src="<?= $cImg ?>" alt="<?= htmlspecialchars($cat['name']) ?>" onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>';">
+                        </div>
+                        <div class="small text-truncate"><?= htmlspecialchars($cat['name']) ?></div>
+                    </a>
+                    <?php endforeach; endif; ?>
+                </div>
+                <button type="button" class="btn btn-sm btn-light border rounded-circle flex-shrink-0" onclick="document.getElementById('nyShopCatStrip').scrollBy({left:220,behavior:'smooth'})"><i class="fas fa-chevron-right"></i></button>
             </div>
         </div>
     </div>
-</section>
-<?php } ?>
-
-<!-- Breadcrumb -->
-<div class="container">
-    <nav class="s26-breadcrumb" aria-label="Breadcrumb">
-        <a href="<?= $home_link ?>"><?= __('store.home') ?? 'Home' ?></a>
-        <span class="separator"><i class="fas fa-chevron-right"></i></span>
-        <a href="<?= $base_url ?>category"><?= __('store.categories') ?? 'Categories' ?></a>
-        <?php if(isset($category['name'])): ?>
-        <span class="separator"><i class="fas fa-chevron-right"></i></span>
-        <span class="current"><?= htmlspecialchars($category['name']) ?></span>
-        <?php endif; ?>
-    </nav>
 </div>
 
-<!-- Main Content -->
-<section class="s26-category-page">
+<!-- Main Shop Content -->
+<section class="pb-5">
     <div class="container">
         <div class="row g-4">
-
-            <!-- ═══════════ SIDEBAR ═══════════ -->
-            <div class="col-lg-3">
-                <div class="s26-sidebar" id="s26-sidebar">
-
-                    <!-- Mobile Filter Toggle (visible on mobile only via offcanvas) -->
-                    <div class="s26-sidebar__header d-lg-none d-flex align-items-center justify-content-between mb-3">
-                        <h5 class="fw-bold mb-0"><?= __('store.filters') ?? 'Filters' ?></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-
-                    <!-- Category Tree -->
-                    <div class="s26-sidebar-block">
-                        <h6 class="s26-sidebar-block__title">
-                            <i class="fas fa-layer-group"></i>
-                            <?= __('store.related_categories') ?? 'Categories' ?>
-                        </h6>
-                        <?php
-                        $activeCatId = isset($category['id']) ? (int)$category['id'] : 0;
-                        function display_with_children($parentRow, $level = 0, $activeCatId = 0) {
-                            $space = $level > 0 ? str_repeat("", $level).' ' : '';
-                            foreach ($parentRow as $row) {
-                                $hasChildren = !empty($row['children']);
-                                $isActive = ((int)$row['id'] === $activeCatId);
-                                echo '<li data-id="'. (int)$row['id'] .'" class="s26-cat-item '. ($hasChildren ? 'has-children ' : '') . ($isActive ? 'is-active' : '') .'">';
-                                echo '<span>'. $space .'<a href="'. base_url('store/category/'. $row['slug']) .'">'. htmlspecialchars($row['name']) .'</a></span>';
-                                if ($hasChildren) {
-                                    echo '<button type="button" class="s26-cat-toggle" aria-expanded="false" aria-label="Toggle subcategories"><i class="fas fa-chevron-down"></i></button>';
-                                    echo '<ul class="s26-cat-children" style="display: none;">';
-                                    display_with_children($row['children'], $level + 1, $activeCatId);
-                                    echo '</ul>';
-                                }
-                                echo '</li>';
-                            }
-                        }
-
-                        echo '<ul class="s26-category-tree category_block">';
-                        echo '<li data-id="0" class="s26-cat-item '. ($activeCatId === 0 ? 'is-active' : '') .'"><span><a href="'. base_url('store/category/') .'">'.__('store.all_categories').'</a></span></li>';
-                        display_with_children($category_tree, 0, $activeCatId);
-                        echo '</ul>';
-                        ?>
-                    </div>
-
-                    <!-- Search Filter -->
-                    <div class="s26-sidebar-block">
-                        <h6 class="s26-sidebar-block__title">
-                            <i class="fas fa-search"></i>
-                            <?= __('store.refine_by') ?? 'Refine By' ?>
-                        </h6>
-                        <div class="s26-sidebar-search">
-                            <div class="s26-filter-input-wrap">
-                                <i class="fas fa-search"></i>
-                                <input id="searchProduct" type="text" placeholder="<?= __('store.enter_keywords') ?? 'Search products...' ?>" class="s26-filter-input">
-                                <img src="<?= base_url('assets/store/default/img/cancel.png') ?>" class="cancel-img" alt="<?= __('store.cancel') ?? 'Cancel' ?>" style="display:none;cursor:pointer;width:14px;position:absolute;right:12px;top:50%;transform:translateY(-50%);">
-                            </div>
-                            <a href="javascript:void(0);" id="clear-all-search" class="s26-clear-link">
-                                <i class="fas fa-times-circle"></i> <?= __('store.clear_all') ?? 'Clear All' ?>
-                            </a>
+            <!-- Left Filter Sidebar -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="ny-shop-sidebar" id="s26-sidebar">
+                    <!-- Categories -->
+                    <div class="mb-4">
+                        <div class="ny-shop-sidebar-title">
+                            <span>Categories</span>
+                            <i class="fas fa-chevron-up small text-muted"></i>
                         </div>
+                        <a href="<?= $base_url ?>category" class="ny-cat-radio-row <?= $activeSlug === '' ? 'active' : '' ?>">
+                            <span class="ny-cat-radio-dot"></span>
+                            <span>All <small class="text-muted">(<?= $allCount ?>)</small></span>
+                        </a>
+                        <?php if (!empty($category_tree)): foreach ($category_tree as $cat):
+                            $cImg = !empty($cat['image'])
+                                ? base_url('assets/images/product/upload/thumb/' . $cat['image'])
+                                : base_url('assets/store/default/img/no-image.png');
+                            $cnt = (int)($catCounts[$cat['id']] ?? 0);
+                        ?>
+                        <a href="<?= base_url('store/category/' . $cat['slug']) ?>" class="ny-cat-radio-row <?= $activeSlug === $cat['slug'] ? 'active' : '' ?>">
+                            <span class="ny-cat-radio-dot"></span>
+                            <img src="<?= $cImg ?>" alt="" class="rounded-circle flex-shrink-0" style="width:24px;height:24px;object-fit:cover;" onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>';">
+                            <span class="text-truncate"><?= htmlspecialchars($cat['name']) ?> <small class="text-muted">(<?= $cnt ?>)</small></span>
+                        </a>
+                        <?php endforeach; endif; ?>
                     </div>
+
+                    <hr class="my-3">
 
                     <!-- Price Range -->
-                    <div class="s26-sidebar-block">
-                        <h6 class="s26-sidebar-block__title">
-                            <i class="fas fa-tag"></i>
-                            <?= __('store.price') ?? 'Price' ?>
-                        </h6>
-                        <div class="s26-price-slider">
-                            <div id="slider-range" class="mb-3"></div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <span class="s26-price-label" id="slider-range-value1"></span>
-                                <span class="s26-price-divider">—</span>
-                                <span class="s26-price-label" id="slider-range-value2"></span>
-                            </div>
-                            <a href="javascript:void(0);" id="filter-price-range" class="s26-btn-filter">
-                                <i class="fas fa-filter"></i> <?= __('store.filter') ?? 'Apply Filter' ?>
-                            </a>
-                            <form>
-                                <input type="hidden" name="min-value" value="0">
-                                <input type="hidden" name="max-value" value="10000">
-                            </form>
+                    <div class="mb-4">
+                        <div class="ny-shop-sidebar-title">
+                            <span><?= __('store.price') ?? 'Price' ?></span>
+                            <i class="fas fa-chevron-up small text-muted"></i>
                         </div>
+                        <div id="slider-range" class="my-3"></div>
+                        <div class="small text-muted mb-2">
+                            Price <strong id="slider-range-value1"></strong> &ndash; <strong id="slider-range-value2"></strong>
+                        </div>
+                        <a href="javascript:void(0);" id="filter-price-range" class="btn btn-sm btn-outline-primary w-100 rounded-3">
+                            <i class="fas fa-filter me-1"></i> <?= __('store.filter') ?? 'Apply Filter' ?>
+                        </a>
+                        <input type="hidden" name="min-value" value="0">
+                        <input type="hidden" name="max-value" value="10000">
                     </div>
 
-                    <!-- Rating Filter -->
-                    <div class="s26-sidebar-block">
-                        <h6 class="s26-sidebar-block__title">
-                            <i class="fas fa-star"></i>
-                            <?= __('store.product_rating') ?? 'Rating' ?>
-                        </h6>
-                        <div class="s26-rating-filter sidebar-rating-filter">
-                            <?php for($r = 5; $r >= 1; $r--): ?>
-                            <label class="s26-rating-option filter-rating-row">
+                    <hr class="my-3">
+
+                    <!-- Offer Status -->
+                    <div class="mb-4">
+                        <div class="ny-shop-sidebar-title">
+                            <span>Offer Status</span>
+                            <i class="fas fa-chevron-up small text-muted"></i>
+                        </div>
+                        <label class="d-flex align-items-center gap-2 small mb-2" style="cursor:pointer">
+                            <input type="radio" name="offer-status" value="0" checked> All (Off Sale + On Sale)
+                        </label>
+                        <label class="d-flex align-items-center gap-2 small" style="cursor:pointer">
+                            <input type="radio" name="offer-status" value="1"> On Sale
+                        </label>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <!-- Ratings -->
+                    <div>
+                        <div class="ny-shop-sidebar-title">
+                            <span>Ratings</span>
+                            <i class="fas fa-chevron-up small text-muted"></i>
+                        </div>
+                        <label class="d-flex align-items-center gap-2 small mb-2" style="cursor:pointer">
+                            <input type="radio" name="rating-filter" value="" id="clear-rating-filter" checked> All
+                        </label>
+                        <?php for ($r = 5; $r >= 1; $r--): ?>
+                        <label class="d-flex align-items-center justify-content-between small mb-1" style="cursor:pointer">
+                            <span class="d-flex align-items-center gap-2">
                                 <input type="radio" name="rating-filter" value="<?= $r ?>">
-                                <div class="s26-rating-stars">
-                                    <?php for($s = 1; $s <= 5; $s++): ?>
-                                        <i class="<?= $s <= $r ? 'fas' : 'far' ?> fa-star"></i>
+                                <span>
+                                    <?php for ($s = 1; $s <= 5; $s++): ?>
+                                        <i class="<?= $s <= $r ? 'fas text-warning' : 'far text-muted' ?> fa-star"></i>
                                     <?php endfor; ?>
-                                </div>
-                                <span class="s26-rating-label">(<?= $r ?>)</span>
-                            </label>
-                            <?php endfor; ?>
-                            <a href="javascript:void(0);" id="clear-rating-filter" class="s26-clear-link">
-                                <i class="fas fa-times-circle"></i> <?= __('store.clear_all') ?? 'Clear' ?>
-                            </a>
-                        </div>
+                                </span>
+                            </span>
+                            <span class="text-muted" style="font-size:11px;">And Up</span>
+                        </label>
+                        <?php endfor; ?>
                     </div>
-
-                    <!-- Color Filter (if enabled) -->
-                    <?php 
-                    if(!empty($store_setting['is_variation_filter'])){ 
-                    ?>
-                    <div class="s26-sidebar-block">
-                        <h6 class="s26-sidebar-block__title">
-                            <i class="fas fa-palette"></i>
-                            <?= __('store.color') ?? 'Color' ?>
-                        </h6>
-                        <div class="s26-color-filter sidebar-colors">
-                            <?php 
-                                if(sizeOf($colors) > 0) {
-                                    for ($i=0; $i < sizeOf($colors); $i++) { 
-                                        echo '<span class="s26-color-swatch" data-color="'.$colors[$i].'" style="background: '.$colors[$i].'"></span>';
-                                    } 
-                                }
-                            ?>
-                        </div>
-                    </div>
-                    <?php } ?>
-
-                    <!-- Tags Filter -->
-                    <div class="s26-sidebar-block">
-                        <h6 class="s26-sidebar-block__title">
-                            <i class="fas fa-tags"></i>
-                            <?= __('store.product_tag') ?? 'Tags' ?>
-                        </h6>
-                        <div class="s26-tag-filter sidebar-tags">
-                            <?php 
-                                if(isset($tags) && sizeOf($tags) > 0) {
-                                    foreach ($tags as $tag) {
-                                        echo '<a href="javascript:void(0);" class="s26-tag-chip" data-tag="'.$tag.'">'.htmlspecialchars($tag).'</a>';
-                                    }
-                                }
-                            ?>
-                        </div>
-                    </div>
-
                 </div>
             </div>
 
-            <!-- ═══════════ PRODUCT GRID ═══════════ -->
+            <!-- Right Product Grid -->
             <div class="col-lg-9">
-
-                <!-- Page Title -->
-                <div class="s26-category-heading">
-                    <h2 class="s26-category-heading__title"><?= (isset($category['name'])) ? htmlspecialchars($category['name']): (__('store.all_categories') ?? 'All Products') ?></h2>
-                </div>
-
-                <!-- Sort Bar -->
-                <div class="s26-sort-bar">
-                    <div class="s26-sort-bar__info">
-                        <span class="s26-sort-bar__count">
-                            <?= __('store.showing') ?? 'Showing' ?> <strong id="show-count">0</strong> / <strong id="total-count">0</strong> <?= __('store.results') ?? 'results' ?>
-                        </span>
-                    </div>
-                    <div class="s26-sort-bar__actions">
-                        <!-- Mobile Filter Button -->
-                        <button class="s26-btn-filter-mobile d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#s26FilterOffcanvas">
-                            <i class="fas fa-sliders-h"></i> <?= __('store.filters') ?? 'Filters' ?>
+                <!-- Toolbar: Search + Sort + Grid/List -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#s26FilterOffcanvas">
+                            <i class="fas fa-sliders-h me-1"></i> <?= __('store.filters') ?? 'Filters' ?>
                         </button>
-                        <div class="s26-sort-select-wrap">
-                            <i class="fas fa-sort-amount-down"></i>
-                            <select id="sort-by" class="s26-sort-select">
-                                <option value="popular" selected><?= __('store.popular_products') ?? 'Popular' ?></option>
-                                <option value="low-to-high"><?= __('store.price_low_to_high') ?? 'Price: Low to High' ?></option>
-                                <option value="high-to-low"><?= __('store.price_high_to_low') ?? 'Price: High to Low' ?></option>
-                                <option value="latest"><?= __('store.newest_first') ?? 'Newest First' ?></option>
-                            </select>
+                        <input id="searchProduct" type="text" class="form-control form-control-sm" style="width:210px;height:38px;"
+                               placeholder="Search Product" value="<?= htmlspecialchars($initialSearch) ?>">
+                        <select id="sort-by" class="form-select form-select-sm" style="width:180px;height:38px;">
+                            <option value="popular" selected>Sort By: Popular</option>
+                            <option value="low-to-high">Price: Low to High</option>
+                            <option value="high-to-low">Price: High to Low</option>
+                            <option value="latest">Newest First</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="small text-muted">
+                            Showing <strong id="show-count">0</strong> / <strong id="total-count">0</strong> results
+                        </span>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-primary active" id="nyGridViewBtn" title="Grid View"><i class="fas fa-th-large"></i></button>
+                            <button type="button" class="btn btn-outline-secondary" id="nyListViewBtn" title="List View"><i class="fas fa-list"></i></button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Product Grid -->
-                <div class="row g-3 product-list">
-                </div>
+                <div class="row g-3 product-list"></div>
 
                 <!-- Load More -->
                 <div class="text-center mt-4">
-                    <a href="javascript:void(0);" class="s26-btn-outline see-more" data-next_page="1" style="display:none">
+                    <a href="javascript:void(0);" class="btn btn-outline-primary rounded-pill px-4 see-more" data-next_page="1" style="display:none">
                         <i class="fas fa-sync-alt me-1"></i> <?= __('store.show_more') ?? 'Show More' ?>
                     </a>
                 </div>
             </div>
-
         </div>
     </div>
 </section>
@@ -260,107 +275,54 @@
         <h5 class="fw-bold mb-0"><i class="fas fa-sliders-h me-2"></i><?= __('store.filters') ?? 'Filters' ?></h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body" id="s26-filter-mobile-body">
-        <!-- Sidebar content cloned here via JS -->
-    </div>
+    <div class="offcanvas-body" id="s26-filter-mobile-body"></div>
 </div>
 
 <?php include APPPATH . 'views/store/starter2026/product-list-template.php'; ?>
 
-<!-- Category Page Styles -->
-
 <script type="text/javascript">
 $(document).ready(function() {
-    // Clone sidebar to mobile offcanvas
     var sidebarHtml = $('#s26-sidebar').html();
     if (sidebarHtml) {
         $('#s26-filter-mobile-body').html(sidebarHtml);
     }
 
-    // Initial load
     load_Product($('#searchProduct').val(), {
-        category_slug : '<?= (isset($category['slug'])) ? $category['slug'] : ""; ?>',
+        category_slug : '<?= addslashes($activeSlug) ?>',
     });
 
-    // Tag filter
-    $(document).on('click', '.sidebar-tags a, .s26-tag-filter a', function() {
-        $(this).toggleClass('active');
-        load_Product($('#searchProduct').val(), {
-            next_page: $(this).data('next_page'),
-        });
-    });
-
-    // Color filter
-    $(document).on('click', '.sidebar-colors span, .s26-color-swatch', function() {
-        $(this).toggleClass('active');
-        load_Product($('#searchProduct').val(), {
-            next_page: $(this).data('next_page'),
-        });
-    });
-
-    // Show more
     $(document).on('click', '.see-more', function() {
-        var url = $(location).attr('href'),
-            parts = url.split("/"),
-            category_slug = parts[parts.length-1];
         load_Product($('#searchProduct').val(), {
             next_page: $(this).data('next_page'),
-            category_slug: category_slug,
+            category_slug: '<?= addslashes($activeSlug) ?>',
         });
     });
 
-    // Search input
-    $('#searchProduct').keyup(function(e) {
-        e.preventDefault();
-        var search = $(this).val();
-        load_Product(search);
+    $('#searchProduct').keyup(function() {
+        load_Product($(this).val());
     });
 
-    // Category tree accordion expand/collapse
-    $(document).on('click', '.s26-cat-toggle', function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        var $btn = $(this);
-        var $item = $btn.closest('.s26-cat-item');
-        var $children = $item.children('.s26-cat-children');
-        var willOpen = !$children.is(':visible');
-        $btn.toggleClass('is-open', willOpen).attr('aria-expanded', willOpen ? 'true' : 'false');
-        $children.stop(true, true).slideToggle(200);
-    });
-
-    // Auto-expand active category trail in sidebar tree
-    $('.s26-category-tree .s26-cat-item.is-active').parents('.s26-cat-children').each(function(){
-        $(this).show();
-        $(this).closest('.s26-cat-item').children('.s26-cat-toggle').addClass('is-open').attr('aria-expanded', 'true');
-    });
-
-    // Sort change
-    $(document).on('change', '#sort-by', function(){
+    $(document).on('change', '#sort-by, input[name="offer-status"]', function() {
         load_Product($('#searchProduct').val());
     });
 
-    // Price filter
-    $(document).on('click', '#filter-price-range', function(){
+    $(document).on('click', '#filter-price-range', function() {
         load_Product($('#searchProduct').val());
     });
 
-    // Rating filter
-    $(document).on('click', 'input[name="rating-filter"]', function(){
+    $(document).on('change', 'input[name="rating-filter"]', function() {
         load_Product($('#searchProduct').val());
     });
 
-    // Clear rating
-    $(document).on('click', '#clear-rating-filter', function(){
-        $('input[name="rating-filter"]:checked').prop('checked', false);
-        load_Product($('#searchProduct').val());
+    $('#nyGridViewBtn').on('click', function() {
+        $(this).addClass('btn-primary active').removeClass('btn-outline-secondary');
+        $('#nyListViewBtn').removeClass('btn-primary active').addClass('btn-outline-secondary');
+        $('.product-list').removeClass('ny-list-mode');
     });
-
-    // Clear all search
-    $(document).on('click', '#clear-all-search', function(){
-        $('input[name="rating-filter"]:checked').prop('checked', false);
-        $('#searchProduct').val('');
-        load_Product($('#searchProduct').val());
+    $('#nyListViewBtn').on('click', function() {
+        $(this).addClass('btn-primary active').removeClass('btn-outline-secondary');
+        $('#nyGridViewBtn').removeClass('btn-primary active').addClass('btn-outline-secondary');
+        $('.product-list').addClass('ny-list-mode');
     });
 });
 
@@ -368,83 +330,57 @@ function load_Product(search, postData) {
     postData = postData || {};
     var data = postData;
     if (typeof data.category_slug === 'undefined') {
-        data.category_slug = '<?= (isset($category['slug'])) ? addslashes($category['slug']) : ""; ?>';
+        data.category_slug = '<?= addslashes($activeSlug) ?>';
     }
     data.search = search;
     data.order_by = $('#sort-by').val();
     data.min_price = $('input[name="min-value"]').val();
     data.max_price = $('input[name="max-value"]').val();
-    if($('input[name="rating-filter"]:checked').length){
-        data.product_avg_rating = $('input[name="rating-filter"]:checked').val();
+    data.on_sale = $('input[name="offer-status"]:checked').val() || 0;
+
+    var ratingVal = $('input[name="rating-filter"]:checked').val();
+    if (ratingVal) {
+        data.product_avg_rating = ratingVal;
     }
 
-    data.colors = [];
-    data.tags = [];
-
-    $('.sidebar-tags a, .s26-tag-filter a').each(function( index ) {
-        if($(this).hasClass('active')){
-            data.tags.push($(this).data('tag'));
-        }
-    });
-
-    $('.sidebar-colors span, .s26-color-swatch').each(function( index ) {
-        if($(this).hasClass('active')){
-            data.colors.push($(this).data('color'));
-        }
-    });
-
     data.request_page = 'category';
-    data.limit = 15;
-    var ajaxReq = 'ToCancelPrevReq';
-    var ajaxReq = $.ajax({
+    data.limit = 16;
+
+    $.ajax({
         url: "<?= base_url() ?>" + 'Store/load_Product',
         type: 'POST',
         dataType: 'JSON',
         data: data,
-        beforeSend : function() {
-            if(ajaxReq != 'ToCancelPrevReq' && ajaxReq.readyState < 4) {
-                ajaxReq.abort();
-            }
-        },
         success: function(res) {
-            if(res.category) {
-                if(postData.next_page && postData.next_page > 1) {
+            if (res.category) {
+                if (postData.next_page && postData.next_page > 1) {
                     $('.product-list').append(Mustache.render($('#product-list-template').html(), res.category));
                 } else {
                     $('.product-list').html(Mustache.render($('#product-list-template').html(), res.category));
                 }
 
                 $('.see-more').data('next_page', res.category.next_page);
-                if(res.category.is_last_page) {
+                if (res.category.is_last_page) {
                     $('.see-more').hide();
                 } else {
                     $('.see-more').show();
                 }
 
-                if(typeof res.category.total_count !== 'undefined') {
+                if (typeof res.category.total_count !== 'undefined') {
                     $('#total-count').text(res.category.total_count);
                 }
 
-                if(postData.next_page && postData.next_page > 1){
-                    $('#show-count').text((parseInt($('#show-count').text())+res.category.count));
+                if (postData.next_page && postData.next_page > 1) {
+                    $('#show-count').text(parseInt($('#show-count').text(), 10) + res.category.count);
                 } else {
                     $('#show-count').text(res.category.count);
-                };
+                }
             }
         }
     });
 }
 
-<?php if($category) { ?>
-    var c = $('[data-id="<?= $category['id'] ?>"]').parents("li");
-    var ele = c[c.length-1];
-<?php } ?>
-
-// noUiSlider initialization
-$(document).ready(function() {
-    $('.noUi-handle').on('click', function() {
-        $(this).width(50);
-    });
+$(function() {
     var rangeSlider = document.getElementById('slider-range');
     if (rangeSlider && typeof wNumb !== 'undefined' && typeof noUiSlider !== 'undefined') {
         var currencySymbol = $('a[data-currency-symbol]').data('currency-symbol') || '₹';
@@ -452,27 +388,20 @@ $(document).ready(function() {
             decimals: 0,
             thousand: ',',
             prefix: currencySymbol,
-            edit: function(value){
-                if(value == currencySymbol + "10,000") {
-                    return currencySymbol + "10,000 +";
-                } else {
-                    return value;
-                }
+            edit: function(value) {
+                return value == (currencySymbol + "10,000") ? (currencySymbol + "10,000 +") : value;
             }
         });
-        
+
         noUiSlider.create(rangeSlider, {
             start: [0, 10000],
             step: 50,
-            range: {
-                'min': [0],
-                'max': [10000]
-            },
+            range: { 'min': [0], 'max': [10000] },
             format: moneyFormat,
             connect: true
         });
-        
-        rangeSlider.noUiSlider.on('update', function(values, handle) {
+
+        rangeSlider.noUiSlider.on('update', function(values) {
             document.getElementById('slider-range-value1').innerHTML = values[0];
             document.getElementById('slider-range-value2').innerHTML = values[1];
             var rawValues = rangeSlider.noUiSlider.get(true);

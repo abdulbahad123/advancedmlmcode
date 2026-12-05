@@ -196,6 +196,7 @@
     <link href="<?= base_url('assets/template/css/admin-integration.css') ?>?v=<?= av() ?>" rel="stylesheet"/>
     <link href="<?= base_url('assets/template/css/topnav-modern.css') ?>?v=<?= av() ?>" rel="stylesheet"/>
     <link href="<?= base_url('assets/template/css/user-components.css') ?>?v=<?= av() ?>" rel="stylesheet"/>
+    <link href="<?= base_url('assets/template/css/nooryak-orange-theme.css') ?>?v=<?= @filemtime(FCPATH . 'assets/template/css/nooryak-orange-theme.css') ?: 'ny2026' ?>" rel="stylesheet"/>
 
     <!-- jQuery (LOCAL) -->
     <script src="<?= base_url('assets/template/js/jquery-3.7.1.min.js') ?>?v=<?= av() ?>"></script>
@@ -681,6 +682,44 @@
                             <i class="fas fa-moon"></i>
                             <i class="fas fa-sun"></i>
                         </button>
+
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                                <i class="fas <?= (isset($_SESSION['userCurrency']) && $_SESSION['userCurrency'] === 'USD') ? 'fa-dollar-sign' : 'fa-rupee-sign' ?>"></i>
+                                <span class="small"><?= isset($_SESSION['userCurrency']) ? $_SESSION['userCurrency'] : 'INR' ?></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                <li><h6 class="dropdown-header"><i class="fas fa-coins me-2"></i><?= __('user.select_currency') ?></h6></li>
+                                <?php
+                                $currencies = $this->db->query("SELECT * FROM currency WHERE status=1")->result_array();
+                                $currency_icons = ['fa-dollar-sign text-success', 'fa-euro-sign text-primary', 'fa-pound-sign text-warning', 'fa-yen-sign text-danger', 'fa-bitcoin text-info'];
+                                foreach($currencies as $key => $curr): 
+                                    $icon_class = $currency_icons[$key % count($currency_icons)];
+                                ?>
+                                <li><a class="dropdown-item" href="<?= base_url('usercontrol/change_currency/'.$curr['code']) ?>">
+                                    <i class="fas <?= $icon_class ?> me-2"></i><?= $curr['code'] ?>
+                                </a></li>
+                                <?php endforeach; ?>
+                            </ul>
+            </div>
+
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                                <i class="fas fa-language"></i>
+                                <span class="small"><?= isset($_SESSION['userLangName']) ? $_SESSION['userLangName'] : __('user.language') ?></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                <li><h6 class="dropdown-header"><i class="fas fa-globe me-2"></i><?= __('user.select_language') ?></h6></li>
+                                <?php 
+                                $languages = $this->db->query("SELECT * FROM language WHERE status=1")->result_array();
+                                foreach($languages as $lang_item): ?>
+                                <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?= base_url('usercontrol/change_language/'.$lang_item['id']) ?>">
+                                    <img src="<?= base_url($lang_item['flag']) ?>" alt="<?= $lang_item['name'] ?>" width="20" class="rounded-1 flex-shrink-0">
+                                    <?= $lang_item['name'] ?>
+                                </a></li>
+                                <?php endforeach; ?>
+                            </ul>
+            </div>
 
                         <div class="d-none">
                             <?= $CurrencyHtml ?>

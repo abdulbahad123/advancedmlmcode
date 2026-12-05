@@ -117,6 +117,7 @@
     <link href="<?= base_url('assets/template/css/theme-variables.css') ?>?v=<?= av() ?>" rel="stylesheet"/>
     <link href="<?= base_url('assets/template/css/dark-mode-overrides.css') ?>?v=<?= av() ?>" rel="stylesheet"/>
     <link href="<?= base_url('assets/template/css/dashboard-animations.css') ?>?v=<?= av() ?>" rel="stylesheet"/>
+    <link href="<?= base_url('assets/template/css/nooryak-orange-theme.css') ?>?v=<?= @filemtime(FCPATH . 'assets/template/css/nooryak-orange-theme.css') ?: 'ny2026' ?>" rel="stylesheet"/>
     
     <!-- Admin Integration Tools CSS -->
     <link href="<?= base_url('assets/template/css/admin-integration.css') ?>?v=<?= av() ?>" rel="stylesheet"/>
@@ -274,6 +275,46 @@
                             <i class="fas fa-sun"></i>
                         </button>
 
+                        <!-- Currency Dropdown — hidden on xs, visible sm+ -->
+                        <div class="dropdown d-none d-sm-flex">
+                            <button class="topbar-btn dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="fas <?= (isset($_SESSION['userCurrency']) && $_SESSION['userCurrency'] === 'USD') ? 'fa-dollar-sign' : 'fa-rupee-sign' ?>"></i>
+                                <span class="d-none d-md-inline" id="current-currency"><?= isset($_SESSION['userCurrency']) ? $_SESSION['userCurrency'] : 'INR' ?></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><h6 class="dropdown-header"><i class="fas fa-coins me-2"></i><?= __('admin.select_currency') ?></h6></li>
+                                <?php 
+                                $currencies = $this->db->query("SELECT * FROM currency WHERE status=1")->result_array();
+                                $currency_icons = ['fa-dollar-sign text-success', 'fa-euro-sign text-primary', 'fa-pound-sign text-warning', 'fa-yen-sign text-danger', 'fa-bitcoin text-info'];
+                                foreach($currencies as $key => $curr): 
+                                    $icon_class = $currency_icons[$key % count($currency_icons)];
+                                ?>
+                                <li><a class="dropdown-item" href="<?= base_url('Admincontrol/change_currency/'.$curr['code']) ?>">
+                                    <i class="fas <?= $icon_class ?>"></i> <?= $curr['code'] ?> - <?= $curr['title'] ?>
+                                </a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+
+                        <!-- Language Dropdown — hidden on xs/sm, visible md+ -->
+                        <div class="dropdown d-none d-md-flex">
+                            <button class="topbar-btn dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="fas fa-language"></i>
+                                <span class="d-none d-md-inline" id="current-language"><?= isset($_SESSION['userLangName']) ? $_SESSION['userLangName'] : 'English' ?></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><h6 class="dropdown-header"><i class="fas fa-globe me-2"></i><?= __('admin.select_language') ?></h6></li>
+                                <?php 
+                                $languages = $this->db->query("SELECT * FROM language WHERE status=1")->result_array();
+                                foreach($languages as $lang): ?>
+                                <li><a class="dropdown-item" href="<?= base_url('Admincontrol/change_language/'.$lang['id']) ?>">
+                                    <img src="<?= base_url($lang['flag']) ?>" alt="<?= $lang['name'] ?>" class="language-flag" onerror="this.onerror=null;this.style.display='none'">
+                                    <?= $lang['name'] ?>
+                                </a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+
                         <!-- Hidden backend elements for compatibility -->
                         <div style="display: none;">
                           <?= $CurrencyHtml ?>
@@ -385,6 +426,10 @@
                                                 <a href="<?= base_url('admincontrol/milestones') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-trophy"></i>
                                                     <span>Milestones &amp; Rewards</span>
+                                                </a>
+                                                <a href="<?= base_url('admincontrol/store_banners') ?>" class="mobile-nav-subitem">
+                                                    <i class="fas fa-images"></i>
+                                                    <span>Storefront Banners</span>
                                                 </a>
                                                 <?php endif; ?>
                                                 <?php if(can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>
@@ -704,6 +749,9 @@
                                 <?php if(can_admin('marketing')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/milestones') ?>">
                                     <i class="fas fa-trophy"></i> Milestones &amp; Rewards
+                                </a>
+                                <a class="dropdown-item" href="<?= base_url('admincontrol/store_banners') ?>">
+                                    <i class="fas fa-images"></i> Storefront Banners
                                 </a>
                                 <?php endif; ?>
 

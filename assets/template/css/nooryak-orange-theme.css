@@ -1,0 +1,87 @@
+/* Nooryak-Network Orange-Red Gradient Theme (Landing, Admin & User Dashboards) */
+:root {
+    --ny-orange-grad: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0));
+    --ny-orange-border: rgb(255, 61, 0);
+    --ny-orange-solid: rgb(255, 61, 0);
+    --ny-orange-soft: rgba(255, 122, 24, 0.12);
+    --bs-primary: rgb(255, 61, 0);
+    --primary: rgb(255, 61, 0);
+}
+
+/* Primary Buttons & Badges */
+.btn-primary,
+.glass-btn-primary,
+.glass-cta-hero,
+.admin-login-btn,
+.nav-pills .nav-link.active,
+.page-item.active .page-link {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.glass-btn-primary:hover,
+.glass-cta-hero:hover {
+    background: linear-gradient(135deg, rgb(255, 100, 10), rgb(230, 50, 0)) !important;
+    border-color: rgb(230, 50, 0) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: rgb(255, 61, 0) !important;
+    border-color: rgb(255, 61, 0) !important;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+}
+
+.bg-primary,
+.text-bg-primary {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+}
+
+.text-primary {
+    color: rgb(255, 61, 0) !important;
+}
+
+.border-primary {
+    border-color: rgb(255, 61, 0) !important;
+}
+
+/* Admin & User Topbars, Navbars, Hero Banners */
+.topbar-header,
+.admin-topbar,
+.user-topbar,
+.navbar.bg-primary,
+header.navbar[style],
+.v15-hero,
+.lb-hero,
+.admin-login-brand-panel,
+.card-header.bg-primary {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+}
+
+/* Active nav item in user/admin horizontal nav */
+.navbar-nav .nav-link.active,
+.mobile-nav-item.active {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+}
+
+/* Landing Page (index13) Hero & Accent */
+body.landing-page .ny-hero-section,
+.ny-hero-badge,
+.ny-hero-dot,
+.glass-navbar .glass-btn-register,
+.glass-feature-icon {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+}

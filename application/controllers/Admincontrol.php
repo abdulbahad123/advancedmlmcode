@@ -22065,4 +22065,49 @@ class Admincontrol extends MY_Controller {
 		redirect('admincontrol/milestones');
 	}
 
+	public function store_banners() {
+		$userdetails = $this->userdetails();
+		$data['store_setting'] = $this->Product_model->getSettings('store');
+		$this->view($data, 'store/store_banners');
+	}
+
+	public function store_banners_save() {
+		$userdetails = $this->userdetails();
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$sf = $this->input->post('sf', false);
+			if (!is_array($sf)) {
+				$sf = [];
+			}
+
+			$uploadMap = [
+				'hero_image_file'        => 'hero_image',
+				'promo1_image_file'      => 'promo1_image',
+				'promo2_image_file'      => 'promo2_image',
+				'split_promo_image_file' => 'split_promo_image',
+				'newsletter_image_file'  => 'newsletter_image',
+			];
+
+			$uploadDir = FCPATH . 'assets/images/site/';
+			if (!is_dir($uploadDir)) {
+				@mkdir($uploadDir, 0755, true);
+			}
+
+			foreach ($uploadMap as $fileKey => $targetKey) {
+				if (!empty($_FILES[$fileKey]['name']) && $_FILES[$fileKey]['error'] === UPLOAD_ERR_OK) {
+					$ext = strtolower(pathinfo($_FILES[$fileKey]['name'], PATHINFO_EXTENSION));
+					if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
+						$newName = 'sf_' . $targetKey . '_' . time() . '.' . $ext;
+						if (@move_uploaded_file($_FILES[$fileKey]['tmp_name'], $uploadDir . $newName)) {
+							$sf[$targetKey] = 'assets/images/site/' . $newName;
+						}
+					}
+				}
+			}
+
+			$this->Setting_model->save('store', ['storefront_sections' => json_encode($sf)]);
+			$this->session->set_flashdata('success', 'Storefront banners & sections updated successfully.');
+		}
+		redirect('admincontrol/store_banners');
+	}
+
 }

@@ -18,6 +18,7 @@
     <!--Include layout.php-->
     <?php include(APPPATH.'views/includes/layout.php'); ?>
     <link rel="stylesheet" href="<?= base_url('assets/template/css/admin-login-modern.css') ?>?v=<?= @filemtime(FCPATH . 'assets/template/css/admin-login-modern.css') ?: 'ny2026' ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/template/css/nooryak-orange-theme.css') ?>?v=<?= @filemtime(FCPATH . 'assets/template/css/nooryak-orange-theme.css') ?: 'ny2026' ?>">
     <!--Include layout.php-->
   </head>
   <body>

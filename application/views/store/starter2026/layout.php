@@ -279,15 +279,113 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
     </div>
     <?php endif; ?>
 
+    <?php
+    $sf = [];
+    if (!empty($store_setting['storefront_sections'])) {
+        $sf = is_array($store_setting['storefront_sections'])
+            ? $store_setting['storefront_sections']
+            : (json_decode($store_setting['storefront_sections'], true) ?: []);
+    }
+    $tickerEnabled = ($sf['ticker_enabled'] ?? '1') !== '0';
+    $tickerItemsRaw = !empty($sf['ticker_items'])
+        ? $sf['ticker_items']
+        : '20% Offer, Best Sellers, New Arrivals, Free Delivery Over ₹999, Top Deals, Special Discounts';
+    $tickerItems = array_values(array_filter(array_map('trim', explode(',', $tickerItemsRaw))));
+    ?>
+    <?php if ($tickerEnabled && !empty($tickerItems)): ?>
+    <div class="ny-ticker-bar">
+        <div class="ny-ticker-track">
+            <?php for ($rep = 0; $rep < 3; $rep++): ?>
+                <?php foreach ($tickerItems as $ti): ?>
+                    <a href="<?= $base_url ?>category" class="ny-ticker-item"><?= htmlspecialchars($ti) ?></a>
+                <?php endforeach; ?>
+            <?php endfor; ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <!-- ═══════════════════════════════════════════════════════════
-         HEADER — Glassmorphism Sticky
+         HEADER — Clean Marketplace Header (Reference Layout)
          ═══════════════════════════════════════════════════════════ -->
-    <header class="s26-header" id="s26Header">
+    <style>
+    .ny-ticker-bar {
+        background: #f97316;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 7px 0;
+    }
+    .ny-ticker-track {
+        display: inline-flex;
+        gap: 44px;
+        animation: nyTickerScroll 28s linear infinite;
+        padding-left: 24px;
+    }
+    .ny-ticker-bar:hover .ny-ticker-track { animation-play-state: paused; }
+    .ny-ticker-item {
+        color: #fff !important;
+        text-decoration: none;
+        letter-spacing: 0.2px;
+    }
+    @keyframes nyTickerScroll {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-33.33%); }
+    }
+    .ny-header-search {
+        display: flex;
+        align-items: center;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        background: #fff;
+        height: 44px;
+        max-width: 410px;
+        width: 100%;
+        position: relative;
+    }
+    .ny-header-search select {
+        border: 0;
+        background: transparent;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1e293b;
+        padding: 0 10px 0 14px;
+        outline: none;
+        max-width: 130px;
+        border-right: 1px solid #e2e8f0;
+        height: 24px;
+    }
+    .ny-header-search input {
+        border: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        font-size: 13px;
+        padding: 0 12px !important;
+        flex: 1;
+        min-width: 0;
+    }
+    .ny-header-search .ny-search-btn {
+        border: 0;
+        background: transparent;
+        color: #475569;
+        padding: 0 14px;
+        cursor: pointer;
+    }
+    .s26-nav-link { font-weight: 600; font-size: 14.5px; color: #1e293b !important; }
+    .s26-nav-link.active { color: #22a06b !important; }
+    .s26-footer { background: #ffffff !important; color: #334155 !important; border-top: 1px solid #e2e8f0; padding: 54px 0 28px !important; }
+    .s26-footer h6 { color: #0f172a !important; font-weight: 700 !important; font-size: 16px !important; margin-bottom: 16px !important; }
+    .s26-footer ul li a { color: #475569 !important; font-size: 14px !important; }
+    .s26-footer ul li a:hover { color: #16a34a !important; }
+    </style>
+
+    <header class="s26-header bg-white border-bottom" id="s26Header">
         <div class="container">
-            <div class="d-flex align-items-center justify-content-between w-100" style="height:var(--s26-header-h)">
+            <div class="d-flex align-items-center justify-content-between gap-3 w-100" style="height:76px">
 
                 <!-- Logo -->
-                <a class="s26-logo" href="<?= $home_link ?>">
+                <a class="s26-logo flex-shrink-0" href="<?= $home_link ?>">
                     <img alt="<?= htmlspecialchars($store_setting['name'] ?? 'Store') ?>"
                          src="<?= $logo ?>"
                          onerror="this.src='<?= base_url('assets/store/default/img/logo.png') ?>';"
@@ -296,72 +394,42 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                     >
                 </a>
 
+                <!-- Center Search with Category Selector -->
+                <form action="<?= $base_url ?>category" method="get" class="ny-header-search d-none d-md-flex" id="nyHeaderSearchForm">
+                    <select id="nyHeaderCatSelect" aria-label="Category">
+                        <option value=""><?= __('store.all_categories') ?? 'All Category' ?></option>
+                        <?php if (!empty($category_tree)): foreach ($category_tree as $cat): ?>
+                            <option value="<?= htmlspecialchars($cat['slug']) ?>"><?= htmlspecialchars($cat['name']) ?></option>
+                        <?php endforeach; endif; ?>
+                    </select>
+                    <input type="text"
+                           name="search"
+                           class="store-search-input"
+                           placeholder="<?= __('store.search_products') ?? 'Search for products, categories' ?>"
+                           id="s26-search-input"
+                           autocomplete="off">
+                    <button type="submit" class="ny-search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+                    <div id="s26-search-results" class="s26-search-dropdown" style="display:none;top:46px;left:0;right:0;"></div>
+                </form>
+
                 <!-- Desktop Navigation -->
-                <nav class="d-none d-lg-flex align-items-center gap-4">
+                <nav class="d-none d-xl-flex align-items-center gap-4">
                     <a href="<?= $home_link ?>" class="s26-nav-link <?= (isset($page) && $page == 'home') ? 'active' : '' ?>">
-                        <?= __('store.products') ?>
+                        <?= __('store.home') ?? 'Home' ?>
                     </a>
-
-                    <!-- Categories Dropdown -->
-                    <div class="dropdown">
-                        <a href="<?= $base_url ?>category"
-                           class="s26-nav-link dropdown-toggle <?= (isset($page) && in_array($page, ['product','product_list','category'])) ? 'active' : '' ?>"
-                           data-bs-toggle="dropdown"
-                           aria-expanded="false">
-                            <span><?= __('store.categories') ?></span>
-                            <i class="fas fa-chevron-down s26-nav-caret"></i>
-                        </a>
-                        <div class="dropdown-menu s26-mega-menu p-3">
-                            <div class="row g-2" style="min-width:420px">
-                                <!-- All categories link -->
-                                <div class="col-6">
-                                    <a class="dropdown-item rounded py-2 fw-semibold" href="<?= base_url('store/category/') ?>">
-                                        <i class="fas fa-th-large me-2 text-primary"></i><?= __('store.all_categories') ?>
-                                    </a>
-                                </div>
-                                <?php
-                                if (!empty($category_tree)) {
-                                    foreach ($category_tree as $cat) {
-                                        echo '<div class="col-6">';
-                                        echo '<a class="dropdown-item rounded py-2" href="' . base_url('store/category/' . $cat['slug']) . '">';
-                                        echo '<i class="fas fa-tag me-2 text-primary opacity-50"></i>' . htmlspecialchars($cat['name']);
-                                        echo '</a>';
-                                        if (!empty($cat['children'])) {
-                                            foreach ($cat['children'] as $child) {
-                                                echo '<a class="dropdown-item rounded py-1 ps-4 small" href="' . base_url('store/category/' . $child['slug']) . '">';
-                                                echo htmlspecialchars($child['name']);
-                                                echo '</a>';
-                                            }
-                                        }
-                                        echo '</div>';
-                                    }
-                                }
-                                ?>
-                            </div>
-                        </div>
-                    </div>
-
+                    <a href="<?= $base_url ?>category" class="s26-nav-link <?= (isset($page) && in_array($page, ['product','product_list','category'])) ? 'active' : '' ?>">
+                        <?= __('store.shop') ?? 'Shop' ?>
+                    </a>
                     <a href="<?= $base_url ?>about" class="s26-nav-link <?= (isset($page) && $page == 'about') ? 'active' : '' ?>">
-                        <?= __('store.about') ?>
+                        <?= __('store.about') ?? 'About Us' ?>
                     </a>
                     <a href="<?= $base_url ?>contact" class="s26-nav-link <?= (isset($page) && $page == 'contact') ? 'active' : '' ?>">
-                        <?= __('store.contact') ?>
+                        <?= __('store.contact') ?? 'Contact' ?>
                     </a>
                 </nav>
 
-                <!-- Right Side: Search + Currency + Lang + User + Cart -->
-                <div class="d-flex align-items-center gap-2">
-
-                    <!-- Desktop Search -->
-                    <div class="instant-search-wrapper d-none d-md-block position-relative" style="width:260px">
-                        <i class="fas fa-search search-icon"></i>
-                        <input type="text"
-                               class="form-control form-control-sm rounded-pill store-search-input"
-                               placeholder="<?= __('store.search_products') ?? 'Search products...' ?>"
-                               id="s26-search-input"
-                               autocomplete="off">
-                        <div id="s26-search-results" class="s26-search-dropdown" style="display:none"></div>
-                    </div>
+                <!-- Right Side: Account + Wishlist + Cart -->
+                <div class="d-flex align-items-center gap-3 flex-shrink-0">
 
                     <!-- User / Login -->
                     <?php if ($is_logged): ?>
@@ -370,20 +438,25 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                             $avatar = (!empty($client['avatar']))
                                 ? base_url('assets/images/users/' . $client['avatar'])
                                 : base_url('assets/store/default/img/blog1.png');
+                            $clientName = trim(($client['firstname'] ?? '') . ' ' . ($client['lastname'] ?? '')) ?: ($client['username'] ?? 'Account');
                             ?>
                             <a href="javascript:void(0)"
-                               class="s26-icon-btn dropdown-toggle"
+                               class="d-flex align-items-center gap-2 text-decoration-none text-dark dropdown-toggle"
                                data-bs-toggle="dropdown"
                                aria-expanded="false"
                                id="s26UserDropdown">
                                 <img alt="<?= __('store.image') ?>" src="<?= $avatar ?>"
-                                     width="28" height="28"
+                                     width="32" height="32"
                                      style="border-radius:50%;object-fit:cover">
+                                <span class="d-none d-lg-block text-start" style="line-height:1.15;">
+                                    <small class="d-block text-muted" style="font-size:11px;">My Account</small>
+                                    <strong style="font-size:13px;"><?= htmlspecialchars($clientName) ?></strong>
+                                </span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end s26-mega-menu" style="min-width:200px" aria-labelledby="s26UserDropdown">
                                 <li><a class="dropdown-item py-2" href="<?= $base_url ?>profile"><i class="fas fa-user me-2 text-muted"></i><?= __('store.profile') ?></a></li>
                                 <li><a class="dropdown-item py-2" href="<?= $base_url ?>order"><i class="fas fa-gift me-2 text-muted"></i><?= __('store.order') ?></a></li>
-                     <li><a class="dropdown-item py-2" href="<?= $base_url ?>my_courses"><i class="fas fa-graduation-cap me-2 text-muted"></i><?= __('store.my_courses') ?></a></li>
+                                <li><a class="dropdown-item py-2" href="<?= $base_url ?>my_courses"><i class="fas fa-graduation-cap me-2 text-muted"></i><?= __('store.my_courses') ?></a></li>
                                 <li><a class="dropdown-item py-2" href="<?= $base_url ?>shipping"><i class="fas fa-truck me-2 text-muted"></i><?= __('store.shipping') ?></a></li>
                                 <li><a class="dropdown-item py-2" href="<?= $base_url ?>wishlist"><i class="fas fa-heart me-2 text-muted"></i><?= __('store.wishlist') ?></a></li>
                                 <li><hr class="dropdown-divider"></li>
@@ -391,17 +464,25 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                             </ul>
                         </div>
                     <?php else: ?>
-                        <a href="<?= $base_url ?>login" class="btn btn-sm btn-dark rounded-pill px-3 d-none d-lg-inline-flex align-items-center gap-1">
-                            <i class="fas fa-user" style="font-size:12px"></i>
-                            <?= __('store.login') ?>
+                        <a href="<?= $base_url ?>login" class="d-none d-lg-flex align-items-center gap-2 text-decoration-none text-dark">
+                            <i class="far fa-user fs-5 text-secondary"></i>
+                            <span style="line-height:1.15;">
+                                <small class="d-block text-muted" style="font-size:11px;">My Account</small>
+                                <strong style="font-size:13px;">Greetings, log in</strong>
+                            </span>
                         </a>
                     <?php endif; ?>
 
+                    <!-- Wishlist Icon -->
+                    <a href="<?= $base_url ?>wishlist" class="position-relative text-dark text-decoration-none" title="<?= __('store.wishlist') ?? 'Wishlist' ?>">
+                        <i class="far fa-heart fs-5"></i>
+                    </a>
+
                     <!-- Cart Icon -->
                     <div class="position-relative cart-top" style="cursor:pointer">
-                        <span class="s26-icon-btn">
-                            <i class="fas fa-shopping-bag"></i>
-                            <span class="cart-count badge" style="display:none">0</span>
+                        <span class="s26-icon-btn position-relative">
+                            <i class="fas fa-shopping-cart fs-5 text-dark"></i>
+                            <span class="cart-count badge rounded-pill bg-warning text-dark" style="display:none;position:absolute;top:-6px;right:-8px;font-size:10px;">0</span>
                         </span>
                         <small id="cart-sub-total" class="d-none"></small>
                         <!-- Cart Dropdown -->
@@ -414,7 +495,7 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                     </div>
 
                     <!-- Mobile menu toggle -->
-                    <button class="btn btn-sm d-lg-none s26-icon-btn" type="button"
+                    <button class="btn btn-sm d-xl-none s26-icon-btn" type="button"
                             data-bs-toggle="offcanvas" data-bs-target="#s26MobileMenu"
                             aria-label="<?= __('store.menu') ?>">
                         <i class="fas fa-bars fa-lg"></i>
@@ -423,6 +504,18 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
             </div>
         </div>
     </header>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var f = document.getElementById('nyHeaderSearchForm');
+        var sel = document.getElementById('nyHeaderCatSelect');
+        if (f && sel) {
+            f.addEventListener('submit', function() {
+                var slug = sel.value;
+                f.action = '<?= $base_url ?>category' + (slug ? '/' + encodeURIComponent(slug) : '');
+            });
+        }
+    });
+    </script>
 
     <!-- ═══════════════════════════════════════════════════════════
          MOBILE OFFCANVAS MENU
@@ -536,113 +629,89 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
     <footer class="s26-footer">
         <div class="container">
             <div class="row g-4">
-                <!-- Column 1: Logo & Description -->
+                <!-- Column 1: Logo & Contact Info -->
+                <?php
+                $footerPhone   = !empty($store_setting['contact_number']) ? $store_setting['contact_number'] : '+91 63749 13298';
+                $footerEmail   = !empty($store_setting['email']) ? $store_setting['email'] : 'support@nooryak.com';
+                $footerAddress = !empty($store_setting['address']) ? $store_setting['address'] : 'Bengaluru, Karnataka, India';
+                $footerHours   = !empty($sf['footer_hours']) ? $sf['footer_hours'] : '10:00 - 18:00, Mon - Sat';
+                ?>
                 <div class="col-lg-3 col-md-6">
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <a href="<?= $home_link ?>">
-                            <?php
-                            $nyFooterLightLogo = FCPATH . 'assets/images/site/nooryak-logo-light.svg';
-                            $footerLogoUrl = file_exists($nyFooterLightLogo)
-                                ? base_url('assets/images/site/nooryak-logo-light.svg')
-                                : $logo;
-                            $footerLogoStyle = file_exists($nyFooterLightLogo)
-                                ? 'opacity:0.98;'
-                                : 'filter:brightness(0) invert(1);opacity:0.9;';
-                            ?>
-                            <img src="<?= $footerLogoUrl ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak-Network Store') ?>"
+                            <img src="<?= $logo ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Store') ?>"
                                  onerror="this.src='<?= base_url('assets/store/default/img/logo.png') ?>';"
                                  height="<?= $storelogoheight ?>"
-                                 <?= $storelogowidthstr ?>
-                                 style="<?= $footerLogoStyle ?>">
+                                 <?= $storelogowidthstr ?>>
                         </a>
                     </div>
-                    <p class="mb-4" style="font-size:14px;color:#cbd5e1;line-height:1.7">
-                        Empowering smart shoppers and growth partners &mdash; build your network, share quality products, and grow together with transparent INR rewards.
-                    </p>
-                    <!-- Social Links -->
-                    <?php if (!empty($store_setting['social_links'])): ?>
-                    <?php
-                    $social_links = is_array($store_setting['social_links'])
-                        ? $store_setting['social_links']
-                        : json_decode($store_setting['social_links'], true);
-                    ?>
-                    <?php if (!empty($social_links) && is_array($social_links)): ?>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <?php foreach ($social_links as $link): ?>
-                            <?php if (!empty($link['url'])): ?>
-                            <a href="<?= $link['url'] ?>" class="s26-social-icon" target="_blank" rel="noopener">
-                                <?php if (!empty($link['image'])): ?>
-                                    <img src="<?= base_url('assets/images/site/' . $link['image']) ?>" alt="" height="16" style="filter:brightness(0) invert(0.7)">
-                                <?php elseif (!empty($link['icon'])): ?>
-                                    <i class="<?= $link['icon'] ?>"></i>
-                                <?php else: ?>
-                                    <i class="fas fa-link"></i>
-                                <?php endif; ?>
-                            </a>
-                            <?php endif; ?>
-                        <?php endforeach; ?>
-                    </div>
-                    <?php endif; ?>
-                    <?php endif; ?>
+                    <ul class="list-unstyled small" style="color:#475569;">
+                        <li class="d-flex align-items-start gap-2 mb-2">
+                            <i class="fas fa-map-marker-alt mt-1 text-success"></i>
+                            <span><?= htmlspecialchars($footerAddress) ?></span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-2">
+                            <i class="fas fa-phone-alt mt-1 text-success"></i>
+                            <span>Need help? Call Us: <a href="tel:<?= preg_replace('/[^0-9+]/', '', $footerPhone) ?>" class="text-dark fw-semibold text-decoration-none"><?= htmlspecialchars($footerPhone) ?></a></span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-2">
+                            <i class="fas fa-envelope mt-1 text-success"></i>
+                            <span>Just Mail Us: <a href="mailto:<?= htmlspecialchars($footerEmail) ?>" class="text-dark fw-semibold text-decoration-none"><?= htmlspecialchars($footerEmail) ?></a></span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2 mb-2">
+                            <i class="fas fa-clock mt-1 text-success"></i>
+                            <span>Hours : <?= htmlspecialchars($footerHours) ?></span>
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- Column 2: Shop Links -->
+                <!-- Column 2: Quick Links -->
                 <div class="col-lg-2 col-md-6 col-6">
-                    <h6>Shop</h6>
+                    <h6>Quick Links</h6>
                     <ul class="list-unstyled">
-                        <li><a href="<?= $home_link ?>"><?= __('store.products') ?></a></li>
-                        <li><a href="<?= $base_url ?>category"><?= __('store.categories') ?></a></li>
-                        <li><a href="<?= $base_url ?>cart"><?= __('store.my_cart') ?></a></li>
+                        <li class="mb-2"><a href="<?= $base_url ?>about"><?= __('store.about') ?? 'About Us' ?></a></li>
+                        <li class="mb-2"><a href="<?= $base_url ?>contact"><?= __('store.contact') ?? 'Contact Us' ?></a></li>
+                        <li class="mb-2"><a href="<?= $base_url ?>category"><?= __('store.shop') ?? 'Shop' ?></a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Pages -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Pages</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="<?= $base_url ?>policy"><?= __('store.policy') ?? 'Privacy Policy' ?></a></li>
+                        <li class="mb-2"><a href="<?= $base_url ?>cart"><?= __('store.my_cart') ?? 'My Cart' ?></a></li>
+                        <?php if ($is_logged): ?>
+                        <li class="mb-2"><a href="<?= $base_url ?>order"><?= __('store.order') ?? 'Orders' ?></a></li>
+                        <?php else: ?>
+                        <li class="mb-2"><a href="<?= $base_url ?>login"><?= __('store.login') ?? 'Login' ?></a></li>
+                        <?php endif; ?>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Categories -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Categories</h6>
+                    <ul class="list-unstyled">
                         <?php if (!empty($category_tree)): ?>
-                            <?php foreach (array_slice($category_tree, 0, 4) as $cat): ?>
-                            <li><a href="<?= base_url('store/category/' . $cat['slug']) ?>"><?= htmlspecialchars($cat['name']) ?></a></li>
+                            <?php foreach (array_slice($category_tree, 0, 5) as $cat): ?>
+                            <li class="mb-2"><a href="<?= base_url('store/category/' . $cat['slug']) ?>"><?= htmlspecialchars($cat['name']) ?></a></li>
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </ul>
                 </div>
 
-                <!-- Column 3: Support Links -->
-                <div class="col-lg-2 col-md-6 col-6">
-                    <h6><?= __('store.support') ?? 'Support' ?></h6>
-                    <ul class="list-unstyled">
-                        <li><a href="<?= $base_url ?>contact"><?= __('store.contact') ?></a></li>
-                        <li><a href="<?= $base_url ?>about"><?= __('store.about') ?></a></li>
-                        <li><a href="<?= $base_url ?>policy"><?= __('store.policy') ?></a></li>
-                        <?php if ($is_logged): ?>
-                        <li><a href="<?= $base_url ?>order"><?= __('store.order') ?></a></li>
-                        <li><a href="<?= $base_url ?>shipping"><?= __('store.shipping') ?></a></li>
-                        <?php else: ?>
-                        <li><a href="<?= $base_url ?>login"><?= __('store.login') ?></a></li>
-                        <?php endif; ?>
-                    </ul>
-                </div>
-
-                <!-- Column 4: Contact Info -->
-                <?php
-                $footerPhone   = !empty($store_setting['contact_number']) ? $store_setting['contact_number'] : '+91 63749 13298';
-                $footerEmail   = !empty($store_setting['email']) ? $store_setting['email'] : 'support@nooryak.com';
-                $footerAddress = !empty($store_setting['address']) ? $store_setting['address'] : 'Bengaluru, Karnataka, India';
-                ?>
-                <div class="col-lg-3 col-md-6">
-                    <h6><?= __('store.contact_us') ?></h6>
-                    <ul class="list-unstyled" style="font-size:14.5px;color:#e2e8f0;">
-                        <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-phone mt-1" style="font-size:14px;color:#818cf8"></i>
-                            <a href="tel:<?= preg_replace('/[^0-9+]/', '', $footerPhone) ?>" style="color:#e2e8f0;"><?= htmlspecialchars($footerPhone) ?></a>
-                        </li>
-                        <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-envelope mt-1" style="font-size:14px;color:#818cf8"></i>
-                            <a href="mailto:<?= htmlspecialchars($footerEmail) ?>" style="color:#e2e8f0;"><?= htmlspecialchars($footerEmail) ?></a>
-                        </li>
-                        <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-map-marker-alt mt-1" style="font-size:14px;color:#818cf8"></i>
-                            <span style="color:#e2e8f0;"><?= htmlspecialchars($footerAddress) ?></span>
-                        </li>
-                        <li class="d-flex align-items-start gap-2 mb-2">
-                            <i class="fas fa-clock mt-1" style="font-size:14px;color:#818cf8"></i>
-                            <span style="color:#cbd5e1;">Mon &ndash; Sat, 9:30 AM &ndash; 7:00 PM IST</span>
-                        </li>
-                    </ul>
+                <!-- Column 5: Subscribe Us / Get Our App -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6>Subscribe Us</h6>
+                    <p class="small text-muted text-uppercase mb-2" style="font-size:11px;letter-spacing:.5px;">Stay Connected</p>
+                    <a href="<?= $base_url ?>category" class="btn btn-dark rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2">
+                        <i class="fas fa-shopping-bag text-warning"></i>
+                        <span class="text-start" style="line-height:1.1;">
+                            <small class="d-block" style="font-size:9px;opacity:.8;">EXPLORE CATALOG</small>
+                            <strong style="font-size:12px;">Shop Now</strong>
+                        </span>
+                    </a>
                 </div>
 
                 <!-- Dynamic Footer Menu columns (if configured) -->

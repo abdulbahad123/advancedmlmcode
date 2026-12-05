@@ -596,6 +596,14 @@ class Store_cart_payload {
 		$data['category_tags'] = $PM->getCategoriesHavingCartProducts($lim);
 		$data['category_tree'] = $PM->getCategoryTree();
 		$data['category'] = $this->CI->db->query("SELECT * FROM `categories` WHERE `parent_id` = 0")->result_array();
+		$_cat_cnt_rows = $this->CI->db->query("
+			SELECT pc.category_id, COUNT(DISTINCT p.product_id) AS cnt
+			FROM product_categories pc
+			INNER JOIN product p ON p.product_id = pc.product_id
+			WHERE p.is_campaign_product = 0 AND p.product_status = 1 AND p.on_store = 1
+			GROUP BY pc.category_id
+		")->result_array();
+		$data['category_counts'] = array_column($_cat_cnt_rows, 'cnt', 'category_id');
 		$data['new_products'] = $this->CI->db->query("
 			SELECT p.* FROM product p
 			WHERE p.is_campaign_product = 0 AND p.product_status = 1 AND p.on_store = 1
@@ -662,10 +670,25 @@ class Store_cart_payload {
 			"SELECT DISTINCT p.* " . $_base . " ORDER BY {$_order_sql} LIMIT {$_per_page} OFFSET {$_offset}"
 		)->result_array();
 
+		$_cat_cnt_rows = $this->CI->db->query("
+			SELECT pc.category_id, COUNT(DISTINCT p.product_id) AS cnt
+			FROM product_categories pc
+			INNER JOIN product p ON p.product_id = pc.product_id
+			WHERE p.is_campaign_product = 0 AND p.product_status = 1 AND p.on_store = 1
+			GROUP BY pc.category_id
+		")->result_array();
+		$_all_prod_cnt = (int)$this->CI->db->query("
+			SELECT COUNT(DISTINCT p.product_id) AS cnt
+			FROM product p
+			WHERE p.is_campaign_product = 0 AND p.product_status = 1 AND p.on_store = 1
+		")->row()->cnt;
+
 		return [
 			'colors'           => $PM->getAllColors(),
 			'tags'             => $PM->getAllTags(),
 			'category_tree'    => $PM->getCategoryTree(),
+			'category_counts'  => array_column($_cat_cnt_rows, 'cnt', 'category_id'),
+			'all_products_count' => $_all_prod_cnt,
 			'category'         => $category,
 			'settings'         => $PM->getSettings('store'),
 			'user_id'          => $this->_affiliate_user_id_for_listing(),
@@ -1748,6 +1771,10 @@ class Store_cart_payload {
 
 					if(isset($postData['product_avg_rating'])) {
 						$category_sql .= " AND p.product_avg_rating = ".$postData['product_avg_rating'];
+					}
+
+					if(!empty($postData['on_sale']) && (int)$postData['on_sale'] === 1) {
+						$category_sql .= " AND p.product_msrp > 0 AND p.product_msrp > p.product_price";
 					}
 
 				$_max_price = (isset($postData['max_price']) && $postData['max_price'] !== '' && is_numeric($postData['max_price'])) ? (float)$postData['max_price'] : 10000;

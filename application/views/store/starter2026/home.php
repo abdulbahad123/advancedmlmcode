@@ -1,841 +1,611 @@
 <?php
-/**
- * Starter 2026 — Home Page
- *
- * @contract  Store API v1 — page: home
- * @endpoint  GET store/api/v1/pages/home
- *
- * GLOBALS (injected by Storeapp::view on every page)
- *   $store_setting  array   All store settings (name, logo, currency, etc.)
- *   $SiteSetting    array   Global site settings
- *   $client         array   Logged-in customer (empty if guest)
- *   $home_link      string  URL to the store homepage
- *   $base_url       string  Full site base URL
- *   $store_currency string  Active currency code
- *   $LanguageHtml   string  Language switcher HTML
- *   $CurrencyHtml   string  Currency switcher HTML
- *   $category_tree  array   Full nested category tree
- *   $googlerecaptcha array  reCAPTCHA settings
- *   $add_tocart_url string  POST URL for add-to-cart
- *
- * PAGE VARIABLES
- *   $settings        array   Store settings (alias of $store_setting)
- *   $category_tags   array   Featured categories (tagged)
- *   $category        array   Root-level categories
- *   $new_products    array   Latest 8 products
- *   $best_sellers    array   Top 4 best-selling products
- *   $product_ratings array   Map of product_id → avg_star, cnt
- */
 $currency = $store_currency ?? ($store_setting['currency_sign'] ?? '₹');
-$slider_raw = !empty($store_setting['homepage_slider']) ? $store_setting['homepage_slider'] : '[]';
-$slider = is_array($slider_raw) ? $slider_raw : json_decode($slider_raw, true);
-if (!is_array($slider)) $slider = [];
+$sf = [];
+if (!empty($store_setting['storefront_sections'])) {
+    $sf = is_array($store_setting['storefront_sections'])
+        ? $store_setting['storefront_sections']
+        : (json_decode($store_setting['storefront_sections'], true) ?: []);
+}
+$sfVal = function($k, $default = '') use ($sf) {
+    return isset($sf[$k]) && $sf[$k] !== '' ? $sf[$k] : $default;
+};
 
 $home_categories = !empty($category) ? $category : (!empty($category_tree) ? $category_tree : []);
+$catCounts = $category_counts ?? [];
+$_products = isset($new_products) ? $new_products : [];
+$_best_sellers = isset($best_sellers) ? $best_sellers : [];
+$popular_items_list = !empty($_best_sellers) ? $_best_sellers : $_products;
 
-$_products    = isset($new_products)  ? $new_products  : [];
-$_best_sellers = isset($best_sellers) ? $best_sellers  : [];
+$catById = [];
+foreach ($home_categories as $hc) {
+    $catById[(int)$hc['id']] = $hc;
+}
 
-$store_name = $store_setting['name'] ?? 'Store';
+// Map product_id -> primary category row for client-side tab filtering
+$prodCatMap = [];
+$allHomeIds = array_unique(array_merge(array_column($_products, 'product_id'), array_column($popular_items_list, 'product_id')));
+if (!empty($allHomeIds)) {
+    $CI =& get_instance();
+    $idsStr = implode(',', array_map('intval', $allHomeIds));
+    $pcRows = $CI->db->query("SELECT pc.product_id, c.id AS cat_id, c.name AS cat_name, c.slug AS cat_slug FROM product_categories pc INNER JOIN categories c ON c.id = pc.category_id WHERE pc.product_id IN ({$idsStr})")->result_array();
+    foreach ($pcRows as $pcr) {
+        if (!isset($prodCatMap[(int)$pcr['product_id']])) {
+            $prodCatMap[(int)$pcr['product_id']] = $pcr;
+        }
+    }
+}
+
+$heroImg = $sfVal('hero_image', 'assets/images/site/nooryak-store-hero.jpg');
+$promo1Img = $sfVal('promo1_image', 'assets/images/site/nooryak-store-hero.jpg');
+$promo2Img = $sfVal('promo2_image', 'assets/images/site/nooryak-store-hero.jpg');
+$splitImg = $sfVal('split_promo_image', '');
+$newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg');
 ?>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     SECTION 1 — HERO SLIDER (Custom Carousel — Admin → Theme Sections → Homepage Slider)
-     ═══════════════════════════════════════════════════════════════ -->
-<?php if (($store_setting['homepage_slider_enabled'] ?? '1') !== '0'): ?>
-<section class="s26-hero s26-hero--home">
-    <div class="s26-hero__canvas">
-        <!-- Fixed background layers (not part of slides) -->
-        <div class="s26-hero__gradient"></div>
-        <div class="s26-hero__shape s26-hero__shape--1"></div>
-        <div class="s26-hero__shape s26-hero__shape--2"></div>
-        <div class="s26-hero__shape s26-hero__shape--3"></div>
-
-        <div id="s26HeroSlider" class="s26-hero__slider">
-
-            <?php if (empty($slider)): ?>
-            <!-- ── Default hero: no slides configured in admin ── -->
-            <div class="s26-hero__slide">
-                <div class="container">
-                    <div class="row align-items-center s26-hero__row">
-                        <div class="col-lg-6 col-xl-5">
-                            <div class="s26-hero__content">
-                                <div class="s26-hero__tag">
-                                    <span class="s26-hero__tag-dot"></span>
-                                    <?= __('store.new_collection') ?? 'New Collection' ?>
-                                </div>
-                                <h1 class="s26-hero__title"><?= __('store.welcome_to_store') ?? 'Discover What\'s Next' ?></h1>
-                                <p class="s26-hero__subtitle"><?= __('store.curated_collection_desc') ?? 'Curated products, unbeatable prices, delivered with care.' ?></p>
-                                <div class="s26-hero__actions">
-                                    <a href="<?= base_url('store/category') ?>" class="s26-btn-hero-primary">
-                                        <?= __('store.shop_now') ?? 'Shop Now' ?>
-                                        <i class="fas fa-arrow-right"></i>
-                                    </a>
-                                    <a href="#s26-featured" class="s26-btn-hero-ghost">
-                                        <?= __('store.explore') ?? 'Explore' ?>
-                                        <i class="fas fa-chevron-down"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-xl-7 d-none d-lg-block">
-                            <div class="s26-hero__visual ny-hero-visual">
-                                <div class="ny-hero-frame">
-                                    <img src="<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>"
-                                         alt="<?= htmlspecialchars($store_name) ?>"
-                                         class="ny-hero-showcase-img"
-                                         loading="eager">
-                                    <div class="ny-hero-frame-overlay"></div>
-                                </div>
-                                <div class="s26-hero__float-badge s26-hero__float-badge--top">
-                                    <i class="fas fa-fire"></i>
-                                    <span><?= count($_products) > 0 ? count($_products) . '+ ' . (__('store.products') ?? 'Products') : 'Curated Collection' ?></span>
-                                </div>
-                                <div class="s26-hero__float-badge s26-hero__float-badge--bottom">
-                                    <i class="fas fa-truck"></i>
-                                    <span>Free Delivery ₹999+</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <?php else: ?>
-            <?php foreach ($slider as $si => $slide):
-                $txt_color = !empty($slide['slider_text_color']) ? $slide['slider_text_color'] : '#ffffff';
-                $btn_bg    = !empty($slide['button_bg_color'])   ? $slide['button_bg_color']   : '#ffffff';
-                $btn_color = !empty($slide['button_text_color']) ? $slide['button_text_color'] : '';
-                $btn_link  = !empty($slide['button_link'])       ? $slide['button_link']       : base_url('store/category');
-            ?>
-            <!-- ── Slide <?= $si + 1 ?> ── -->
-            <div class="s26-hero__slide">
-                <div class="container">
-                    <div class="row align-items-center s26-hero__row"
-                         style="--s26-slide-text:<?= htmlspecialchars($txt_color) ?>;--s26-btn-bg:<?= htmlspecialchars($btn_bg) ?>;<?= $btn_color ? '--s26-btn-color:'.htmlspecialchars($btn_color).';' : '' ?>">
-
-                        <!-- Left: text content -->
-                        <div class="col-lg-6 col-xl-5">
-                            <div class="s26-hero__content">
-                                <div class="s26-hero__tag">
-                                    <span class="s26-hero__tag-dot"></span>
-                                    <?= __('store.new_collection') ?? 'New Collection' ?>
-                                </div>
-                                <h1 class="s26-hero__title"><?= htmlspecialchars($slide['title'] ?? '') ?></h1>
-                                <?php if (!empty($slide['sub_title'])): ?>
-                                <p class="s26-hero__subtitle"><?= htmlspecialchars($slide['sub_title']) ?></p>
-                                <?php endif; ?>
-                                <?php if (!empty($slide['content'])): ?>
-                                <p class="s26-hero__desc"><?= htmlspecialchars($slide['content']) ?></p>
-                                <?php endif; ?>
-                                <div class="s26-hero__actions">
-                                    <?php if (!empty($slide['button_text'])): ?>
-                                    <a href="<?= htmlspecialchars($btn_link) ?>" class="s26-btn-hero-primary">
-                                        <?= htmlspecialchars($slide['button_text']) ?>
-                                        <i class="fas fa-arrow-right"></i>
-                                    </a>
-                                    <?php else: ?>
-                                    <a href="<?= base_url('store/category') ?>" class="s26-btn-hero-primary">
-                                        <?= __('store.shop_now') ?? 'Shop Now' ?>
-                                        <i class="fas fa-arrow-right"></i>
-                                    </a>
-                                    <?php endif; ?>
-                                    <a href="#s26-featured" class="s26-btn-hero-ghost">
-                                        <?= __('store.explore') ?? 'Explore' ?>
-                                        <i class="fas fa-chevron-down"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right: image or product collage -->
-                        <div class="col-lg-6 col-xl-7 d-none d-lg-block">
-                            <div class="s26-hero__visual ny-hero-visual">
-                                <?php if (!empty($slide['slider_background_image'])): ?>
-                                <div class="ny-hero-frame">
-                                    <img src="<?= base_url('assets/images/site/' . $slide['slider_background_image']) ?>"
-                                         alt="<?= htmlspecialchars($slide['title'] ?? $store_name) ?>"
-                                         class="ny-hero-showcase-img"
-                                         loading="<?= $si === 0 ? 'eager' : 'lazy' ?>">
-                                    <div class="ny-hero-frame-overlay"></div>
-                                </div>
-                                <?php else: ?>
-                                <div class="ny-hero-frame">
-                                    <img src="<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>"
-                                         alt="<?= htmlspecialchars($store_name) ?>"
-                                         class="ny-hero-showcase-img"
-                                         loading="lazy">
-                                    <div class="ny-hero-frame-overlay"></div>
-                                </div>
-                                <?php endif; ?>
-
-                                <?php if ($si === 0): ?>
-                                <div class="s26-hero__float-badge s26-hero__float-badge--top">
-                                    <i class="fas fa-fire"></i>
-                                    <span><?= count($_products) > 0 ? count($_products) . '+ ' . (__('store.products') ?? 'Products') : 'Curated Collection' ?></span>
-                                </div>
-                                <div class="s26-hero__float-badge s26-hero__float-badge--bottom">
-                                    <i class="fas fa-truck"></i>
-                                    <span>Free Delivery ₹999+</span>
-                                </div>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            <?php endforeach; ?>
-            <?php endif; ?>
-
-        </div><!-- /#s26HeroSlider -->
-    </div><!-- /.s26-hero__canvas -->
-</section>
-<script>
-/* ── Custom lightweight hero carousel — no Slick dependency ── */
-(function($) {
-    $(document).ready(function() {
-        var $slider = $('#s26HeroSlider');
-        var $slides = $slider.children('.s26-hero__slide');
-        var total   = $slides.length;
-        if (total < 1) return;
-
-        /* Wrap slides in a scrolling track */
-        $slides.wrapAll('<div class="s26-hero__track"></div>');
-        var $track = $slider.find('.s26-hero__track');
-
-        /* Signal CSS that carousel is ready — reveals all slides in track */
-        $slider.addClass('s26-carousel-ready');
-
-        var current = 0, timer;
-
-        function goTo(n) {
-            current = ((n % total) + total) % total;
-            $track.css('transform', 'translateX(-' + (current * 100) + '%)');
-            $slider.find('.s26-hero__dots li')
-                   .removeClass('s26-hero__dot--active')
-                   .eq(current).addClass('s26-hero__dot--active');
-        }
-
-        if (total > 1) {
-            /* Inject prev / next arrows */
-            $slider.append(
-                '<button class="s26-hero__prev" type="button" aria-label="<?= addslashes(__('store.previous') ?? 'Previous') ?>"><i class="fas fa-chevron-left"></i></button>' +
-                '<button class="s26-hero__next" type="button" aria-label="<?= addslashes(__('store.next') ?? 'Next') ?>"><i class="fas fa-chevron-right"></i></button>'
-            );
-            /* Inject dot indicators */
-            var dotsHtml = '<ul class="s26-hero__dots">';
-            for (var i = 0; i < total; i++) {
-                dotsHtml += '<li' + (i === 0 ? ' class="s26-hero__dot--active"' : '') + '>' +
-                            '<button type="button" aria-label="Slide ' + (i + 1) + '"></button></li>';
-            }
-            $slider.append(dotsHtml + '</ul>');
-
-            /* Controls */
-            $slider.on('click', '.s26-hero__prev', function() { stop(); goTo(current - 1); start(); });
-            $slider.on('click', '.s26-hero__next', function() { stop(); goTo(current + 1); start(); });
-            $slider.on('click', '.s26-hero__dots button', function() {
-                stop(); goTo($(this).closest('li').index()); start();
-            });
-            $slider.on('mouseenter', stop).on('mouseleave', start);
-
-            function start() { timer = setInterval(function() { goTo(current + 1); }, 6000); }
-            function stop()  { clearInterval(timer); }
-            start();
-        }
-    });
-})(jQuery);
-</script>
-<?php endif; /* homepage_slider_enabled */ ?>
-
-
-<!-- ═══════════════════════════════════════════════════════════════
-     SECTION 2 — FEATURES BAR (Admin-managed via Store Settings → Theme Sections → Homepage Features)
-     ═══════════════════════════════════════════════════════════════ -->
-<?php
-$homepage_features = (isset($store_setting['homepage_features']) && !empty($store_setting['homepage_features']))
-    ? json_decode($store_setting['homepage_features']) : [];
-$has_admin_features = !empty($homepage_features);
-if (($store_setting['homepage_features_enabled'] ?? '1') !== '0'):
-?>
-<div class="container" style="margin-top:-48px;position:relative;z-index:10;">
-    <div class="s26-features-bar s26-features-bar--home">
-        <div class="row g-0">
-        <?php if ($has_admin_features): ?>
-            <?php foreach ($homepage_features as $hf): ?>
-            <div class="col-6 col-md-3">
-                <div class="s26-feature-item s26-feature-item--home">
-                    <div class="s26-feature-icon-ring">
-                        <?php if (!empty($hf->feature_image)): ?>
-                            <img src="<?= base_url('assets/images/site/' . $hf->feature_image) ?>" alt="<?= htmlspecialchars($hf->title) ?>" style="width:32px;height:32px;object-fit:contain;">
-                        <?php else: ?>
-                            <i class="fas fa-star"></i>
-                        <?php endif; ?>
-                    </div>
-                    <div>
-                        <h6><?= htmlspecialchars($hf->title) ?></h6>
-                        <p><?= htmlspecialchars($hf->sub_title) ?></p>
-                    </div>
-                </div>
-            </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <div class="col-6 col-md-3">
-                <div class="s26-feature-item s26-feature-item--home">
-                    <div class="s26-feature-icon-ring"><i class="fas fa-truck"></i></div>
-                    <div>
-                        <h6><?= __('store.free_shipping') ?? 'Free Shipping' ?></h6>
-                        <p><?= __('store.on_orders_over_50') ?? 'On orders over $50' ?></p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="s26-feature-item s26-feature-item--home">
-                    <div class="s26-feature-icon-ring"><i class="fas fa-shield-alt"></i></div>
-                    <div>
-                        <h6><?= __('store.secure_payment') ?? 'Secure Payment' ?></h6>
-                        <p><?= __('store.100_protected') ?? '100% protected' ?></p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="s26-feature-item s26-feature-item--home">
-                    <div class="s26-feature-icon-ring"><i class="fas fa-undo"></i></div>
-                    <div>
-                        <h6><?= __('store.easy_returns') ?? 'Easy Returns' ?></h6>
-                        <p><?= __('store.30_day_policy') ?? '30-day return policy' ?></p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="s26-feature-item s26-feature-item--home">
-                    <div class="s26-feature-icon-ring"><i class="fas fa-headset"></i></div>
-                    <div>
-                        <h6><?= __('store.247_support') ?? '24/7 Support' ?></h6>
-                        <p><?= __('store.always_here') ?? 'Always here to help' ?></p>
-                    </div>
-                </div>
-            </div>
-        <?php endif; ?>
-        </div>
-    </div>
-</div>
-<?php endif; /* homepage_features_enabled */ ?>
-
+<style>
+.ny-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+.ny-section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    position: relative;
+    padding-bottom: 8px;
+}
+.ny-section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 3px;
+    background: #22a06b;
+    border-radius: 99px;
+}
+.ny-bento-hero {
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(125deg, #f3fae8 0%, #d9f2c8 45%, #86c94f 100%);
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.ny-bento-hero__content {
+    position: relative;
+    z-index: 2;
+    padding: 36px 40px;
+    max-width: 440px;
+}
+.ny-bento-pill {
+    display: inline-block;
+    background: rgba(254, 215, 170, 0.85);
+    color: #9a3412;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+.ny-bento-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+.ny-bento-hero__img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 54%;
+    object-fit: cover;
+    mask-image: linear-gradient(to right, transparent 0%, black 22%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
+}
+.ny-side-promo {
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(125deg, #fef3c7 0%, #fde68a 55%, #f59e0b 100%);
+    min-height: 185px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 24px 26px;
+}
+.ny-side-promo__content { position: relative; z-index: 2; max-width: 60%; }
+.ny-side-promo h4 { font-size: 19px; font-weight: 800; color: #1e293b; margin-bottom: 14px; }
+.ny-side-promo img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 48%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(to right, transparent 0%, black 30%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
+}
+.ny-cat-strip {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 4px 2px 10px;
+    scrollbar-width: none;
+}
+.ny-cat-strip::-webkit-scrollbar { display: none; }
+.ny-cat-card {
+    flex: 0 0 156px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px 12px;
+    text-align: center;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+.ny-cat-card:hover {
+    border-color: #22a06b;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+}
+.ny-cat-card img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+.ny-cat-card .ny-cat-name { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+.ny-cat-card .ny-cat-cnt { font-size: 12px; color: #64748b; }
+.ny-tab-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #334155;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.ny-tab-btn.active,
+.ny-tab-btn:hover {
+    background: #ecfdf5;
+    color: #16a34a;
+    border-color: #bbf7d0;
+}
+.ny-prod-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all .2s ease;
+}
+.ny-prod-card:hover {
+    border-color: #22a06b;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+}
+.ny-prod-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    z-index: 2;
+}
+.ny-prod-img-wrap {
+    height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.ny-prod-img-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+.ny-qty-box {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    height: 34px;
+}
+.ny-qty-box button {
+    border: 0;
+    background: transparent;
+    width: 26px;
+    height: 100%;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+}
+.ny-qty-box input {
+    width: 28px;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    outline: none;
+}
+.ny-buy-btn {
+    background: #1e3a4c;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    height: 34px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 0 12px;
+    flex: 1;
+    transition: background .15s ease;
+}
+.ny-buy-btn:hover { background: #0f2938; color: #fff; }
+.ny-split-promo {
+    background: #f5f2eb;
+    border-radius: 14px;
+    padding: 26px 22px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.ny-newsletter-banner {
+    background: #001166;
+    border-radius: 16px;
+    overflow: hidden;
+    color: #fff;
+    position: relative;
+    min-height: 250px;
+}
+.ny-trust-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+}
+.ny-trust-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #1e3a4c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+</style>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 3 — CATEGORIES (Horizontal Scroll Pill Cards)
+     SECTION 1 — BENTO HERO + 2 SIDE PROMO CARDS
      ═══════════════════════════════════════════════════════════════ -->
-<?php if (!empty($home_categories)): ?>
-<section class="s26-section s26-categories-section">
+<section class="py-4">
     <div class="container">
-        <div class="s26-section-header">
-            <div>
-                <p class="s26-section-eyebrow"><?= __('store.browse_by') ?? 'Browse By' ?></p>
-                <h2 class="s26-section-title"><?= __('store.categories') ?? 'Categories' ?></h2>
-            </div>
-            <a href="<?= base_url('store/category') ?>" class="s26-link-arrow">
-                <?= __('store.all_categories') ?? 'All Categories' ?>
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
-        <div class="s26-category-scroll">
-            <?php
-            $cat_icons = ['fas fa-tshirt','fas fa-laptop','fas fa-couch','fas fa-football-ball','fas fa-gem','fas fa-book','fas fa-gamepad','fas fa-utensils','fas fa-camera','fas fa-paint-brush'];
-            $cat_gradients = [
-                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-                'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-                'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-                'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
-                'linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)',
-                'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)',
-                'linear-gradient(135deg, #f5576c 0%, #ff6a88 100%)',
-                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            ];
-            $ci = 0;
-            foreach ($home_categories as $cat):
-            ?>
-            <a href="<?= base_url('store/category/' . ($cat['slug'] ?? $cat['id'] ?? '')) ?>" class="s26-category-card s26-category-card--pill s26-reveal">
-                <div class="s26-category-card__icon" style="background:<?= $cat_gradients[$ci % count($cat_gradients)] ?>">
-                    <?php if (!empty($cat['image'])): ?>
-                        <img src="<?= base_url('assets/images/product/upload/thumb/' . $cat['image']) ?>" alt="">
-                    <?php else: ?>
-                        <i class="<?= $cat_icons[$ci % count($cat_icons)] ?>"></i>
-                    <?php endif; ?>
-                </div>
-                <span class="s26-category-card__name"><?= htmlspecialchars($cat['name']) ?></span>
-                <span class="s26-category-card__arrow"><i class="fas fa-chevron-right"></i></span>
-            </a>
-            <?php $ci++; endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php else: ?>
-<section class="s26-section" id="s26-featured">
-    <div class="container">
-        <div class="ny-store-empty-card text-center mb-5">
-            <div class="ny-store-empty-icon mb-3">
-                <i class="fas fa-shopping-bag"></i>
-            </div>
-            <p class="s26-section-eyebrow mb-1">Nooryak-Network Store</p>
-            <h3 class="fw-bold mb-2">Curated Catalog Launching Shortly</h3>
-            <p class="text-muted mx-auto mb-4" style="max-width:540px;">
-                Every product on Nooryak-Network is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
-            </p>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-                <a href="<?= base_url('store/about') ?>" class="s26-btn-outline s26-btn--sm">
-                    <i class="fas fa-info-circle me-1"></i>About Nooryak-Network
-                </a>
-                <a href="<?= base_url('login') ?>" class="s26-btn-primary s26-btn--sm">
-                    <i class="fas fa-user-plus me-1"></i>Partner / Vendor Portal
-                </a>
-            </div>
-        </div>
-
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-gem"></i></div>
-                    <h5 class="fw-bold mb-1">Curated Quality</h5>
-                    <p class="text-muted small mb-0">Hand-picked lifestyle, tech, and everyday essentials from verified sellers.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-success bg-opacity-10 text-success"><i class="fas fa-rupee-sign"></i></div>
-                    <h5 class="fw-bold mb-1">Transparent INR Pricing</h5>
-                    <p class="text-muted small mb-0">Clear pricing in ₹ with instant checkout and free delivery above ₹999.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-share-alt"></i></div>
-                    <h5 class="fw-bold mb-1">Share &amp; Earn Rewards</h5>
-                    <p class="text-muted small mb-0">Join the Nooryak-Network partner network to share links and earn commissions.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
-
-<!-- ═══════════════════════════════════════════════════════════════
-     SECTION 4 — FEATURED PRODUCTS (Staggered Grid)
-     ═══════════════════════════════════════════════════════════════ -->
-<?php if (!empty($_products)): ?>
-<section class="s26-section" id="s26-featured">
-    <div class="container">
-        <div class="s26-section-header">
-            <div>
-                <p class="s26-section-eyebrow"><?= __('store.hand_picked_for_you') ?? 'Hand-Picked For You' ?></p>
-                <h2 class="s26-section-title"><?= __('store.featured_products') ?? 'Featured Products' ?></h2>
-            </div>
-            <a href="<?= base_url('store/category') ?>" class="s26-btn-outline s26-btn--sm">
-                <?= __('admin.view_all') ?? 'View All' ?>
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
-        <div class="row g-3 g-lg-4 s26-products-row">
-            <?php foreach ($_products as $pi => $p):
-                $img = !empty($p['product_featured_image'])
-                    ? base_url('assets/images/product/upload/thumb/' . $p['product_featured_image'])
-                    : base_url('assets/store/default/img/pr-img.png');
-                $qty = (int)($p['product_quantity'] ?? 0);
-                $url = base_url('store/product/' . $p['product_slug']);
-                $is_oos = ($qty == 0 && isset($p['product_quantity']) && $p['product_quantity'] !== '');
-
-                // Rating from batch-fetched controller data
-                $avg = 0; $rev_cnt = 0;
-                $_r = isset($product_ratings[$p['product_id']]) ? $product_ratings[$p['product_id']] : null;
-                if ($_r && $_r['cnt'] > 0) { $avg = round($_r['avg_star'], 1); $rev_cnt = (int)$_r['cnt']; }
-            ?>
-            <div class="col-6 col-md-4 col-lg-3 s26-reveal">
-                <div class="s26-product-card s26-product-card--home">
-                    <!-- Image -->
-                    <div class="card-img-wrapper">
-                        <a href="<?= $url ?>">
-                            <img src="<?= $img ?>" alt="<?= htmlspecialchars($p['product_name']) ?>" loading="lazy">
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="ny-bento-hero shadow-sm">
+                    <div class="ny-bento-hero__content">
+                        <span class="ny-bento-pill"><?= htmlspecialchars($sfVal('hero_badge', 'Get fresh curated products delivered to your doorstep')) ?></span>
+                        <h1 class="ny-bento-title"><?= htmlspecialchars($sfVal('hero_title', 'Fresh Curated Deals 20% OFF Today')) ?></h1>
+                        <a href="<?= htmlspecialchars($sfVal('hero_btn_link', base_url('store/category'))) ?>" class="btn btn-success px-4 py-2 fw-semibold rounded-3" style="background:#3bb77e;border-color:#3bb77e;">
+                            <?= htmlspecialchars($sfVal('hero_btn_text', 'Shop Now')) ?>
                         </a>
-
-                        <?php if ($is_oos): ?>
-                        <span class="s26-badge s26-badge-oos"><?= __('store.out_of_stock') ?? 'Out of Stock' ?></span>
-                        <?php endif; ?>
-
-                        <!-- Quick actions overlay -->
-                        <div class="quick-actions">
-                            <button class="quick-view-btn" data-product-id="<?= $p['product_id'] ?>">
-                                <i class="fas fa-eye"></i>
-                                <span class="d-none d-md-inline"><?= __('store.quick_view') ?? 'Quick View' ?></span>
-                            </button>
-                        </div>
                     </div>
+                    <img src="<?= base_url($heroImg) ?>" alt="Hero Banner" class="ny-bento-hero__img d-none d-sm-block"
+                         onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
+                </div>
+            </div>
+            <div class="col-lg-4 d-flex flex-column gap-3">
+                <div class="ny-side-promo shadow-sm flex-fill">
+                    <div class="ny-side-promo__content">
+                        <h4><?= htmlspecialchars($sfVal('promo1_title', 'GET 20% DISCOUNT')) ?></h4>
+                        <a href="<?= htmlspecialchars($sfVal('promo1_link', base_url('store/category'))) ?>" class="btn btn-sm px-3 py-2 fw-semibold text-white rounded-3" style="background:#1e3a5f;">
+                            <?= htmlspecialchars($sfVal('promo1_btn_text', 'Explore More')) ?> <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    <img src="<?= base_url($promo1Img) ?>" alt="Promo 1" onerror="this.style.display='none';">
+                </div>
+                <div class="ny-side-promo shadow-sm flex-fill" style="background:linear-gradient(125deg,#ecfccb 0%,#fef08a 55%,#eab308 100%);">
+                    <div class="ny-side-promo__content">
+                        <h4><?= htmlspecialchars($sfVal('promo2_title', 'GET 10% DISCOUNT')) ?></h4>
+                        <a href="<?= htmlspecialchars($sfVal('promo2_link', base_url('store/category'))) ?>" class="btn btn-sm px-3 py-2 fw-semibold text-white rounded-3" style="background:#1e3a5f;">
+                            <?= htmlspecialchars($sfVal('promo2_btn_text', 'Explore More')) ?> <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    <img src="<?= base_url($promo2Img) ?>" alt="Promo 2" onerror="this.style.display='none';">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-                    <!-- Details -->
-                    <div class="card-body">
-                        <div class="s26-stars">
-                            <?php if ($avg > 0): for ($s = 1; $s <= 5; $s++): ?>
-                                <i class="<?= $s <= round($avg) ? 'fas' : 'far' ?> fa-star"></i>
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 2 — FEATURED CATEGORIES
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="py-4">
+    <div class="container">
+        <div class="ny-section-head">
+            <h2 class="ny-section-title"><?= __('store.featured_categories') ?? 'Featured Categories' ?></h2>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-light border rounded-circle" onclick="document.getElementById('nyCatStrip').scrollBy({left:-260,behavior:'smooth'})"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="btn btn-sm btn-light border rounded-circle" onclick="document.getElementById('nyCatStrip').scrollBy({left:260,behavior:'smooth'})"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="ny-cat-strip" id="nyCatStrip">
+            <?php foreach ($home_categories as $cat):
+                $catImg = !empty($cat['image'])
+                    ? base_url('assets/images/product/upload/thumb/' . $cat['image'])
+                    : base_url('assets/store/default/img/no-image.png');
+                $cnt = (int)($catCounts[$cat['id']] ?? 0);
+            ?>
+            <a href="<?= base_url('store/category/' . $cat['slug']) ?>" class="ny-cat-card">
+                <img src="<?= $catImg ?>" alt="<?= htmlspecialchars($cat['name']) ?>" onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>';">
+                <div class="ny-cat-name"><?= htmlspecialchars($cat['name']) ?></div>
+                <div class="ny-cat-cnt"><?= $cnt ?> <?= $cnt === 1 ? 'Item' : 'Items' ?></div>
+            </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 3 — POPULAR PRODUCTS WITH CATEGORY FILTER TABS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="py-4" id="s26-featured">
+    <div class="container">
+        <div class="ny-section-head">
+            <h2 class="ny-section-title"><?= __('store.popular_products') ?? 'Popular Products' ?></h2>
+            <div class="d-flex flex-wrap gap-1" id="nyPopTabs">
+                <button type="button" class="ny-tab-btn active" data-cat="all">All</button>
+                <?php foreach (array_slice($home_categories, 0, 6) as $cat): ?>
+                    <button type="button" class="ny-tab-btn" data-cat="<?= (int)$cat['id'] ?>"><?= htmlspecialchars($cat['name']) ?></button>
+                <?php endforeach; ?>
+            </div>
+        </div>
+
+        <div class="row g-3" id="nyPopularGrid">
+            <?php if (empty($_products)): ?>
+                <div class="col-12 text-center py-5 text-muted">No products available yet.</div>
+            <?php else: ?>
+                <?php foreach ($_products as $p):
+                    $pid = (int)$p['product_id'];
+                    $pImg = !empty($p['product_featured_image'])
+                        ? base_url('assets/images/product/upload/thumb/' . $p['product_featured_image'])
+                        : base_url('assets/store/default/img/no-image.png');
+                    $pCat = $prodCatMap[$pid] ?? null;
+                    $pCatId = $pCat ? (int)$pCat['cat_id'] : 0;
+                    $pCatName = $pCat ? $pCat['cat_name'] : 'Store';
+                    $pHref = base_url('store/' . base64_encode((int)($user_id ?? 0)) . '/product/' . $p['product_slug']);
+                    $price = (float)$p['product_price'];
+                    $msrp = (float)$p['product_msrp'];
+                    $discPct = ($msrp > $price && $msrp > 0) ? round((($msrp - $price) / $msrp) * 100) : 0;
+                    $rInfo = $product_ratings[$pid] ?? ['avg_star' => 0, 'cnt' => 0];
+                ?>
+                <div class="col-6 col-md-4 col-lg-2 ny-pop-item" data-cat-id="<?= $pCatId ?>">
+                    <div class="ny-prod-card">
+                        <span class="ny-prod-badge"><?= $discPct > 0 ? $discPct . '%' : 'Sale!' ?></span>
+                        <a href="<?= $pHref ?>" class="ny-prod-img-wrap">
+                            <img src="<?= $pImg ?>" alt="<?= htmlspecialchars($p['product_name']) ?>" onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>';">
+                        </a>
+                        <div class="text-muted small mb-1" style="font-size:11.5px;"><?= htmlspecialchars($pCatName) ?></div>
+                        <a href="<?= $pHref ?>" class="fw-bold text-dark text-decoration-none mb-1" style="font-size:13.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;">
+                            <?= htmlspecialchars($p['product_name']) ?>
+                        </a>
+                        <div class="small text-muted mb-2" style="font-size:11.5px;">
+                            <?php $avg = (int)round((float)($rInfo['avg_star'] ?? 0)); ?>
+                            <?php for ($s = 1; $s <= 5; $s++): ?>
+                                <i class="<?= $s <= $avg ? 'fas text-warning' : 'far text-muted' ?> fa-star"></i>
                             <?php endfor; ?>
-                            <small class="text-muted ms-1">(<?= $rev_cnt ?>)</small>
+                            <span>(<?= (int)($rInfo['cnt'] ?? 0) ?>)</span>
+                        </div>
+                        <div class="mb-2 mt-auto">
+                            <span class="fw-bold text-success" style="font-size:14.5px;"><?= c_format($price) ?></span>
+                            <?php if ($msrp > $price): ?>
+                                <small class="text-muted text-decoration-line-through ms-1" style="font-size:11.5px;"><?= c_format($msrp) ?></small>
                             <?php endif; ?>
                         </div>
-                        <a href="<?= $url ?>" class="product-title"><?= htmlspecialchars($p['product_name']) ?></a>
-                        <div class="product-price"><?= c_format($p['product_price']) ?></div>
-                    </div>
-                    <div class="s26-card-footer">
-                        <a href="<?= $url ?>" class="s26-card-details-btn">
-                            <i class="fas fa-arrow-right"></i>
-                            <?= __('store.details') ?? 'Details' ?>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php else: ?>
-<section class="s26-section" id="s26-featured">
-    <div class="container">
-        <div class="ny-store-empty-card text-center mb-5">
-            <div class="ny-store-empty-icon mb-3">
-                <i class="fas fa-shopping-bag"></i>
-            </div>
-            <p class="s26-section-eyebrow mb-1">Nooryak-Network Store</p>
-            <h3 class="fw-bold mb-2">Curated Catalog Launching Shortly</h3>
-            <p class="text-muted mx-auto mb-4" style="max-width:540px;">
-                Every product on Nooryak-Network is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
-            </p>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-                <a href="<?= base_url('store/about') ?>" class="s26-btn-outline s26-btn--sm">
-                    <i class="fas fa-info-circle me-1"></i>About Nooryak-Network
-                </a>
-                <a href="<?= base_url('login') ?>" class="s26-btn-primary s26-btn--sm">
-                    <i class="fas fa-user-plus me-1"></i>Partner / Vendor Portal
-                </a>
-            </div>
-        </div>
-
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-gem"></i></div>
-                    <h5 class="fw-bold mb-1">Curated Quality</h5>
-                    <p class="text-muted small mb-0">Hand-picked lifestyle, tech, and everyday essentials from verified sellers.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-success bg-opacity-10 text-success"><i class="fas fa-rupee-sign"></i></div>
-                    <h5 class="fw-bold mb-1">Transparent INR Pricing</h5>
-                    <p class="text-muted small mb-0">Clear pricing in ₹ with instant checkout and free delivery above ₹999.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-share-alt"></i></div>
-                    <h5 class="fw-bold mb-1">Share &amp; Earn Rewards</h5>
-                    <p class="text-muted small mb-0">Join the Nooryak-Network partner network to share links and earn commissions.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
-
-<!-- ═══════════════════════════════════════════════════════════════
-     SECTION 4.5 — BEST SELLERS MARQUEE (if available)
-     ═══════════════════════════════════════════════════════════════ -->
-<?php if (!empty($_best_sellers)): ?>
-<section class="s26-section s26-bestsellers-section">
-    <div class="container">
-        <div class="s26-section-header">
-            <div>
-                <p class="s26-section-eyebrow"><i class="fas fa-fire" style="color:var(--s26-danger);"></i> <?= __('store.trending_now') ?? 'Trending Now' ?></p>
-                <h2 class="s26-section-title"><?= __('store.best_sellers') ?? 'Best Sellers' ?></h2>
-            </div>
-        </div>
-
-        <div class="s26-bestseller-strip">
-            <?php foreach ($_best_sellers as $bp):
-                $bimg = !empty($bp['product_featured_image'])
-                    ? base_url('assets/images/product/upload/thumb/' . $bp['product_featured_image'])
-                    : base_url('assets/store/default/img/pr-img.png');
-                $burl = base_url('store/product/' . $bp['product_slug']);
-
-                $bavg = 0;
-                $_br = isset($product_ratings[$bp['product_id']]) ? $product_ratings[$bp['product_id']] : null;
-                if ($_br && $_br['cnt'] > 0) { $bavg = round($_br['avg_star'], 1); }
-            ?>
-            <a href="<?= $burl ?>" class="s26-bestseller-card s26-reveal">
-                <div class="s26-bestseller-card__img">
-                    <img src="<?= $bimg ?>" alt="<?= htmlspecialchars($bp['product_name']) ?>" loading="lazy">
-                </div>
-                <div class="s26-bestseller-card__info">
-                    <h4><?= htmlspecialchars($bp['product_name']) ?></h4>
-                    <?php if ($bavg > 0): ?>
-                    <div class="s26-stars" style="font-size:11px;">
-                        <?php for ($s = 1; $s <= 5; $s++): ?>
-                            <i class="<?= $s <= round($bavg) ? 'fas' : 'far' ?> fa-star"></i>
-                        <?php endfor; ?>
-                    </div>
-                    <?php endif; ?>
-                    <span class="s26-bestseller-card__price"><?= c_format($bp['product_price']) ?></span>
-                </div>
-                <span class="s26-bestseller-card__badge"><?= (int)$bp['product_sales_count'] ?> <?= __('store.sold') ?? 'sold' ?></span>
-            </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php else: ?>
-<section class="s26-section" id="s26-featured">
-    <div class="container">
-        <div class="ny-store-empty-card text-center mb-5">
-            <div class="ny-store-empty-icon mb-3">
-                <i class="fas fa-shopping-bag"></i>
-            </div>
-            <p class="s26-section-eyebrow mb-1">Nooryak-Network Store</p>
-            <h3 class="fw-bold mb-2">Curated Catalog Launching Shortly</h3>
-            <p class="text-muted mx-auto mb-4" style="max-width:540px;">
-                Every product on Nooryak-Network is priced transparently in Indian Rupees (₹), backed by verified sellers and direct support.
-            </p>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-                <a href="<?= base_url('store/about') ?>" class="s26-btn-outline s26-btn--sm">
-                    <i class="fas fa-info-circle me-1"></i>About Nooryak-Network
-                </a>
-                <a href="<?= base_url('login') ?>" class="s26-btn-primary s26-btn--sm">
-                    <i class="fas fa-user-plus me-1"></i>Partner / Vendor Portal
-                </a>
-            </div>
-        </div>
-
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-gem"></i></div>
-                    <h5 class="fw-bold mb-1">Curated Quality</h5>
-                    <p class="text-muted small mb-0">Hand-picked lifestyle, tech, and everyday essentials from verified sellers.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-success bg-opacity-10 text-success"><i class="fas fa-rupee-sign"></i></div>
-                    <h5 class="fw-bold mb-1">Transparent INR Pricing</h5>
-                    <p class="text-muted small mb-0">Clear pricing in ₹ with instant checkout and free delivery above ₹999.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="ny-benefit-card">
-                    <div class="ny-benefit-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-share-alt"></i></div>
-                    <h5 class="fw-bold mb-1">Share &amp; Earn Rewards</h5>
-                    <p class="text-muted small mb-0">Join the Nooryak-Network partner network to share links and earn commissions.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
-
-<!-- ═══════════════════════════════════════════════════════════════
-     SECTION 5 — HOMEPAGE BOTTOM BANNER (Admin → Theme Sections → Homepage Bottom Banner)
-     ═══════════════════════════════════════════════════════════════ -->
-<?php
-$banner     = null;
-$hbanimage  = !empty($store_setting['hbanimage']) ? $store_setting['hbanimage'] : '';
-$banner_raw = !empty($store_setting['homepage_banner']) ? $store_setting['homepage_banner'] : '';
-if ($banner_raw) {
-    $banner_dec = is_array($banner_raw) ? (object)$banner_raw : json_decode($banner_raw);
-    if ($banner_dec && !empty($banner_dec->title)) $banner = $banner_dec;
-}
-/* Fallback demo banner when no admin data is saved */
-if (!$banner) {
-    $banner = (object)[
-        'title'       => 'Curated INR Deals, Delivered Fast',
-        'content'     => 'Explore verified lifestyle, tech, and everyday essentials with transparent Indian Rupee pricing and dedicated support.',
-        'button_text' => __('store.demo_banner_btn'),
-        'button_link' => base_url('store/category'),
-    ];
-}
-if (($store_setting['homepage_banner_enabled'] ?? '1') !== '0'):
-    $bannerCustomUrl = !empty($hbanimage)
-        ? base_url('assets/images/site/' . htmlspecialchars($hbanimage))
-        : '';
-    $bannerSideUrl = $bannerCustomUrl ?: base_url('assets/images/site/nooryak-store-hero.jpg');
-?>
-<section class="s26-bottom-banner s26-reveal">
-    <div class="container">
-        <div class="s26-bottom-banner__card">
-            <?php if ($bannerCustomUrl): ?>
-            <div class="s26-bottom-banner__bg" style="background-image:url('<?= $bannerCustomUrl ?>')"></div>
-            <?php endif; ?>
-            <div class="s26-bottom-banner__body">
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-7">
-                        <span class="ny-banner-eyebrow">
-                            <i class="fas fa-bolt"></i> Nooryak-Network Special
-                        </span>
-                        <h2 class="s26-bottom-banner__title"><?= htmlspecialchars($banner->title) ?></h2>
-                        <?php if (!empty($banner->content)): ?>
-                        <p class="s26-bottom-banner__text"><?= nl2br(htmlspecialchars($banner->content)) ?></p>
-                        <?php endif; ?>
-                        <?php if (!empty($banner->button_text)): ?>
-                        <a href="<?= htmlspecialchars($banner->button_link ?? '#') ?>" class="s26-bottom-banner__btn">
-                            <?= htmlspecialchars($banner->button_text) ?>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                        <?php endif; ?>
-                    </div>
-                    <div class="col-lg-5 d-none d-lg-block">
-                        <div class="s26-bottom-banner__img">
-                            <img src="<?= $bannerSideUrl ?>"
-                                 alt="<?= htmlspecialchars($banner->title) ?>" loading="lazy">
-                            <span class="ny-banner-chip">
-                                <i class="fas fa-truck text-info"></i> Free Delivery Over ₹999
-                            </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="ny-qty-box">
+                                <button type="button" onclick="var i=this.nextElementSibling;if(+i.value>1)i.value=+i.value-1;">-</button>
+                                <input type="text" value="1" readonly>
+                                <button type="button" onclick="var i=this.previousElementSibling;i.value=+i.value+1;">+</button>
+                            </div>
+                            <button type="button" class="ny-buy-btn ny-quick-buy" data-product_id="<?= $pid ?>">Buy Now</button>
                         </div>
                     </div>
                 </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 4 — SPLIT PROMO BANNER + POPULAR ITEMS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="py-4">
+    <div class="container">
+        <div class="row g-3 align-items-stretch">
+            <div class="col-lg-3">
+                <div class="ny-split-promo shadow-sm">
+                    <div>
+                        <h4 class="fw-bold text-dark mb-3"><?= htmlspecialchars($sfVal('split_promo_title', 'Get 5% Discount')) ?></h4>
+                        <a href="<?= htmlspecialchars($sfVal('split_promo_link', base_url('store/category'))) ?>" class="btn btn-warning text-white fw-semibold px-3 py-2 rounded-3" style="background:#f59e0b;border-color:#f59e0b;">
+                            <?= htmlspecialchars($sfVal('split_promo_btn_text', 'Shop')) ?> <i class="fas fa-caret-right ms-1"></i>
+                        </a>
+                    </div>
+                    <?php if ($splitImg): ?>
+                    <div class="text-center mt-4">
+                        <img src="<?= base_url($splitImg) ?>" alt="Promo" class="img-fluid rounded-circle" style="max-height:190px;object-fit:cover;">
+                    </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="ny-section-head">
+                    <h2 class="ny-section-title">Popular Items</h2>
+                    <a href="<?= base_url('store/category') ?>" class="btn btn-sm btn-outline-success rounded-pill px-3">View All <i class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+                <div class="row g-3">
+                    <?php foreach (array_slice($popular_items_list, 0, 4) as $p):
+                        $pid = (int)$p['product_id'];
+                        $pImg = !empty($p['product_featured_image'])
+                            ? base_url('assets/images/product/upload/thumb/' . $p['product_featured_image'])
+                            : base_url('assets/store/default/img/no-image.png');
+                        $pCat = $prodCatMap[$pid] ?? null;
+                        $pCatName = $pCat ? $pCat['cat_name'] : 'Store';
+                        $pHref = base_url('store/' . base64_encode((int)($user_id ?? 0)) . '/product/' . $p['product_slug']);
+                        $price = (float)$p['product_price'];
+                        $msrp = (float)$p['product_msrp'];
+                        $discPct = ($msrp > $price && $msrp > 0) ? round((($msrp - $price) / $msrp) * 100) : 0;
+                    ?>
+                    <div class="col-6 col-md-3">
+                        <div class="ny-prod-card">
+                            <span class="ny-prod-badge"><?= $discPct > 0 ? $discPct . '%' : 'Sale!' ?></span>
+                            <a href="<?= $pHref ?>" class="ny-prod-img-wrap">
+                                <img src="<?= $pImg ?>" alt="<?= htmlspecialchars($p['product_name']) ?>" onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>';">
+                            </a>
+                            <div class="text-muted small mb-1" style="font-size:11.5px;"><?= htmlspecialchars($pCatName) ?></div>
+                            <a href="<?= $pHref ?>" class="fw-bold text-dark text-decoration-none mb-2" style="font-size:13.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;">
+                                <?= htmlspecialchars($p['product_name']) ?>
+                            </a>
+                            <div class="mb-2 mt-auto">
+                                <span class="fw-bold text-success" style="font-size:14.5px;"><?= c_format($price) ?></span>
+                                <?php if ($msrp > $price): ?>
+                                    <small class="text-muted text-decoration-line-through ms-1" style="font-size:11.5px;"><?= c_format($msrp) ?></small>
+                                <?php endif; ?>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="ny-qty-box">
+                                    <button type="button" onclick="var i=this.nextElementSibling;if(+i.value>1)i.value=+i.value-1;">-</button>
+                                    <input type="text" value="1" readonly>
+                                    <button type="button" onclick="var i=this.previousElementSibling;i.value=+i.value+1;">+</button>
+                                </div>
+                                <button type="button" class="ny-buy-btn ny-quick-buy" data-product_id="<?= $pid ?>">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </div>
     </div>
 </section>
-<?php endif; ?>
-
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 6 — HOMEPAGE BOTTOM SECTION (Admin → Theme Sections → Homepage Bottom Section)
+     SECTION 5 — NEWSLETTER DARK BANNER + 5 TRUST BADGES
      ═══════════════════════════════════════════════════════════════ -->
-<?php
-$bs_cards_raw = !empty($store_setting['bs_cards']) ? $store_setting['bs_cards'] : '[]';
-$bs_cards     = is_array($bs_cards_raw) ? $bs_cards_raw : json_decode($bs_cards_raw);
-if (!$bs_cards) $bs_cards = [];
-
-$bs_sec_raw  = !empty($store_setting['homepage_bottom_section']) ? $store_setting['homepage_bottom_section'] : '';
-$bs_content  = '';
-if ($bs_sec_raw) {
-    $bs_sec_dec = is_array($bs_sec_raw) ? (object)$bs_sec_raw : json_decode($bs_sec_raw);
-    if ($bs_sec_dec && !empty($bs_sec_dec->content)) $bs_content = $bs_sec_dec->content;
-}
-
-/* Fallback demo cards and content when no admin data is saved */
-if (empty($bs_cards)) {
-    $bs_cards = [
-        (object)['title'=>__('store.quality_guaranteed'), 'sub_title'=>__('store.quality_guaranteed_desc'), 'feature_image'=>'__demo_card_1__', 'bg_color'=>'', 'button_link'=>base_url('store/category'), 'link_target'=>'_self'],
-        (object)['title'=>__('store.free_shipping'),      'sub_title'=>__('store.fast_delivery_desc'),      'feature_image'=>'__demo_card_2__', 'bg_color'=>'', 'button_link'=>base_url('store/category'), 'link_target'=>'_self'],
-        (object)['title'=>__('store.best_prices'),        'sub_title'=>__('store.best_prices_desc'),        'feature_image'=>'__demo_card_3__', 'bg_color'=>'', 'button_link'=>base_url('store/category'), 'link_target'=>'_self'],
-    ];
-}
-if (empty($bs_content)) {
-    $bs_content = '<p>' . __('store.homepage_bottom_default_text') . '</p>';
-}
-
-if (($store_setting['homepage_bottom_section_enabled'] ?? '1') !== '0'):
-?>
-<section class="s26-section s26-bottom-section s26-reveal">
+<section class="py-4">
     <div class="container">
+        <div class="ny-newsletter-banner shadow-sm mb-4">
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-6 p-4 p-lg-5">
+                    <h3 class="fw-bold mb-2"><?= htmlspecialchars($sfVal('newsletter_title', 'Subscribe to Our Newsletter and Enjoy Weekly 50% Discount Offer')) ?></h3>
+                    <p class="opacity-75 small mb-4"><?= htmlspecialchars($sfVal('newsletter_subtitle', 'Start Your Daily Shopping with ' . ($store_setting['name'] ?? 'Nooryak'))) ?></p>
+                    <form action="<?= base_url('store/category') ?>" method="get" class="bg-white rounded-3 p-1 d-flex align-items-center" style="max-width:430px;">
+                        <input type="email" class="form-control border-0 shadow-none" placeholder="Your email address" required>
+                        <button type="submit" class="btn px-3 py-2 fw-semibold text-white rounded-2 flex-shrink-0" style="background:#476a8a;">
+                            <?= htmlspecialchars($sfVal('newsletter_btn_text', 'Continue Your Shopping')) ?>
+                        </button>
+                    </form>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block" style="height:260px;">
+                    <img src="<?= base_url($newsImg) ?>" alt="Newsletter" class="w-100 h-100" style="object-fit:cover;"
+                         onerror="this.src='<?= base_url('assets/images/site/nooryak-store-hero.jpg') ?>';">
+                </div>
+            </div>
+        </div>
 
-        <?php if (!empty($bs_cards)): ?>
-        <div class="row g-3 g-md-4 mb-5">
-            <?php foreach ($bs_cards as $bsc):
-                if (is_array($bsc)) $bsc = (object)$bsc;
-                $bsc_bg  = !empty($bsc->bg_color)      ? $bsc->bg_color      : '';
-                $bsc_img = !empty($bsc->feature_image)  ? $bsc->feature_image  : '';
-                $bsc_url = !empty($bsc->button_link)    ? $bsc->button_link    : '#';
-                $bsc_tgt = !empty($bsc->link_target) && $bsc->link_target === 'true' ? '_blank' : '_self';
-                /* Resolve image URL — support demo sentinel values */
-                if ($bsc_img === '__demo_card_1__') {
-                    $bsc_img_url = base_url('assets/store/starter2026/img/demo-card-1.jpg');
-                } elseif ($bsc_img === '__demo_card_2__') {
-                    $bsc_img_url = base_url('assets/store/starter2026/img/demo-card-2.jpg');
-                } elseif ($bsc_img === '__demo_card_3__') {
-                    $bsc_img_url = base_url('assets/store/starter2026/img/demo-card-3.jpg');
-                } elseif (!empty($bsc_img)) {
-                    $bsc_img_url = base_url('assets/images/site/' . htmlspecialchars($bsc_img));
-                } else {
-                    $bsc_img_url = '';
-                }
+        <div class="row g-3">
+            <?php
+            $trustDefaults = [
+                1 => ['fa-paper-plane', 'Free Delivery', 'From all orders over ₹1000'],
+                2 => ['fa-undo-alt', 'Easy Returns', '30 Days Return Policy'],
+                3 => ['fa-shield-alt', 'Secure Payment', '100% Safe Checkout'],
+                4 => ['fa-headset', '24/7 Support', 'Dedicated Assistance'],
+                5 => ['fa-gift', 'Best Offers', 'Great Discounts Daily'],
+            ];
+            foreach ($trustDefaults as $ti => $td):
             ?>
-            <div class="col-12 col-sm-6 col-lg-3 s26-reveal">
-                <a href="<?= htmlspecialchars($bsc_url) ?>" target="<?= $bsc_tgt ?>" class="text-decoration-none">
-                <div class="s26-bottom-section__card"<?= $bsc_bg ? ' style="--s26-card-accent:'.htmlspecialchars($bsc_bg).';"' : '' ?>>
-                    <?php if ($bsc_img_url): ?>
-                    <img src="<?= $bsc_img_url ?>"
-                         alt="<?= htmlspecialchars($bsc->title ?? '') ?>"
-                         class="s26-bottom-section__card-img" loading="lazy">
-                    <?php endif; ?>
-                    <div class="s26-bottom-section__card-body">
-                        <?php if (!empty($bsc->title)): ?>
-                        <p class="s26-bottom-section__card-title"><?= htmlspecialchars($bsc->title) ?></p>
-                        <?php endif; ?>
-                        <?php if (!empty($bsc->sub_title)): ?>
-                        <p class="s26-bottom-section__card-sub"><?= htmlspecialchars($bsc->sub_title) ?></p>
-                        <?php endif; ?>
+            <div class="col-6 col-md">
+                <div class="ny-trust-card">
+                    <div class="ny-trust-icon"><i class="fas <?= $td[0] ?>"></i></div>
+                    <div>
+                        <div class="fw-bold text-dark" style="font-size:13.5px;"><?= htmlspecialchars($sfVal("feature{$ti}_title", $td[1])) ?></div>
+                        <div class="text-muted" style="font-size:11.5px;"><?= htmlspecialchars($sfVal("feature{$ti}_sub", $td[2])) ?></div>
                     </div>
                 </div>
-                </a>
             </div>
             <?php endforeach; ?>
         </div>
-        <?php endif; ?>
-
-        <?php if (!empty($bs_content)): ?>
-        <div class="s26-bottom-section__content">
-            <?= $bs_content ?>
-        </div>
-        <?php endif; ?>
-
     </div>
 </section>
-<?php endif; ?>
 
-
-<!-- ═══════════════════════════════════════════════════════════════
-     HOME PAGE ANIMATIONS (scroll reveal re-init)
-     ═══════════════════════════════════════════════════════════════ -->
 <script>
-(function() {
-    // Re-initialize intersection observer for home page reveal elements
-    if ('IntersectionObserver' in window) {
-        var homeObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry, idx) {
-                if (entry.isIntersecting) {
-                    // Stagger the animation
-                    var delay = Math.min(idx * 80, 400);
-                    setTimeout(function() {
-                        entry.target.classList.add('visible');
-                    }, delay);
-                    homeObserver.unobserve(entry.target);
+document.addEventListener('DOMContentLoaded', function() {
+    // Category tabs filter on Popular Products
+    document.querySelectorAll('#nyPopTabs .ny-tab-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#nyPopTabs .ny-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var cat = btn.getAttribute('data-cat');
+            document.querySelectorAll('#nyPopularGrid .ny-pop-item').forEach(function(card) {
+                if (cat === 'all' || card.getAttribute('data-cat-id') === cat) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
-        document.querySelectorAll('.s26-reveal').forEach(function(el) {
-            homeObserver.observe(el);
         });
-    } else {
-        // Fallback: show all immediately
-        document.querySelectorAll('.s26-reveal').forEach(function(el) {
-            el.classList.add('visible');
-        });
-    }
+    });
 
-    // Smooth scroll for "Explore" button
-    document.querySelectorAll('a[href="#s26-featured"]').forEach(function(a) {
-        a.addEventListener('click', function(e) {
-            e.preventDefault();
-            var target = document.getElementById('s26-featured');
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Quick Buy Now button
+    $(document).on('click', '.ny-quick-buy', function() {
+        var $btn = $(this);
+        var pid = $btn.data('product_id');
+        var qty = parseInt($btn.closest('.d-flex').find('input').val(), 10) || 1;
+        $btn.prop('disabled', true).text('Adding...');
+        $.ajax({
+            url: '<?= $add_tocart_url ?>',
+            type: 'POST',
+            dataType: 'json',
+            data: { product_id: pid, quantity: qty },
+            success: function() {
+                window.location.href = '<?= $base_url ?>cart';
+            },
+            error: function() {
+                $btn.prop('disabled', false).text('Buy Now');
             }
         });
     });
-})();
+});
 </script>

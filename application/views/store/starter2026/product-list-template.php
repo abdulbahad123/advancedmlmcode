@@ -50,33 +50,21 @@
 
 {{#products}}
 <div class="col-6 col-md-4 col-lg-3 s26-reveal visible">
-    <div class="s26-product-card">
-        <div class="card-img-wrapper">
-            <a href="{{product_details_href}}">
-                <img src="{{product_image_src}}"
-                     alt="{{product_name}}"
-                     loading="lazy"
-                     onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>'">
-            </a>
-            <div class="s26-card-overlay">
-                <a href="{{product_details_href}}" class="s26-card-overlay__btn">
-                    <i class="fas fa-eye"></i>
-                </a>
-            </div>
-        </div>
-        <div class="card-body">
-            <div class="s26-stars">
-                {{{product_avg_rating_stars}}}
-            </div>
-            <a href="{{product_details_href}}" class="product-title">{{product_name}}</a>
-            <p class="product-desc">{{product_short_description}}</p>
-            <div class="product-price">{{product_price}}</div>
-        </div>
-        <div class="s26-card-footer">
-            <a href="{{product_details_href}}" class="s26-card-details-btn">
-                <i class="fas fa-arrow-right"></i>
-                <?= __('store.details') ?? 'Details' ?>
-            </a>
+    <div class="card border rounded-3 h-100 p-3 text-center shadow-sm-hover" style="border-color:#e5e7eb!important;">
+        <a href="{{product_details_href}}" class="d-flex align-items-center justify-content-center mb-3" style="height:155px;overflow:hidden;">
+            <img src="{{product_image_src}}"
+                 alt="{{product_name}}"
+                 loading="lazy"
+                 style="max-height:100%;max-width:100%;object-fit:contain;"
+                 onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>'">
+        </a>
+        <a href="{{product_details_href}}" class="fw-bold text-primary text-decoration-none mb-1" style="font-size:14px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;">{{product_name}}</a>
+        <div class="small mb-1">{{{product_avg_rating_stars}}}</div>
+        <div class="fw-bold text-primary mb-3" style="font-size:15px;">{{product_price}}</div>
+        <div class="d-flex justify-content-center gap-2 mt-auto">
+            <a href="{{product_details_href}}" class="btn btn-sm btn-light border text-primary rounded-2 px-2" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
+            <a href="{{product_details_href}}" class="btn btn-sm btn-light border text-primary rounded-2 px-2" title="View Details"><i class="fas fa-eye"></i></a>
+            <a href="{{product_details_href}}" class="btn btn-sm btn-light border text-primary rounded-2 px-2" title="Wishlist"><i class="far fa-heart"></i></a>
         </div>
     </div>
 </div>

@@ -43,6 +43,7 @@
     <!-- Theme 13: Glass Pro CSS -->
     <link href="<?= base_url('assets/login/index13/css/style.css') ?>?v=<?= @filemtime(FCPATH . 'assets/login/index13/css/style.css') ?: 'ny2026' ?>" rel="stylesheet">
     <link href="<?= base_url('assets/template/css/front-dark-mode-base.css') ?>?v=<?= @filemtime(FCPATH . 'assets/template/css/front-dark-mode-base.css') ?: 'ny2026' ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/template/css/nooryak-orange-theme.css') ?>?v=<?= @filemtime(FCPATH . 'assets/template/css/nooryak-orange-theme.css') ?: 'ny2026' ?>" rel="stylesheet">
     <script>(function(){try{var t=localStorage.getItem('front_theme_mode');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-bs-theme',t);}catch(e){}})();</script>
 
     <!-- jQuery -->
