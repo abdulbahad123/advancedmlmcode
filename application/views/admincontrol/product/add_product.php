@@ -1614,7 +1614,7 @@ foreach ($downloads as $key => $value) {
 							style="width:38px;height:38px;border-radius:6px;border:2px solid #e2e8f0;cursor:pointer;padding:2px;flex-shrink:0;">
 						<input type="text" class="form-control form-control-sm color-name flex-fill" value="`+options[index].name+`" placeholder="Color name">
 						<div class="input-group input-group-sm flex-shrink-0" style="max-width:120px;">
-							<span class="input-group-text">+$</span>
+							<span class="input-group-text">+₹</span>
 							<input type="number" class="form-control color-price" value="`+options[index].price+`" min="0" step="0.01">
 						</div>
 						<button type="button" class="btn btn-sm btn-outline-danger btn-remove-variation flex-shrink-0"><i class="bi bi-trash3"></i></button>
@@ -1625,7 +1625,7 @@ foreach ($downloads as $key => $value) {
 					features += `<div class="variant-option-row d-flex align-items-center gap-2 mb-2 p-2 bg-white rounded-2 border">
 						<input type="text" class="form-control form-control-sm variation-option flex-fill" value="`+features_name+`" placeholder="Option value">
 						<div class="input-group input-group-sm flex-shrink-0" style="max-width:120px;">
-							<span class="input-group-text">+$</span>
+							<span class="input-group-text">+₹</span>
 							<input type="number" class="form-control variation-price" value="`+features_price+`" min="0" step="0.01">
 						</div>
 						<button type="button" class="btn btn-sm btn-outline-danger btn-remove-variation flex-shrink-0"><i class="bi bi-trash3"></i></button>
@@ -1640,7 +1640,7 @@ foreach ($downloads as $key => $value) {
 					style="width:38px;height:38px;border-radius:6px;border:2px solid #e2e8f0;cursor:pointer;padding:2px;flex-shrink:0;">
 				<input type="text" class="form-control form-control-sm color-name flex-fill" placeholder="Color name">
 				<div class="input-group input-group-sm flex-shrink-0" style="max-width:120px;">
-					<span class="input-group-text">+$</span>
+					<span class="input-group-text">+₹</span>
 					<input type="number" class="form-control color-price" value="0" min="0" step="0.01">
 				</div>
 				<button type="button" class="btn btn-sm btn-outline-danger btn-remove-variation flex-shrink-0"><i class="bi bi-trash3"></i></button>
@@ -1653,7 +1653,7 @@ foreach ($downloads as $key => $value) {
 			<div class="variant-option-row d-flex align-items-center gap-2 mb-2 p-2 bg-white rounded-2 border">
 				<input type="text" class="form-control form-control-sm variation-option flex-fill" placeholder="Option value (e.g. Large)">
 				<div class="input-group input-group-sm flex-shrink-0" style="max-width:120px;">
-					<span class="input-group-text">+$</span>
+					<span class="input-group-text">+₹</span>
 					<input type="number" class="form-control variation-price" value="0" min="0" step="0.01">
 				</div>
 				<button type="button" class="btn btn-sm btn-outline-danger btn-remove-variation flex-shrink-0"><i class="bi bi-trash3"></i></button>
@@ -1727,7 +1727,7 @@ foreach ($downloads as $key => $value) {
 					style="width:38px;height:38px;border-radius:6px;border:2px solid #e2e8f0;cursor:pointer;padding:2px;flex-shrink:0;">
 				<input type="text" class="form-control form-control-sm color-name flex-fill" placeholder="Color name">
 				<div class="input-group input-group-sm flex-shrink-0" style="max-width:120px;">
-					<span class="input-group-text">+$</span>
+					<span class="input-group-text">+₹</span>
 					<input type="number" class="form-control color-price" value="0" min="0" step="0.01">
 				</div>
 				<button type="button" class="btn btn-sm btn-outline-danger btn-remove-variation flex-shrink-0"><i class="bi bi-trash3"></i></button>
@@ -1740,7 +1740,7 @@ foreach ($downloads as $key => $value) {
 			<div class="variant-option-row d-flex align-items-center gap-2 mb-2 p-2 bg-white rounded-2 border">
 				<input type="text" class="form-control form-control-sm variation-option flex-fill" placeholder="Option value (e.g. Large)">
 				<div class="input-group input-group-sm flex-shrink-0" style="max-width:120px;">
-					<span class="input-group-text">+$</span>
+					<span class="input-group-text">+₹</span>
 					<input type="number" class="form-control variation-price" value="0" min="0" step="0.01">
 				</div>
 				<button type="button" class="btn btn-sm btn-outline-danger btn-remove-variation flex-shrink-0"><i class="bi bi-trash3"></i></button>
