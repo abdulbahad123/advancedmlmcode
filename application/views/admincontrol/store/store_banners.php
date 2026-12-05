@@ -50,7 +50,7 @@ $val = function($key, $default = '') use ($sf) {
 				</div>
 				<div class="card-body row g-3">
 					<div class="col-md-6">
-						<div class="border rounded p-3 h-100">
+						<div class="border rounded p-3">
 							<h6 class="fw-bold text-primary mb-3">Main Hero Banner (Left)</h6>
 							<div class="mb-2">
 								<label class="form-label small fw-semibold">Promo Pill Badge</label>
