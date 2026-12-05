@@ -839,9 +839,9 @@ else                 $greeting = __('user.good_evening');
   </div>
 </div>
 
-<!-- Welcome Modal -->
+<!-- Welcome Modal (hidden) -->
 <?php
-if (isset($welcome) && $welcome['show_popup'] == 'enable'):
+if (false && isset($welcome) && $welcome['show_popup'] == 'enable'):
     $welcome_shown = $this->session->userdata('dashboard_welcome_shown');
     $force_show = isset($_GET['show_welcome']) && $_GET['show_welcome'] == '1';
     if (!$welcome_shown || $force_show):
