@@ -1302,5 +1302,262 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
 
 <?php include APPPATH . 'views/store/includes/store_img_error_fallback.php'; ?>
 
+<!-- ═══════════════════════════════════════════════════════════
+     QUICK VIEW MODAL (Reference Style + Variants Support)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal fade" id="nyQuickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width:860px;">
+        <div class="modal-content border-0 shadow-lg" style="border-radius:18px;overflow:visible;position:relative;">
+            <button type="button" class="btn border-0 shadow" data-bs-dismiss="modal" aria-label="Close"
+                    style="position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:10px;background:#f43f5e;color:#fff;z-index:10;display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body p-4 p-lg-5">
+                <div class="row g-4 align-items-start">
+                    <!-- Left: Thumbnails + Main Image -->
+                    <div class="col-md-6">
+                        <div class="d-flex gap-3">
+                            <div id="nyQvThumbs" class="d-flex flex-column gap-2" style="width:64px;"></div>
+                            <div class="flex-grow-1 bg-light rounded-4 d-flex align-items-center justify-content-center p-3" style="min-height:320px;border:1px solid #e2e8f0;">
+                                <img id="nyQvMainImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                                     alt="Product" class="img-fluid rounded-3" style="max-height:300px;object-fit:contain;">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right: Details + Variants + Cart -->
+                    <div class="col-md-6">
+                        <h4 id="nyQvTitle" class="fw-bold text-dark mb-2"></h4>
+                        <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
+                            <span id="nyQvStars" class="small text-warning"></span>
+                            <span id="nyQvReviews" class="small text-muted"></span>
+                            <span id="nyQvStock" class="badge rounded-pill"></span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2 mb-3">
+                            <span id="nyQvPrice" class="fs-3 fw-bold" style="color:#15803d;"></span>
+                            <span id="nyQvMsrp" class="text-muted text-decoration-line-through fs-6"></span>
+                        </div>
+                        <p id="nyQvDesc" class="text-muted small mb-3"></p>
+                        <div id="nyQvSkuWrap" class="small text-muted mb-3">SKU: <strong id="nyQvSku" class="text-dark"></strong></div>
+
+                        <!-- Dynamic Variants -->
+                        <div id="nyQvVariants" class="mb-3"></div>
+
+                        <!-- Qty + Wishlist -->
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="d-inline-flex align-items-center border rounded-3 bg-light" style="height:42px;">
+                                <button type="button" class="btn btn-sm px-3 fw-bold" onclick="var i=document.getElementById('nyQvQty');if(+i.value>1)i.value=+i.value-1;">-</button>
+                                <input type="text" id="nyQvQty" value="1" readonly class="border-0 bg-transparent text-center fw-bold" style="width:40px;outline:none;">
+                                <button type="button" class="btn btn-sm px-3 fw-bold" onclick="var i=document.getElementById('nyQvQty');i.value=+i.value+1;">+</button>
+                            </div>
+                            <button type="button" id="nyQvWishlistBtn" class="btn btn-outline-primary rounded-3 d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;" title="Wishlist">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Add To Cart CTA -->
+                        <button type="button" id="nyQvAddCartBtn" class="btn text-white fw-bold px-4 py-2 rounded-3 mb-3 w-100" style="background:#166534;height:44px;">
+                            <i class="fas fa-cart-plus me-2"></i>Add To Cart
+                        </button>
+
+                        <!-- Share Now -->
+                        <div class="d-flex align-items-center gap-2 pt-2 border-top small text-muted">
+                            <span>Share Now :</span>
+                            <a id="nyQvShareWa" href="#" target="_blank" class="btn btn-sm rounded-circle text-white" style="width:30px;height:30px;background:#166534;display:inline-flex;align-items:center;justify-content:center;"><i class="fab fa-whatsapp"></i></a>
+                            <a id="nyQvShareFb" href="#" target="_blank" class="btn btn-sm rounded-circle text-white" style="width:30px;height:30px;background:#166534;display:inline-flex;align-items:center;justify-content:center;"><i class="fab fa-facebook-f"></i></a>
+                            <a id="nyQvShareTw" href="#" target="_blank" class="btn btn-sm rounded-circle text-white" style="width:30px;height:30px;background:#166534;display:inline-flex;align-items:center;justify-content:center;"><i class="fab fa-twitter"></i></a>
+                            <a id="nyQvFullLink" href="#" class="ms-auto small fw-semibold text-decoration-none">Full Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function($) {
+    var qvProduct = null;
+    var qvSelectedVars = {};
+
+    function updateQvPrice() {
+        if (!qvProduct) return;
+        var base = parseFloat(qvProduct.product_price) || 0;
+        var extra = 0;
+        Object.keys(qvSelectedVars).forEach(function(k) {
+            extra += parseFloat(qvSelectedVars[k].price || 0) || 0;
+        });
+        var finalPrice = base + extra;
+        $('#nyQvPrice').text('<?= $store_currency ?? "₹" ?>' + finalPrice.toFixed(2));
+    }
+
+    $(document).on('click', '.ny-quick-view-btn', function(e) {
+        e.preventDefault();
+        var pid = $(this).data('product_id');
+        if (!pid) return;
+
+        $.getJSON('<?= base_url("Store/quick_view_data/") ?>' + pid, function(res) {
+            if (!res || !res.status) return;
+            qvProduct = res;
+            qvSelectedVars = {};
+
+            $('#nyQvTitle').text(res.product_name || '');
+            $('#nyQvDesc').text(res.product_short_description || '');
+            $('#nyQvSku').text(res.product_sku || '—');
+            $('#nyQvSkuWrap').toggle(!!res.product_sku);
+            $('#nyQvPrice').text(res.product_price_formatted || ('₹' + res.product_price));
+            $('#nyQvMsrp').text(res.product_msrp_formatted || '').toggle(!!res.product_msrp_formatted);
+            $('#nyQvQty').val(1);
+            $('#nyQvFullLink').attr('href', res.product_url || '#');
+
+            var starsHtml = '';
+            var avg = Math.round(parseFloat(res.avg_rating || 0));
+            for (var s = 1; s <= 5; s++) {
+                starsHtml += '<i class="' + (s <= avg ? 'fas' : 'far') + ' fa-star"></i>';
+            }
+            $('#nyQvStars').html(starsHtml);
+            $('#nyQvReviews').text(res.avg_rating + ' (' + (res.review_count || 0) + ' Reviews)');
+
+            if (res.in_stock) {
+                $('#nyQvStock').removeClass('bg-danger-subtle text-danger').addClass('bg-success-subtle text-success').html('<i class="fas fa-check me-1"></i>In Stock');
+                $('#nyQvAddCartBtn').prop('disabled', false);
+            } else {
+                $('#nyQvStock').removeClass('bg-success-subtle text-success').addClass('bg-danger-subtle text-danger').html('<i class="fas fa-times me-1"></i>Out of Stock');
+                $('#nyQvAddCartBtn').prop('disabled', true);
+            }
+
+            // Images
+            var imgs = res.images || [];
+            $('#nyQvMainImg').attr('src', imgs[0] || '');
+            var thumbsHtml = '';
+            imgs.forEach(function(src, idx) {
+                thumbsHtml += '<img src="' + src + '" class="img-thumbnail p-1 ' + (idx === 0 ? 'border-success' : '') + '" style="width:60px;height:60px;object-fit:cover;cursor:pointer;border-radius:10px;" onclick="document.getElementById(\'nyQvMainImg\').src=this.src;">';
+            });
+            $('#nyQvThumbs').html(thumbsHtml);
+
+            // Variants
+            var varsHtml = '';
+            if (res.variations && typeof res.variations === 'object') {
+                Object.keys(res.variations).forEach(function(vKey) {
+                    var opts = res.variations[vKey] || [];
+                    if (!opts.length) return;
+                    var label = vKey.charAt(0).toUpperCase() + vKey.slice(1);
+                    varsHtml += '<div class="mb-2"><div class="small fw-semibold mb-1">Select ' + $('<div>').text(label).html() + ':</div><div class="d-flex flex-wrap gap-2">';
+                    opts.forEach(function(opt, oi) {
+                        var oName = (typeof opt === 'object' && opt !== null) ? (opt.name || opt.code || '') : opt;
+                        var oPrice = (typeof opt === 'object' && opt !== null) ? (parseFloat(opt.price || 0) || 0) : 0;
+                        var oVal = (vKey === 'colors' && typeof opt === 'object' && opt.code) ? opt.code : oName;
+                        if (oi === 0) {
+                            qvSelectedVars[vKey] = { option: oVal, price: oPrice };
+                        }
+                        varsHtml += '<button type="button" class="btn btn-sm ' + (oi === 0 ? 'btn-success' : 'btn-outline-secondary') + ' ny-qv-var-btn" data-vkey="' + $('<div>').text(vKey).html() + '" data-vopt="' + $('<div>').text(oVal).html() + '" data-vprice="' + oPrice + '">' + $('<div>').text(oName).html() + (oPrice > 0 ? ' (+₹' + oPrice + ')' : '') + '</button>';
+                    });
+                    varsHtml += '</div></div>';
+                });
+            }
+            $('#nyQvVariants').html(varsHtml);
+            updateQvPrice();
+
+            // Wishlist state
+            $('#nyQvWishlistBtn').data('product_id', res.product_id);
+            $('#nyQvWishlistBtn i').attr('class', res.is_wishlisted ? 'fas fa-heart text-danger' : 'far fa-heart');
+
+            // Share links
+            var encUrl = encodeURIComponent(res.product_url || window.location.href);
+            var encTitle = encodeURIComponent(res.product_name || '');
+            $('#nyQvShareWa').attr('href', 'https://api.whatsapp.com/send?text=' + encTitle + '%20' + encUrl);
+            $('#nyQvShareFb').attr('href', 'https://www.facebook.com/sharer/sharer.php?u=' + encUrl);
+            $('#nyQvShareTw').attr('href', 'https://twitter.com/intent/tweet?text=' + encTitle + '&url=' + encUrl);
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('nyQuickViewModal')).show();
+        });
+    });
+
+    $(document).on('click', '.ny-qv-var-btn', function() {
+        var $b = $(this);
+        var k = $b.data('vkey');
+        $b.closest('.d-flex').find('.ny-qv-var-btn').removeClass('btn-success').addClass('btn-outline-secondary');
+        $b.removeClass('btn-outline-secondary').addClass('btn-success');
+        qvSelectedVars[k] = { option: $b.data('vopt'), price: parseFloat($b.data('vprice')) || 0 };
+        updateQvPrice();
+    });
+
+    $('#nyQvAddCartBtn').on('click', function() {
+        if (!qvProduct) return;
+        var $btn = $(this);
+        var qty = parseInt($('#nyQvQty').val(), 10) || 1;
+        var variationPayload = {};
+        Object.keys(qvSelectedVars).forEach(function(k) {
+            variationPayload[k] = qvSelectedVars[k].option;
+        });
+        $btn.prop('disabled', true).text('Adding...');
+        $.ajax({
+            url: '<?= $add_tocart_url ?>',
+            type: 'POST',
+            dataType: 'json',
+            data: { product_id: qvProduct.product_id, quantity: qty, variation: variationPayload },
+            success: function(res) {
+                $btn.prop('disabled', false).html('<i class="fas fa-cart-plus me-2"></i>Add To Cart');
+                if (res && res.error) {
+                    alert(res.error);
+                    return;
+                }
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('nyQuickViewModal')).hide();
+                if (typeof updateCart === 'function') { updateCart(); }
+                $('#product-name-prev').text(qvProduct.product_name);
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('cart-confirm')).show();
+            },
+            error: function() {
+                $btn.prop('disabled', false).html('<i class="fas fa-cart-plus me-2"></i>Add To Cart');
+            }
+        });
+    });
+
+    // Hover Cart Icon click
+    $(document).on('click', '.ny-hover-cart-btn', function(e) {
+        e.preventDefault();
+        var $btn = $(this);
+        var pid = $btn.data('product_id');
+        if (!pid) return;
+        $btn.prop('disabled', true);
+        $.ajax({
+            url: '<?= $add_tocart_url ?>',
+            type: 'POST',
+            dataType: 'json',
+            data: { product_id: pid, quantity: 1 },
+            success: function(res) {
+                $btn.prop('disabled', false);
+                if (res && res.error) { alert(res.error); return; }
+                if (typeof updateCart === 'function') { updateCart(); }
+                $('#product-name-prev').text('Product');
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('cart-confirm')).show();
+            },
+            error: function() { $btn.prop('disabled', false); }
+        });
+    });
+
+    // Hover Wishlist / QuickView Wishlist click
+    $(document).on('click', '.ny-wishlist-btn, #nyQvWishlistBtn', function(e) {
+        e.preventDefault();
+        var $btn = $(this);
+        var pid = $btn.data('product_id');
+        if (!pid) return;
+        $.ajax({
+            url: '<?= base_url("Store/toggle_wishlist") ?>',
+            type: 'POST',
+            data: { product_id: pid },
+            success: function(raw) {
+                if (typeof raw === 'string' && raw.indexOf('login') !== -1 && raw.indexOf('<html') !== -1) {
+                    window.location.href = '<?= $base_url ?>login';
+                    return;
+                }
+                $btn.toggleClass('active');
+                var $icon = $btn.find('i');
+                $icon.toggleClass('far fas text-danger');
+            }
+        });
+    });
+})(jQuery);
+</script>
+
 </body>
 </html>

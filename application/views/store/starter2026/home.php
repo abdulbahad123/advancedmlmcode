@@ -155,11 +155,11 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
 }
 .ny-cat-strip::-webkit-scrollbar { display: none; }
 .ny-cat-card {
-    flex: 0 0 156px;
+    flex: 0 0 182px;
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
-    padding: 18px 12px;
+    padding: 18px 14px;
     text-align: center;
     text-decoration: none;
     transition: all .2s ease;
@@ -170,10 +170,11 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
     transform: translateY(-2px);
 }
 .ny-cat-card img {
-    width: 68px;
-    height: 68px;
-    object-fit: contain;
-    margin-bottom: 10px;
+    width: 108px;
+    height: 108px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
 }
 .ny-cat-card .ny-cat-name { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
 .ny-cat-card .ny-cat-cnt { font-size: 12px; color: #64748b; }
@@ -208,6 +209,43 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
 .ny-prod-card:hover {
     border-color: #22a06b;
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+}
+.ny-prod-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    transform: translateX(6px);
+    transition: all .18s ease;
+    z-index: 3;
+}
+.ny-prod-card:hover .ny-prod-actions {
+    opacity: 1;
+    transform: translateX(0);
+}
+.ny-prod-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.ny-prod-action-btn:hover,
+.ny-prod-action-btn.active {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
 }
 .ny-prod-badge {
     position: absolute;
@@ -440,7 +478,7 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
             </div>
         </div>
 
-        <div class="row g-3" id="nyPopularGrid">
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3" id="nyPopularGrid">
             <?php if (empty($_products)): ?>
                 <div class="col-12 text-center py-5 text-muted">No products available yet.</div>
             <?php else: ?>
@@ -458,9 +496,14 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
                     $discPct = ($msrp > $price && $msrp > 0) ? round((($msrp - $price) / $msrp) * 100) : 0;
                     $rInfo = $product_ratings[$pid] ?? ['avg_star' => 0, 'cnt' => 0];
                 ?>
-                <div class="col-6 col-md-4 col-lg-2 ny-pop-item" data-cat-id="<?= $pCatId ?>">
+                <div class="col ny-pop-item" data-cat-id="<?= $pCatId ?>">
                     <div class="ny-prod-card">
                         <span class="ny-prod-badge"><?= $discPct > 0 ? $discPct . '%' : 'Sale!' ?></span>
+                        <div class="ny-prod-actions">
+                            <button type="button" class="ny-prod-action-btn ny-quick-view-btn" data-product_id="<?= $pid ?>" title="Quick View"><i class="far fa-eye"></i></button>
+                            <button type="button" class="ny-prod-action-btn ny-hover-cart-btn" data-product_id="<?= $pid ?>" title="Add to Cart"><i class="fas fa-shopping-cart"></i></button>
+                            <button type="button" class="ny-prod-action-btn ny-wishlist-btn" data-product_id="<?= $pid ?>" title="Wishlist"><i class="far fa-heart"></i></button>
+                        </div>
                         <a href="<?= $pHref ?>" class="ny-prod-img-wrap">
                             <img src="<?= $pImg ?>" alt="<?= htmlspecialchars($p['product_name']) ?>" onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>';">
                         </a>
@@ -539,6 +582,11 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
                     <div class="col-6 col-md-3">
                         <div class="ny-prod-card">
                             <span class="ny-prod-badge"><?= $discPct > 0 ? $discPct . '%' : 'Sale!' ?></span>
+                            <div class="ny-prod-actions">
+                                <button type="button" class="ny-prod-action-btn ny-quick-view-btn" data-product_id="<?= $pid ?>" title="Quick View"><i class="far fa-eye"></i></button>
+                                <button type="button" class="ny-prod-action-btn ny-hover-cart-btn" data-product_id="<?= $pid ?>" title="Add to Cart"><i class="fas fa-shopping-cart"></i></button>
+                                <button type="button" class="ny-prod-action-btn ny-wishlist-btn" data-product_id="<?= $pid ?>" title="Wishlist"><i class="far fa-heart"></i></button>
+                            </div>
                             <a href="<?= $pHref ?>" class="ny-prod-img-wrap">
                                 <img src="<?= $pImg ?>" alt="<?= htmlspecialchars($p['product_name']) ?>" onerror="this.src='<?= base_url('assets/store/default/img/no-image.png') ?>';">
                             </a>

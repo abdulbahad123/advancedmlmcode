@@ -62,9 +62,9 @@
         <div class="small mb-1">{{{product_avg_rating_stars}}}</div>
         <div class="fw-bold text-primary mb-3" style="font-size:15px;">{{product_price}}</div>
         <div class="d-flex justify-content-center gap-2 mt-auto">
-            <a href="{{product_details_href}}" class="btn btn-sm btn-light border text-primary rounded-2 px-2" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
-            <a href="{{product_details_href}}" class="btn btn-sm btn-light border text-primary rounded-2 px-2" title="View Details"><i class="fas fa-eye"></i></a>
-            <a href="{{product_details_href}}" class="btn btn-sm btn-light border text-primary rounded-2 px-2" title="Wishlist"><i class="far fa-heart"></i></a>
+            <button type="button" class="btn btn-sm btn-light border text-primary rounded-2 px-2 ny-hover-cart-btn" data-product_id="{{product_id}}" title="Add to Cart"><i class="fas fa-shopping-cart"></i></button>
+            <button type="button" class="btn btn-sm btn-light border text-primary rounded-2 px-2 ny-quick-view-btn" data-product_id="{{product_id}}" title="Quick View"><i class="fas fa-eye"></i></button>
+            <button type="button" class="btn btn-sm btn-light border text-primary rounded-2 px-2 ny-wishlist-btn" data-product_id="{{product_id}}" title="Wishlist"><i class="far fa-heart"></i></button>
         </div>
     </div>
 </div>

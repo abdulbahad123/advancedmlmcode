@@ -433,7 +433,67 @@ class Store extends MY_Controller {
 		$this->db->update('users');
 		$login_usr['products_wishlist'] = json_encode($wlist);
 		$client = $this->session->set_userdata('client', $login_usr);
-		echo true;		
+		echo true;
+	}
+
+	public function quick_view_data($product_id = 0) {
+		$product_id = (int)$product_id;
+		$product = $this->db->get_where('product', ['product_id' => $product_id])->row_array();
+		if (!$product) {
+			$this->output->set_content_type('application/json')->set_output(json_encode(['status' => false]));
+			return;
+		}
+
+		$images = [];
+		if (!empty($product['product_featured_image'])) {
+			$feat = $product['product_featured_image'];
+			$images[] = (strpos($feat, 'http') === 0) ? $feat : base_url('assets/images/product/upload/thumb/' . $feat);
+		} else {
+			$images[] = base_url('assets/store/default/img/no-image.png');
+		}
+
+		$mediaRows = $this->db->query(
+			"SELECT product_media_upload_path FROM product_media_upload WHERE product_id = ? AND product_media_upload_type = 'image'",
+			[$product_id]
+		)->result_array();
+		foreach ($mediaRows as $mr) {
+			$p = $mr['product_media_upload_path'] ?? '';
+			if ($p !== '') {
+				$images[] = (strpos($p, 'http') === 0) ? $p : base_url('assets/images/product/upload/thumb/' . $p);
+			}
+		}
+
+		$rRow = $this->db->query(
+			"SELECT AVG(rating_number) AS avg_star, COUNT(*) AS cnt FROM rating WHERE products_id = ? AND rating_status = 1",
+			[$product_id]
+		)->row_array();
+
+		$client = $this->Cart->is_logged();
+		$wlist = (!empty($client['products_wishlist'])) ? (json_decode($client['products_wishlist'], true) ?: []) : [];
+
+		$variations = !empty($product['product_variations']) ? (json_decode($product['product_variations'], true) ?: []) : [];
+
+		$payload = [
+			'status' => true,
+			'product_id' => (int)$product['product_id'],
+			'product_name' => $product['product_name'],
+			'product_price' => (float)$product['product_price'],
+			'product_price_formatted' => c_format($product['product_price']),
+			'product_msrp' => (float)$product['product_msrp'],
+			'product_msrp_formatted' => ((float)$product['product_msrp'] > (float)$product['product_price']) ? c_format($product['product_msrp']) : '',
+			'product_sku' => $product['product_sku'] ?? '',
+			'product_short_description' => strip_tags($product['product_short_description'] ?? ''),
+			'product_quantity' => (int)$product['product_quantity'],
+			'in_stock' => ((int)$product['product_quantity'] > 0 || (int)$product['product_quantity'] === -1),
+			'images' => array_values(array_unique($images)),
+			'variations' => $variations,
+			'avg_rating' => round((float)($rRow['avg_star'] ?? 0), 1),
+			'review_count' => (int)($rRow['cnt'] ?? 0),
+			'is_wishlisted' => in_array((string)$product_id, array_map('strval', $wlist), true),
+			'product_url' => base_url('store/' . base64_encode((int)$this->Cart->getReferId()) . '/product/' . $product['product_slug']),
+		];
+
+		$this->output->set_content_type('application/json')->set_output(json_encode($payload));
 	}
 
 
