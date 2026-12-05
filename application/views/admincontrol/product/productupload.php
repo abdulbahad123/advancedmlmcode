@@ -146,7 +146,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body text-center">
-                <img id="modalImage" class="img-fluid rounded" src="" alt="Product Image">
+                <img id="modalImage" class="img-fluid rounded" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Product Image">
             </div>
         </div>
     </div>
