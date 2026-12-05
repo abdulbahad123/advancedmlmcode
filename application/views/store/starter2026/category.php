@@ -108,7 +108,7 @@ $initialSearch = $this->input->get('search', true) ?: '';
                 </nav>
             </div>
             <div class="col-lg-9 d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-sm btn-light border rounded-circle flex-shrink-0" onclick="document.getElementById('nyShopCatStrip').scrollBy({left:-220,behavior:'smooth'})"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="btn btn-sm btn-light border rounded-circle flex-shrink-0 d-none d-md-inline-flex" onclick="document.getElementById('nyShopCatStrip').scrollBy({left:-220,behavior:'smooth'})"><i class="fas fa-chevron-left"></i></button>
                 <div class="ny-shop-cat-strip flex-grow-1" id="nyShopCatStrip">
                     <a href="<?= $base_url ?>category" class="ny-shop-cat-pill <?= $activeSlug === '' ? 'active' : '' ?>">
                         <div class="ny-shop-cat-circle"><i class="fas fa-th-large text-success fs-5"></i></div>
@@ -127,7 +127,7 @@ $initialSearch = $this->input->get('search', true) ?: '';
                     </a>
                     <?php endforeach; endif; ?>
                 </div>
-                <button type="button" class="btn btn-sm btn-light border rounded-circle flex-shrink-0" onclick="document.getElementById('nyShopCatStrip').scrollBy({left:220,behavior:'smooth'})"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="btn btn-sm btn-light border rounded-circle flex-shrink-0 d-none d-md-inline-flex" onclick="document.getElementById('nyShopCatStrip').scrollBy({left:220,behavior:'smooth'})"><i class="fas fa-chevron-right"></i></button>
             </div>
         </div>
     </div>

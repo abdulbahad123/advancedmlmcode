@@ -1891,3 +1891,48 @@ body.glass-offcanvas-open #aff-live-pulse-toast-host[data-aff-pulse-position="bo
     background: rgba(245, 158, 11, 0.28) !important;
     color: #fff !important;
 }
+@media (max-width: 767.98px) {
+    .trust-badges {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+    }
+    .ny-feature-pill {
+        flex-direction: column;
+        align-items: center;
+        text-align: center !important;
+        padding: 0.55rem 0.35rem !important;
+        gap: 0.3rem;
+        border-radius: 0.75rem !important;
+        width: 100%;
+        min-width: 0;
+    }
+    .ny-feature-pill .text-start {
+        text-align: center !important;
+    }
+    .ny-feature-pill .fw-semibold.small {
+        font-size: 0.7rem !important;
+        line-height: 1.15;
+    }
+    .ny-feature-pill .ny-pill-sub {
+        font-size: 0.62rem !important;
+        line-height: 1.15;
+    }
+    .ny-feature-pill i {
+        font-size: 1rem !important;
+    }
+    .ny-hero-cta-row {
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+    }
+    .ny-hero-cta-row .glass-cta-hero,
+    .ny-hero-cta-row .ny-btn-ghost-store {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.68rem 0.6rem !important;
+        font-size: 0.8rem !important;
+        justify-content: center;
+        white-space: nowrap;
+    }
+}

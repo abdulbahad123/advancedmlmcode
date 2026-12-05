@@ -40,7 +40,7 @@
                         </div>
                     </div>
 
-                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4">
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4 ny-hero-cta-row">
                         <button type="button"
                                 class="btn glass-btn-primary glass-cta-hero"
                                 data-bs-toggle="offcanvas"
