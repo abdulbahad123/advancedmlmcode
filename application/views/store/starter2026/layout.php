@@ -382,6 +382,20 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
     .s26-footer .text-dark, .s26-footer .text-muted { color: #e2e8f0 !important; }
     .s26-footer-bottom { border-top: 1px solid #1e293b; padding-top: 20px; margin-top: 28px; color: #cbd5e1 !important; }
     .s26-footer-copy { color: #cbd5e1 !important; }
+    .s26-mobile-nav {
+        background: #0b0f19 !important;
+        border-top: 1px solid #1e293b !important;
+    }
+    .s26-mobile-nav a,
+    .s26-mobile-nav a i,
+    .s26-mobile-nav a span {
+        color: #ffffff !important;
+    }
+    .s26-mobile-nav a.active,
+    .s26-mobile-nav a.active i,
+    .s26-mobile-nav a.active span {
+        color: #fb923c !important;
+    }
     </style>
 
     <header class="s26-header bg-white border-bottom" id="s26Header">

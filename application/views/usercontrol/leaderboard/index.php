@@ -3,7 +3,6 @@ $topThree = array_slice($populer_users ?? [], 0, 3);
 $currentUserId = (int)($userdetails['id'] ?? 0);
 $myRank = null;
 foreach (($populer_users ?? []) as $idx => $u) {
-    if ((int)($u['id'] ?? 0) === $currentUserId) {
     if ((int)($u['user_id'] ?? $u['id'] ?? 0) === $currentUserId) {
         $myRank = $idx + 1;
         break;

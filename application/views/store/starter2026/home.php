@@ -337,6 +337,79 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
     font-size: 18px;
     flex-shrink: 0;
 }
+.ny-pop-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+}
+.ny-pop-tabs::-webkit-scrollbar { display: none; }
+.ny-pop-tabs .ny-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+@media (max-width: 767.98px) {
+    .ny-bento-hero {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        min-height: 0;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 12px;
+        gap: 12px;
+    }
+    .ny-bento-hero__img {
+        position: static;
+        width: 100%;
+        height: 200px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+    .ny-bento-hero__content {
+        padding: 8px 6px 4px;
+        max-width: 100%;
+    }
+    .ny-bento-pill {
+        font-size: 11.5px;
+        padding: 5px 10px;
+        margin-bottom: 10px;
+        background: #fff7ed;
+    }
+    .ny-bento-title {
+        font-size: 22px;
+        margin-bottom: 14px;
+    }
+    #nyHeroCarousel .carousel-indicators {
+        bottom: 6px;
+    }
+}
+@media (max-width: 575.98px) {
+    .ny-prod-card {
+        padding: 10px;
+    }
+    .ny-prod-img-wrap {
+        height: 125px;
+    }
+    .ny-card-cta {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 6px !important;
+    }
+    .ny-card-cta .ny-qty-box {
+        width: 100%;
+        justify-content: space-between;
+        height: 32px;
+    }
+    .ny-card-cta .ny-buy-btn {
+        width: 100%;
+        flex: none;
+        height: 34px;
+        white-space: nowrap;
+    }
+}
 </style>
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -456,7 +529,7 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
     <div class="container">
         <div class="ny-section-head">
             <h2 class="ny-section-title"><?= __('store.popular_products') ?? 'Popular Products' ?></h2>
-            <div class="d-flex flex-wrap gap-1" id="nyPopTabs">
+            <div class="ny-pop-tabs gap-1" id="nyPopTabs">
                 <button type="button" class="ny-tab-btn active" data-cat="all">All</button>
                 <?php foreach (array_slice($home_categories, 0, 6) as $cat): ?>
                     <button type="button" class="ny-tab-btn" data-cat="<?= (int)$cat['id'] ?>"><?= htmlspecialchars($cat['name']) ?></button>
@@ -510,7 +583,7 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
                                 <small class="text-muted text-decoration-line-through ms-1" style="font-size:11.5px;"><?= c_format($msrp) ?></small>
                             <?php endif; ?>
                         </div>
-                        <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex align-items-center gap-2 ny-card-cta">
                             <div class="ny-qty-box">
                                 <button type="button" onclick="var i=this.nextElementSibling;if(+i.value>1)i.value=+i.value-1;">-</button>
                                 <input type="text" value="1" readonly>
@@ -586,7 +659,7 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
                                     <small class="text-muted text-decoration-line-through ms-1" style="font-size:11.5px;"><?= c_format($msrp) ?></small>
                                 <?php endif; ?>
                             </div>
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-2 ny-card-cta">
                                 <div class="ny-qty-box">
                                     <button type="button" onclick="var i=this.nextElementSibling;if(+i.value>1)i.value=+i.value-1;">-</button>
                                     <input type="text" value="1" readonly>
