@@ -80,13 +80,6 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
     align-items: center;
     background: #0f172a;
 }
-.ny-bento-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.48) 55%, rgba(15,23,42,0.18) 100%);
-    z-index: 1;
-}
 .ny-bento-hero__content {
     position: relative;
     z-index: 2;
@@ -127,13 +120,6 @@ $newsImg = $sfVal('newsletter_image', 'assets/images/site/nooryak-store-hero.jpg
     display: flex;
     align-items: center;
     padding: 24px 26px;
-}
-.ny-side-promo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(15,23,42,0.78) 0%, rgba(15,23,42,0.38) 65%, rgba(15,23,42,0.12) 100%);
-    z-index: 1;
 }
 .ny-side-promo__content { position: relative; z-index: 2; max-width: 72%; }
 .ny-side-promo h4 { font-size: 19px; font-weight: 800; color: #ffffff; margin-bottom: 14px; }

@@ -607,7 +607,7 @@ class Store_cart_payload {
 		$data['new_products'] = $this->CI->db->query("
 			SELECT p.* FROM product p
 			WHERE p.is_campaign_product = 0 AND p.product_status = 1 AND p.on_store = 1
-			GROUP BY p.product_id ORDER BY p.product_id DESC LIMIT 8
+			GROUP BY p.product_id ORDER BY p.product_id DESC LIMIT 10
 		")->result_array();
 		$data['best_sellers'] = $this->CI->db->query("
 			SELECT p.* FROM product p
