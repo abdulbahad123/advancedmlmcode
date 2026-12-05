@@ -399,7 +399,7 @@ class MY_Controller extends CI_Controller {
 
 		$config['upload_path'] = $path;
 
-		$config['allowed_types'] = 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG|ICO|ico';
+		$config['allowed_types'] = 'png|gif|jpeg|jpg|webp|PNG|GIF|JPEG|JPG|WEBP|ICO|ico';
 
 		$config['max_size']      = 2048;
 

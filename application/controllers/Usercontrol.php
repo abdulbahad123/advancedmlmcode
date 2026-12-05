@@ -3440,7 +3440,7 @@ public function change_currency($currency_code = null){
 					}
 
 					$config['upload_path'] = "assets/user_upload/";
-					$config['allowed_types'] = 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG|ICO|ico|pdf|docx|doc|ppt|xls|txt';
+					$config['allowed_types'] = 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp|ICO|ico|pdf|docx|doc|ppt|xls|txt';
 					$config['max_size']      = 2048;
 
 					if($_value['type'] == 'file') {
@@ -3682,7 +3682,7 @@ public function change_currency($currency_code = null){
 		
 
 		$config['upload_path'] = $path;
-		$config['allowed_types'] = 'png|gif|jpeg|jpg';
+		$config['allowed_types'] = 'png|gif|jpeg|jpg|webp';
 		
 
 		$this->load->helper('string');
@@ -6078,7 +6078,7 @@ public function contact_us(){
 
 				$config['upload_path'] = 'assets/user_upload';
 
-				$config['allowed_types'] = 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG|ICO|ico|zip|doc|docs|pdf|xls|xlsx|ppt|pptx|txt';
+				$config['allowed_types'] = 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp|ICO|ico|zip|doc|docs|pdf|xls|xlsx|ppt|pptx|txt';
 
 				$config['max_size']      = 2048;
 
@@ -7592,7 +7592,7 @@ public function create(){
 				$this->load->helper('string');
 				$config = array(
 					'upload_path'   => 'assets/images/product/upload/',
-					'allowed_types' => 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG',
+					'allowed_types' => 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp',
 					'max_size'      => 2048,
 					'file_name'     => random_string('alnum', 32),
 				);

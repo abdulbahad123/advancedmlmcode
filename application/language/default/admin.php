@@ -10486,7 +10486,7 @@ $lang['upload_guidelines'] = 'Upload Guidelines';
 
 $lang['max_file_size_5mb'] = 'Maximum file size: 5MB per image';
 
-$lang['supported_formats_jpg_png_gif'] = 'Supported formats: JPG, PNG, GIF';
+$lang['supported_formats_jpg_png_gif'] = 'Supported formats: JPG, PNG, GIF, WEBP';
 
 $lang['recommended_size_800x600'] = 'Recommended size: 800x600 pixels or higher';
 
@@ -13734,7 +13734,7 @@ $lang['choose_image'] = 'Choose Image';
 
 $lang['current_image'] = 'Current Image';
 
-$lang['image_upload_help'] = 'Supported formats: JPG, PNG, GIF. Max size: 2MB';
+$lang['image_upload_help'] = 'Supported formats: JPG, PNG, GIF, WEBP. Max size: 2MB';
 
 $lang['profile_secure_note'] = 'Your profile information is secure and encrypted';
 
@@ -15664,7 +15664,7 @@ $lang['chars']                       = 'chars';
 
 $lang['optional']                    = 'optional';
 
-$lang['only_image_files_allowed']    = 'Only JPG, PNG, GIF image files are allowed';
+$lang['only_image_files_allowed']    = 'Only JPG, PNG, GIF, WEBP image files are allowed';
 
 $lang['front_template_desc']         = 'Customize front-end page content and login UI colors';
 

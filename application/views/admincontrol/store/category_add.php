@@ -112,7 +112,7 @@
                                     <label for="category_image" class="btn btn-outline-primary btn-sm">
                                         <i class="bi bi-cloud-upload me-1"></i><?= __('admin.choose_file') ?>
                                     </label>
-                                    <input id="category_image" name="category_image" class="d-none" type="file" accept="image/jpeg,image/png,image/gif">
+                                    <input id="category_image" name="category_image" class="d-none" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
                                 </div>
                                 <div class="form-text mt-2"><?= __('admin.image_upload_help') ?></div>
                                 <div id="category_image_error" class="text-danger small mt-1 d-none"></div>
@@ -133,7 +133,7 @@
                                     <label for="category_background_image" class="btn btn-outline-primary btn-sm">
                                         <i class="bi bi-cloud-upload me-1"></i><?= __('admin.choose_file') ?>
                                     </label>
-                                    <input id="category_background_image" name="category_background_image" class="d-none" type="file" accept="image/jpeg,image/png,image/gif">
+                                    <input id="category_background_image" name="category_background_image" class="d-none" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
                                 </div>
                                 <div class="form-text mt-2"><?= __('admin.background_image_help') ?></div>
                                 <div id="category_background_image_error" class="text-danger small mt-1 d-none"></div>

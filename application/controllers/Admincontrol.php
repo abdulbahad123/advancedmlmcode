@@ -9310,7 +9310,7 @@ class Admincontrol extends MY_Controller {
 								}
 
 								$config['upload_path'] = "assets/user_upload/";
-								$config['allowed_types'] = 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG|ICO|ico|pdf|docx|doc|ppt|xls|txt';
+								$config['allowed_types'] = 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp|ICO|ico|pdf|docx|doc|ppt|xls|txt';
 								$config['max_size']      = 2048;
 
 								if($_value['type'] == 'file') {
@@ -13319,7 +13319,7 @@ class Admincontrol extends MY_Controller {
 
 							'upload_path' => 'assets/images/product/upload/',
 
-							'allowed_types' => 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG',
+							'allowed_types' => 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp',
 
 							'file_name'  => random_string('alnum', 32),
 							'create_thumb'   => TRUE,
@@ -15899,7 +15899,7 @@ class Admincontrol extends MY_Controller {
 					if(isset($_FILES['attachment']) && !empty($_FILES['attachment']['name'])) {
 						$fileNameArray = explode('.', $_FILES['attachment']['name']);
 						$config['upload_path'] = 'assets/user_upload';
-						$config['allowed_types'] = 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG|ICO|ico|zip|doc|docs|pdf|xls|xlsx|ppt|pptx|txt';
+						$config['allowed_types'] = 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp|ICO|ico|zip|doc|docs|pdf|xls|xlsx|ppt|pptx|txt';
 
 						$config['max_size']      = 2048;
 
@@ -16417,7 +16417,7 @@ class Admincontrol extends MY_Controller {
 						// Category image â€” optional for both new and existing categories
 						if (!empty($_FILES['category_image']['name']) && $_FILES['category_image']['error'] === UPLOAD_ERR_OK) {
 							$ext = strtolower(pathinfo($_FILES['category_image']['name'], PATHINFO_EXTENSION));
-							if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif'])) {
+							if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
 								$errors['category_image'] = __('admin.only_image_files_allowed');
 							} else {
 								$upload_response = $this->upload_photo('category_image', 'assets/images/product/upload/thumb');
@@ -16432,7 +16432,7 @@ class Admincontrol extends MY_Controller {
 						// Background image â€” optional for both new and existing categories
 						if (!empty($_FILES['category_background_image']['name']) && $_FILES['category_background_image']['error'] === UPLOAD_ERR_OK) {
 							$ext = strtolower(pathinfo($_FILES['category_background_image']['name'], PATHINFO_EXTENSION));
-							if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif'])) {
+							if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
 								$errors['category_background_image'] = __('admin.only_image_files_allowed');
 							} else {
 								$upload_response = $this->upload_photo('category_background_image', 'assets/images/product/upload/thumb');
