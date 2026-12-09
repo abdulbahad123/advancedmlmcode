@@ -146,3 +146,63 @@ html[data-bs-theme="dark"] .card {
     opacity: 1 !important;
 }
 
+/* Admin Dashboard Hero (.dash-hero) — Violet + Orange Gradient & White Glass UI */
+.dash-hero {
+    background: linear-gradient(135deg, #2e1065 0%, #4c1d95 45%, #9a3412 85%, #ea580c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    box-shadow: 0 14px 34px rgba(46, 16, 101, 0.28) !important;
+}
+.dash-hero-top,
+.dash-hero-actions,
+.dash-hero-app-status {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+}
+.dash-hero-greeting {
+    color: #ffffff !important;
+}
+.dash-hero-tag-outline {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+.dash-hero-tile {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(8px);
+}
+.dash-hero-tile:hover {
+    background: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
+    color: #ffffff !important;
+}
+.dash-hero-tile-lbl {
+    color: #ffffff !important;
+}
+.dash-hero-tile-ico {
+    background: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+.dash-hero-qc-label {
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.dash-hero-qc-items .dash-qb-btn {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+}
+.dash-hero-qc-items .dash-qb-btn:hover {
+    background: rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+}
+.dash-hero-qc-items .dash-qb-ico {
+    background: #ffffff !important;
+}
+.dash-hero-app-status,
+.dash-hero-app-detail {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+
