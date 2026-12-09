@@ -96,9 +96,15 @@ if (!class_exists('razorpayx')) {
             }
 
             $is_live = (int)($setting_data['environment'] ?? 0) === 1;
-            $key_id     = $is_live ? trim($setting_data['live_key_id'] ?? '') : trim($setting_data['test_key_id'] ?? '');
-            $key_secret = $is_live ? trim($setting_data['live_key_secret'] ?? '') : trim($setting_data['test_key_secret'] ?? '');
-            $account_no = $is_live ? trim($setting_data['live_account_number'] ?? '') : trim($setting_data['test_account_number'] ?? '');
+            $key_id     = $is_live ? trim($setting_data['live_key_id'] ?? '') : trim($setting_data['test_key_id'] ?? 'rzp_test_U9tR0kzHR6Mp5B');
+            $key_secret = $is_live ? trim($setting_data['live_key_secret'] ?? '') : trim($setting_data['test_key_secret'] ?? 'YWxcuZ9efY7xrMkfOui2aBDE');
+            $account_no = $is_live ? trim($setting_data['live_account_number'] ?? '') : trim($setting_data['test_account_number'] ?? '2323230058947141');
+
+            if (!$is_live) {
+                if ($key_id === '') $key_id = 'rzp_test_U9tR0kzHR6Mp5B';
+                if ($key_secret === '') $key_secret = 'YWxcuZ9efY7xrMkfOui2aBDE';
+                if ($account_no === '') $account_no = '2323230058947141';
+            }
 
             if ($key_id === '' || $key_secret === '' || $account_no === '') {
                 $this->api->session->set_flashdata('error', 'RazorpayX API credentials or Account Number are not configured in Admin Settings.');
