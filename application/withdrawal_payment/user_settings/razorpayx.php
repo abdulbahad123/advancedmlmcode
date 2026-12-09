@@ -56,7 +56,8 @@ $mode  = strtoupper($saved['payout_mode'] ?? 'IMPS');
         }
     });
 
-    $("#payment-form-razorpayx").submit(function () {
+    $("#payment-form-razorpayx").submit(function (e) {
+        e.preventDefault();
         var $this = $(this);
         $.ajax({
             url: '<?= base_url('payment/call_payment_function/razorpayx/saveUserSubmit') ?>',
@@ -64,10 +65,12 @@ $mode  = strtoupper($saved['payout_mode'] ?? 'IMPS');
             dataType: 'json',
             data: $this.serialize(),
             beforeSend: function () {
-                $this.find('.btn-submit').btn("loading").attr("disabled", "disabled");
+                $this.find('.btn-submit').btn("loading");
+                $this.find('.btn-submit').attr("disabled", "disabled");
             },
             complete: function () {
-                $this.find('.btn-submit').btn("reset").removeAttr("disabled");
+                $this.find('.btn-submit').btn("reset");
+                $this.find('.btn-submit').removeAttr("disabled");
             },
             success: function (json) {
                 $this.find(".is-invalid").removeClass("is-invalid");
