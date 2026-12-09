@@ -174,7 +174,7 @@ if (!class_exists('razorpayx')) {
                 'fund_account'         => $fund_account,
                 'queue_if_low_balance' => true,
                 'reference_id'         => 'WD-' . $request_id,
-                'narration'            => 'Withdrawal #' . $request_id,
+                'narration'            => 'Nooryak Payout ' . $request_id,
             ];
 
             $idempotency_key = 'nyx_wd_' . $request_id . '_' . substr(md5($request_id . '_' . $w_request['total']), 0, 12);
