@@ -177,7 +177,7 @@ if (!class_exists('razorpayx')) {
                 'narration'            => 'Nooryak Payout ' . $request_id,
             ];
 
-            $idempotency_key = 'nyx_wd_' . $request_id . '_' . substr(md5($request_id . '_' . $w_request['total']), 0, 12);
+            $idempotency_key = 'nyx_wd_' . $request_id . '_' . substr(md5(json_encode($payload)), 0, 12);
 
             $ch = curl_init('https://api.razorpay.com/v1/payouts');
             curl_setopt_array($ch, [
