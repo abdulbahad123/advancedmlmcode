@@ -263,9 +263,12 @@ class Shiprocket_lib {
 
         $db->insert('orders_history', [
             'order_id'        => (int)$order['id'],
-            'order_status_id' => 7,
+            'paypal_status'   => 7,
             'comment'         => $comment,
-            'date_added'      => date('Y-m-d H:i:s'),
+            'payment_mode'    => '',
+            'history_type'    => 'order',
+            'created_at'      => date('Y-m-d H:i:s'),
+            'order_status_id' => 7,
         ]);
 
         return [

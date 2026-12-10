@@ -3121,9 +3121,12 @@ public function ajax_login(){
 			$this->db->where('id', (int)$order['id'])->update('order', $update);
 			$this->db->insert('orders_history', [
 				'order_id'        => (int)$order['id'],
-				'order_status_id' => $histStatus,
+				'paypal_status'   => $histStatus,
 				'comment'         => 'Shiprocket Update: ' . $status . ($awb ? ' (AWB: ' . $awb . ')' : ''),
-				'date_added'      => date('Y-m-d H:i:s'),
+				'payment_mode'    => '',
+				'history_type'    => 'order',
+				'created_at'      => date('Y-m-d H:i:s'),
+				'order_status_id' => $histStatus,
 			]);
 		}
 

@@ -9129,30 +9129,34 @@ class Admincontrol extends MY_Controller {
 					$userdetails = $this->userdetails();
 					if(empty($userdetails)){ redirect($this->admin_domain_url); }
 					$order_id = (int)$order_id;
-					$this->load->model('Order_model');
-					$this->load->library('Shiprocket_lib');
+					try {
+						$this->load->model('Order_model');
+						$this->load->library('Shiprocket_lib');
 
-					$order = $this->Order_model->getOrder($order_id);
-					if(empty($order['id'])){
-						$this->session->set_flashdata('error', 'Order not found.');
-						redirect('admincontrol/listorders');
-						return;
-					}
+						$order = $this->Order_model->getOrder($order_id);
+						if(empty($order['id'])){
+							$this->session->set_flashdata('error', 'Order not found.');
+							redirect('admincontrol/listorders');
+							return;
+						}
 
-					$products = $this->Order_model->getProducts($order_id);
-					$totals   = $this->Order_model->getTotals($products, $order);
-					$shipping = $this->Order_model->getShippingDetails($order['user_id']);
-					$post     = $this->input->post(null, true);
-					$overrides = [
-						'pickup_location' => $post['pickup_location'] ?? null,
-						'weight'          => $post['weight'] ?? null,
-					];
+						$products = $this->Order_model->getProducts($order_id);
+						$totals   = $this->Order_model->getTotals($products, $order);
+						$shipping = $this->Order_model->getShippingDetails($order['user_id']);
+						$post     = $this->input->post(null, true);
+						$overrides = [
+							'pickup_location' => $post['pickup_location'] ?? null,
+							'weight'          => $post['weight'] ?? null,
+						];
 
-					$res = $this->shiprocket_lib->createAndShip($order, $products, $totals, $shipping, $overrides);
-					if($res['ok']){
-						$this->session->set_flashdata('success', 'Shipped via Shiprocket! Order ID: ' . $res['order_id'] . ($res['awb'] ? ' | AWB: ' . $res['awb'] : ''));
-					} else {
-						$this->session->set_flashdata('error', $res['error']);
+						$res = $this->shiprocket_lib->createAndShip($order, $products, $totals, $shipping, $overrides);
+						if($res['ok']){
+							$this->session->set_flashdata('success', 'Shipped via Shiprocket! Order ID: ' . $res['order_id'] . ($res['awb'] ? ' | AWB: ' . $res['awb'] : ''));
+						} else {
+							$this->session->set_flashdata('error', $res['error']);
+						}
+					} catch (\Throwable $e) {
+						$this->session->set_flashdata('error', 'Shiprocket Error: ' . $e->getMessage());
 					}
 					redirect('admincontrol/vieworder/' . $order_id);
 				}
@@ -15647,136 +15651,6 @@ class Admincontrol extends MY_Controller {
 					if (isset($get['target'])) { $url .= '&target=' . $get['target']; }
 
 					if (isset($get['thumb'])) { $url .= '&thumb=' . $get['thumb']; }
-
-					$data['parent'] = $image_manager_url .'?'. ltrim($url,'&');
-
-					echo $this->load->view('admincontrol/template_editor/editor_image', $data);
-
-				}	
-
-
-				public function image_upload_filemanager(){
-
-					$json = array();
-
-					$DIR_IMAGE = $this->front_assets ."img";;
-
-					if (isset($get['directory'])) {
-
-						$directory = rtrim($DIR_IMAGE . str_replace(array('../', '..\\', '..'), '', $get['directory']), '/');
-
-					} else {
-
-						$directory = $DIR_IMAGE ;
-
-					}
-
-					if (!is_dir($directory)) {
-
-						$json['error'] = "Directory Not Found" ;
-
-					}
-
-					if (!$json) {
-
-						if (!empty($_FILES['file']['name']) && is_file($_FILES['file']['tmp_name'])) {
-
-							$filename = basename(html_entity_decode($_FILES['file']['name'], ENT_QUOTES, 'UTF-8'));
-
-							if ((strlen($filename) < 3) || (strlen($filename) > 255)) {
-
-								$json['error'] = "File Name not valid";
-
-							}
-
-							$allowed = array('jpg','jpeg','gif','png');
-
-							if (!in_array(strtolower(substr(strrchr($filename, '.'), 1)), $allowed)) {
-
-								$json['error'] = "File type Invalid";
-
-							}
-
-							$allowed = array('image/jpeg','image/pjpeg','image/png','image/x-png','image/gif');
-
-							if (!in_array($_FILES['file']['type'], $allowed)) {
-
-								$json['error'] = "File type Invalid";
-
-							}
-
-							if ($_FILES['file']['error'] != UPLOAD_ERR_OK) {
-
-								$json['error'] = 'Upload Error ' . $_FILE['file']['error'];
-							}
-
-						} else {
-
-							$json['error'] = "Upload File Fail";
-
-						}
-
-					}
-
-					if (!$json) {
-
-						move_uploaded_file($_FILES['file']['tmp_name'], $directory . '/' . $filename);
-
-						$json['success'] = 'Upload successfully';
-
-					}
-
-					echo json_encode($json);die;
-
-				}
-
-
-
-				public function folder_filemanager(){
-
-					$json = array();
-
-					$DIR_IMAGE = $this->front_assets ."img";
-
-					$post = $this->input->post(null,true);
-
-					$get = $this->input->get(null,true);
-
-					if (isset($get['directory'])) {
-
-						$directory = rtrim($DIR_IMAGE  . str_replace(array('../', '..\\', '..'), '', $get['directory']), '/');
-
-					} else { $directory = $DIR_IMAGE ; }
-
-					if (!is_dir($directory)) { $json['error'] = 'Invalid Directory'; }
-
-					if (!$json) {
-
-						$folder = str_replace(array('../', '..\\', '..'), '', basename(html_entity_decode($post['folder'], ENT_QUOTES, 'UTF-8')));
-
-						if ((strlen($folder) < 3) || (strlen($folder) > 128)) { $json['error'] = "Folder Name must be 3 to 128 characters"; }
-
-						if (is_dir($directory . '/' . $folder)) { $json['error'] = "Folder Already exists"; }
-
-					}
-
-					if (!$json) {
-
-						mkdir($directory . '/' . $folder, 0777);
-
-						chmod($directory . '/' . $folder, 0777);
-
-						$json['success'] = "Directory Create successfully";
-
-					}
-					echo json_encode($json);die;
-				}
-
-
-
-				public function delete_image_filemanager(){
-
-					$json = array();
 
 					$DIR_IMAGE = $this->front_assets ."img";
 
