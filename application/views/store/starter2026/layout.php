@@ -507,8 +507,9 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                                aria-expanded="false"
                                id="s26UserDropdown">
                                 <img alt="<?= __('store.image') ?>" src="<?= $avatar ?>"
-                                     width="32" height="32"
-                                     style="border-radius:50%;object-fit:cover">
+                                     width="34" height="34"
+                                     onerror="this.src='<?= base_url('assets/template/images/avatar-1.jpg') ?>';"
+                                     style="width:34px;height:34px;min-width:34px;border-radius:50%;object-fit:cover;flex-shrink:0;display:block;">
                                 <span class="d-none d-lg-block text-start" style="line-height:1.15;">
                                     <small class="d-block text-muted" style="font-size:11px;">My Account</small>
                                     <strong style="font-size:13px;"><?= htmlspecialchars($clientName) ?></strong>
