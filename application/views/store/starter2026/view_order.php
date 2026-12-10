@@ -88,6 +88,69 @@ include(APPPATH.'views/store/starter2026/_account_header.php');
             </div>
         </div>
 
+        <!-- Visual 5-Step Shipping & Delivery Progress -->
+        <?php
+        $srAwb     = $order['shiprocket_awb'] ?? ($order['shipping_tracking_number'] ?? '');
+        $srCourier = $order['shiprocket_courier'] ?? ($order['shipping_carrier'] ?? '');
+        $srStatus  = strtoupper(trim($order['shiprocket_status'] ?? ''));
+        $srUrl     = $order['shiprocket_tracking_url'] ?? '';
+        $stepIdx   = 1;
+        if (strpos($srStatus, 'DELIVERED') !== false) {
+            $stepIdx = 5;
+        } elseif (strpos($srStatus, 'OUT FOR DELIVERY') !== false) {
+            $stepIdx = 4;
+        } elseif (strpos($srStatus, 'TRANSIT') !== false || strpos($srStatus, 'SHIPPED') !== false || strpos($srStatus, 'PICKED') !== false) {
+            $stepIdx = 3;
+        } elseif ($srAwb !== '' || strpos($srStatus, 'READY') !== false || strpos($srStatus, 'AWB') !== false || (int)$order['status'] === 7) {
+            $stepIdx = 2;
+        }
+        $steps = [
+            1 => ['label' => 'Order Placed',     'icon' => 'fa-receipt'],
+            2 => ['label' => 'Packed & AWB',     'icon' => 'fa-box'],
+            3 => ['label' => 'In Transit',       'icon' => 'fa-shipping-fast'],
+            4 => ['label' => 'Out for Delivery', 'icon' => 'fa-truck'],
+            5 => ['label' => 'Delivered',        'icon' => 'fa-check-circle'],
+        ];
+        ?>
+        <div class="s26-checkout-card mb-4">
+            <div class="s26-checkout-card__header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fas fa-truck"></i>
+                    <h3>Live Shipping &amp; Order Tracking</h3>
+                </div>
+                <?php if ($srStatus !== ''): ?>
+                    <span class="s26-status-badge s26-status--pending"><?= htmlspecialchars($order['shiprocket_status']) ?></span>
+                <?php endif; ?>
+            </div>
+            <div class="s26-checkout-card__body">
+                <div class="row g-2 text-center mb-3">
+                    <?php foreach ($steps as $n => $st): $active = ($n <= $stepIdx); ?>
+                    <div class="col">
+                        <div style="padding:10px 6px;border-radius:12px;border:1px solid <?= $active ? '#22a06b' : '#e2e8f0' ?>;background:<?= $active ? '#ecfdf5' : '#f8fafc' ?>;">
+                            <div style="font-size:18px;color:<?= $active ? '#16a34a' : '#94a3b8' ?>;"><i class="fas <?= $st['icon'] ?>"></i></div>
+                            <div style="font-size:12px;font-weight:700;margin-top:4px;color:<?= $active ? '#0f172a' : '#64748b' ?>;"><?= $st['label'] ?></div>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php if ($srAwb !== ''): ?>
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 p-3 rounded-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+                    <div>
+                        <div class="small text-muted">Courier &amp; AWB Tracking Number</div>
+                        <div class="fw-bold" style="color:#0f172a;"><?= htmlspecialchars($srCourier ?: 'Shiprocket') ?> &bull; <span class="text-success"><?= htmlspecialchars($srAwb) ?></span></div>
+                    </div>
+                    <?php if ($srUrl !== ''): ?>
+                    <a href="<?= htmlspecialchars($srUrl) ?>" target="_blank" class="btn btn-sm btn-success fw-semibold px-3">
+                        <i class="fas fa-map-marker-alt me-1"></i>Track Live Package
+                    </a>
+                    <?php endif; ?>
+                </div>
+                <?php else: ?>
+                <div class="small text-muted"><i class="fas fa-info-circle me-1"></i>Shipment will be dispatched soon. Tracking number (AWB) will appear here once packed.</div>
+                <?php endif; ?>
+            </div>
+        </div>
+
         <!-- Order Status Timeline -->
         <?php if (isset($order_history) && !empty($order_history)): ?>
         <div class="s26-checkout-card mb-4">

@@ -431,6 +431,10 @@
                                                     <i class="fas fa-images"></i>
                                                     <span>Storefront Banners</span>
                                                 </a>
+                                                <a href="<?= base_url('admincontrol/shiprocket_setting') ?>" class="mobile-nav-subitem">
+                                                    <i class="fas fa-shipping-fast"></i>
+                                                    <span>Shiprocket Settings</span>
+                                                </a>
                                                 <?php endif; ?>
                                                 <?php if(can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>
                                                 <a href="<?= base_url('admincontrol/saas_setting') ?>" class="mobile-nav-subitem">
@@ -752,6 +756,9 @@
                                 </a>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/store_banners') ?>">
                                     <i class="fas fa-images"></i> Storefront Banners
+                                </a>
+                                <a class="dropdown-item" href="<?= base_url('admincontrol/shiprocket_setting') ?>">
+                                    <i class="fas fa-shipping-fast"></i> Shiprocket Settings
                                 </a>
                                 <?php endif; ?>
 

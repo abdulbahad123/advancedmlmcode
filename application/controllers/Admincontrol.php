@@ -9106,6 +9106,80 @@ class Admincontrol extends MY_Controller {
 				}
 
 
+				public function shiprocket_setting(){
+					$userdetails = $this->userdetails();
+					if(empty($userdetails)){ redirect($this->admin_domain_url); }
+					$this->load->library('Shiprocket_lib');
+					$this->shiprocket_lib->ensureColumns($this->db);
+
+					if($this->input->post('shiprocket')){
+						$post = $this->input->post('shiprocket', true);
+						$this->Setting_model->save('shiprocket', $post);
+						$this->session->set_flashdata('success', 'Shiprocket settings saved successfully.');
+						redirect('admincontrol/shiprocket_setting');
+						return;
+					}
+
+					$data['shiprocket'] = $this->Product_model->getSettings('shiprocket');
+					$data['title'] = 'Shiprocket Settings';
+					$this->view($data, 'setting/shiprocket_setting');
+				}
+
+				public function shiprocket_ship($order_id = null){
+					$userdetails = $this->userdetails();
+					if(empty($userdetails)){ redirect($this->admin_domain_url); }
+					$order_id = (int)$order_id;
+					$this->load->model('Order_model');
+					$this->load->library('Shiprocket_lib');
+
+					$order = $this->Order_model->getOrder($order_id);
+					if(empty($order['id'])){
+						$this->session->set_flashdata('error', 'Order not found.');
+						redirect('admincontrol/listorders');
+						return;
+					}
+
+					$products = $this->Order_model->getProducts($order_id);
+					$totals   = $this->Order_model->getTotals($products, $order);
+					$shipping = $this->Order_model->getShippingDetails($order['user_id']);
+					$post     = $this->input->post(null, true);
+					$overrides = [
+						'pickup_location' => $post['pickup_location'] ?? null,
+						'weight'          => $post['weight'] ?? null,
+					];
+
+					$res = $this->shiprocket_lib->createAndShip($order, $products, $totals, $shipping, $overrides);
+					if($res['ok']){
+						$this->session->set_flashdata('success', 'Shipped via Shiprocket! Order ID: ' . $res['order_id'] . ($res['awb'] ? ' | AWB: ' . $res['awb'] : ''));
+					} else {
+						$this->session->set_flashdata('error', $res['error']);
+					}
+					redirect('admincontrol/vieworder/' . $order_id);
+				}
+
+				public function shiprocket_sync($order_id = null){
+					$userdetails = $this->userdetails();
+					if(empty($userdetails)){ redirect($this->admin_domain_url); }
+					$order_id = (int)$order_id;
+					$this->load->model('Order_model');
+					$this->load->library('Shiprocket_lib');
+
+					$order = $this->Order_model->getOrder($order_id);
+					if(empty($order['id'])){
+						$this->session->set_flashdata('error', 'Order not found.');
+						redirect('admincontrol/listorders');
+						return;
+					}
+
+					$res = $this->shiprocket_lib->syncTracking($order);
+					if($res['ok']){
+						$this->session->set_flashdata('success', 'Shiprocket tracking synced: ' . $res['status']);
+					} else {
+						$this->session->set_flashdata('error', $res['error']);
+					}
+					redirect('admincontrol/vieworder/' . $order_id);
+				}
+
 				public function vieworder($order_id = null){
 					$this->db->db_debug = FALSE;
 					try {
@@ -9310,6 +9384,7 @@ class Admincontrol extends MY_Controller {
 								}
 
 								$config['upload_path'] = "assets/user_upload/";
+								$config['allowed_types'] = 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG|ICO|ico|pdf|docx|doc|ppt|xls|txt';
 								$config['allowed_types'] = 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp|ICO|ico|pdf|docx|doc|ppt|xls|txt';
 								$config['max_size']      = 2048;
 
@@ -13319,6 +13394,7 @@ class Admincontrol extends MY_Controller {
 
 							'upload_path' => 'assets/images/product/upload/',
 
+							'allowed_types' => 'png|gif|jpeg|jpg|PNG|GIF|JPEG|JPG',
 							'allowed_types' => 'png|gif|jpeg|jpg|webp|png|gif|jpeg|jpg|webp',
 
 							'file_name'  => random_string('alnum', 32),

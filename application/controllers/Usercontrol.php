@@ -3861,6 +3861,60 @@ public function change_currency($currency_code = null){
 		}
 	}
 
+	public function shiprocket_ship($order_id = null){
+		$userdetails = $this->userdetails();
+		if(empty($userdetails)){ redirect('/login'); }
+		$order_id = (int)$order_id;
+		$this->load->library('Shiprocket_lib');
+
+		$order    = $this->Order_model->getOrder($order_id);
+		$products = $this->Order_model->getProducts($order_id, ['vendor_or_refer_id' => $userdetails['id']]);
+		if(empty($order['id']) || empty($products)){
+			$this->session->set_flashdata('error', 'Order not found or permission denied.');
+			redirect('usercontrol/store_orders');
+			return;
+		}
+
+		$totals   = $this->Order_model->getTotals($products, $order);
+		$shipping = $this->Order_model->getShippingDetails($order['user_id']);
+		$post     = $this->input->post(null, true);
+		$overrides = [
+			'pickup_location' => $post['pickup_location'] ?? null,
+			'weight'          => $post['weight'] ?? null,
+		];
+
+		$res = $this->shiprocket_lib->createAndShip($order, $products, $totals, $shipping, $overrides);
+		if($res['ok']){
+			$this->session->set_flashdata('success', 'Shipped via Shiprocket! Order ID: ' . $res['order_id'] . ($res['awb'] ? ' | AWB: ' . $res['awb'] : ''));
+		} else {
+			$this->session->set_flashdata('error', $res['error']);
+		}
+		redirect('usercontrol/vieworder/' . $order_id);
+	}
+
+	public function shiprocket_sync($order_id = null){
+		$userdetails = $this->userdetails();
+		if(empty($userdetails)){ redirect('/login'); }
+		$order_id = (int)$order_id;
+		$this->load->library('Shiprocket_lib');
+
+		$order    = $this->Order_model->getOrder($order_id);
+		$products = $this->Order_model->getProducts($order_id, ['vendor_or_refer_id' => $userdetails['id']]);
+		if(empty($order['id']) || empty($products)){
+			$this->session->set_flashdata('error', 'Order not found or permission denied.');
+			redirect('usercontrol/store_orders');
+			return;
+		}
+
+		$res = $this->shiprocket_lib->syncTracking($order);
+		if($res['ok']){
+			$this->session->set_flashdata('success', 'Shiprocket tracking synced: ' . $res['status']);
+		} else {
+			$this->session->set_flashdata('error', $res['error']);
+		}
+		redirect('usercontrol/vieworder/' . $order_id);
+	}
+
 	public function all_transaction(){
 		$userdetails = $this->userdetails();
 		if(empty($userdetails)) redirect('/login');

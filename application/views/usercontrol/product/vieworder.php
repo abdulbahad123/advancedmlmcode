@@ -248,5 +248,11 @@
                 </div>
             </div>
         </div>
+        <div class="mt-4">
+            <?php
+            $sr_base_route = 'usercontrol';
+            include APPPATH . 'views/partials/shiprocket_order_card.php';
+            ?>
+        </div>
     </div>
 </div>

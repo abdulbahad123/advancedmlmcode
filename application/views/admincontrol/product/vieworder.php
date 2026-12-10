@@ -512,6 +512,11 @@
 <!-- Order Status Management -->
 <div class="row mb-4">
     <div class="col-12">
+        <?php
+        $sr_base_route = 'admincontrol';
+        include APPPATH . 'views/partials/shiprocket_order_card.php';
+        ?>
+
         <div class="card shadow-sm border-0">
             <div class="card-header bg-dark text-white py-3">
                 <div class="d-flex align-items-center">

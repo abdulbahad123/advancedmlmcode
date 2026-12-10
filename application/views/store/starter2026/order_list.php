@@ -106,6 +106,11 @@ include(APPPATH.'views/store/starter2026/_account_header.php');
                 </div>
                 <div class="s26-orders-col s26-orders-col--status">
                     <span class="s26-status-badge <?= $statusClass ?>"><?= $statusText ?></span>
+                    <?php if (!empty($product['shiprocket_status'])): ?>
+                        <div class="small text-muted mt-1" style="font-size:11px;"><i class="fas fa-truck me-1"></i><?= htmlspecialchars($product['shiprocket_status']) ?></div>
+                    <?php elseif (!empty($product['shiprocket_awb'])): ?>
+                        <div class="small text-muted mt-1" style="font-size:11px;">AWB: <?= htmlspecialchars($product['shiprocket_awb']) ?></div>
+                    <?php endif; ?>
                 </div>
                 <div class="s26-orders-col s26-orders-col--payment">
                     <?= str_replace("_", " ", $product['payment_method']) ?>

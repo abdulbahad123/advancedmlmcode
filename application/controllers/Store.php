@@ -3078,6 +3078,55 @@ public function ajax_login(){
 		}
 	}
 
+	public function shiprocket_webhook(){
+		$raw = file_get_contents('php://input');
+		$payload = json_decode($raw, true);
+		if (!is_array($payload)) {
+			http_response_code(200);
+			echo json_encode(['ok' => true]);
+			return;
+		}
+
+		$this->load->library('Shiprocket_lib');
+		$this->shiprocket_lib->ensureColumns($this->db);
+
+		$awb     = trim($payload['awb'] ?? '');
+		$srOrdId = trim($payload['order_id'] ?? '');
+		$status  = trim($payload['current_status'] ?? ($payload['shipment_status'] ?? ''));
+
+		$order = null;
+		if ($awb !== '') {
+			$order = $this->db->where('shiprocket_awb', $awb)->get('order')->row_array();
+		}
+		if (!$order && $srOrdId !== '') {
+			$localId = (int)str_replace('NY-', '', $srOrdId);
+			if ($localId > 0) {
+				$order = $this->db->where('id', $localId)->get('order')->row_array();
+			}
+		}
+
+		if ($order && $status !== '') {
+			$update = ['shiprocket_status' => $status];
+			$histStatus = 7;
+			if (stripos($status, 'DELIVERED') !== false) {
+				$update['status'] = 1;
+				$histStatus = 1;
+			} elseif (stripos($status, 'CANCEL') !== false || stripos($status, 'RTO') !== false) {
+				$histStatus = 5;
+			}
+			$this->db->where('id', (int)$order['id'])->update('order', $update);
+			$this->db->insert('orders_history', [
+				'order_id'        => (int)$order['id'],
+				'order_status_id' => $histStatus,
+				'comment'         => 'Shiprocket Update: ' . $status . ($awb ? ' (AWB: ' . $awb . ')' : ''),
+				'date_added'      => date('Y-m-d H:i:s'),
+			]);
+		}
+
+		header('Content-Type: application/json');
+		echo json_encode(['ok' => true]);
+	}
+
 	public function vieworder($order_id){
 		$user =  $this->Cart->is_logged(); 
 		if(empty($user)){ 
