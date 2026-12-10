@@ -113,11 +113,11 @@ class Shiprocket_lib {
         if (!$auth['ok']) return $auth;
         $token = $auth['token'];
 
-        $pickup  = trim($overrides['pickup_location'] ?? ($settings['pickup_location'] ?? 'Primary'));
-        $weight  = (float)($overrides['weight'] ?? ($settings['default_weight'] ?? 0.5));
-        $length  = (float)($overrides['length'] ?? ($settings['default_length'] ?? 15));
-        $breadth = (float)($overrides['breadth'] ?? ($settings['default_breadth'] ?? 15));
-        $height  = (float)($overrides['height'] ?? ($settings['default_height'] ?? 10));
+        $pickup  = !empty($overrides['pickup_location']) ? trim($overrides['pickup_location']) : (!empty($settings['pickup_location']) ? trim($settings['pickup_location']) : 'Home');
+        $weight  = !empty($overrides['weight']) ? (float)$overrides['weight'] : (float)($settings['default_weight'] ?? 0.5);
+        $length  = !empty($overrides['length']) ? (float)$overrides['length'] : (float)($settings['default_length'] ?? 15);
+        $breadth = !empty($overrides['breadth']) ? (float)$overrides['breadth'] : (float)($settings['default_breadth'] ?? 15);
+        $height  = !empty($overrides['height']) ? (float)$overrides['height'] : (float)($settings['default_height'] ?? 10);
         if ($weight <= 0) $weight = 0.5;
         if ($length <= 0) $length = 15;
         if ($breadth <= 0) $breadth = 15;
@@ -212,6 +212,10 @@ class Shiprocket_lib {
         $d = $createRes['data'];
         $srOrderId    = (string)($d['order_id'] ?? '');
         $srShipmentId = (string)($d['shipment_id'] ?? '');
+        if ($srOrderId === '') {
+            $errDetail = $d['message'] ?? (is_array($d) ? json_encode($d) : 'Missing order_id from Shiprocket');
+            return ['ok' => false, 'error' => 'Shiprocket rejected order: ' . $errDetail];
+        }
         $awb          = '';
         $courier      = '';
         $labelUrl     = '';
