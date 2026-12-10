@@ -139,16 +139,40 @@ class Shiprocket_lib {
         }
 
         $customerName = trim(($order['firstname'] ?? '') . ' ' . ($order['lastname'] ?? ''));
+        if ($customerName === '') $customerName = trim($shipping['firstname'] ?? 'Customer');
         if ($customerName === '') $customerName = 'Customer';
-        $address = trim($order['address'] ?? ($shipping['address'] ?? 'Address'));
-        $city    = trim($order['city'] ?? ($shipping['city'] ?? 'Chennai'));
-        $state   = trim($order['state_name'] ?? ($shipping['state'] ?? 'Tamil Nadu'));
-        $pincode = preg_replace('/\D+/', '', trim($order['zip_code'] ?? ($shipping['zip_code'] ?? '600001')));
-        if (strlen($pincode) < 6) $pincode = '600001';
-        $phone   = preg_replace('/\D+/', '', trim($order['phone'] ?? ($shipping['phone'] ?? '9999999999')));
-        if (strlen($phone) < 10) $phone = '9999999999';
-        $phone   = substr($phone, -10);
-        $emailTo = trim($order['email'] ?? 'customer@nooryak.com');
+
+        $pickFirst = function($candidates, $default = '') {
+            foreach ($candidates as $c) {
+                if (is_string($c) || is_numeric($c)) {
+                    $v = trim((string)$c);
+                    if ($v !== '') return $v;
+                }
+            }
+            return $default;
+        };
+
+        $address = $pickFirst([$order['address'] ?? '', $shipping['address'] ?? ''], 'Address');
+        $city    = $pickFirst([$order['city'] ?? '', $shipping['city'] ?? ''], 'Chennai');
+        $state   = $pickFirst([$order['state_name'] ?? '', $shipping['state'] ?? ''], 'Tamil Nadu');
+        $rawPin  = $pickFirst([$order['zip_code'] ?? '', $shipping['zip_code'] ?? ''], '600001');
+        $pincode = preg_replace('/\D+/', '', $rawPin);
+        if (strlen($pincode) !== 6) $pincode = '600001';
+
+        $rawPhone = $pickFirst([
+            $order['phone'] ?? '',
+            $shipping['phone'] ?? '',
+            $order['uc_phone'] ?? '',
+            $order['telephone'] ?? '',
+        ], '9876543210');
+        $phone = preg_replace('/\D+/', '', $rawPhone);
+        if (strlen($phone) > 10) {
+            $phone = substr($phone, -10);
+        }
+        if (strlen($phone) < 10 || $phone === '9999999999') {
+            $phone = '9876543210';
+        }
+        $emailTo = $pickFirst([$order['email'] ?? '', $shipping['email'] ?? ''], 'customer@nooryak.com');
 
         $pmLower = strtolower($order['payment_method'] ?? '');
         $payMode = (strpos($pmLower, 'cod') !== false || strpos($pmLower, 'cash') !== false) ? 'COD' : 'Prepaid';
