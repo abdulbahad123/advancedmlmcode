@@ -94,6 +94,10 @@ class Shiprocket_lib {
         $db = $this->CI->db;
         $this->ensureColumns($db);
 
+        $order    = is_object($order) ? get_object_vars($order) : (is_array($order) ? $order : []);
+        $shipping = is_object($shipping) ? get_object_vars($shipping) : (is_array($shipping) ? $shipping : []);
+        if (!is_array($products)) $products = [];
+
         $settings = $this->getSettings();
         if (empty($settings['enabled']) || (int)$settings['enabled'] !== 1) {
             return ['ok' => false, 'error' => 'Shiprocket is disabled. Enable it in Admin → Settings → Shiprocket Settings.'];
