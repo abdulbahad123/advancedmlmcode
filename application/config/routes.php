@@ -123,6 +123,7 @@ $route['store/api/v1/pages/track_order'] = 'store_api/page_track_order';
 $route['store/api/v1/pages/my_courses'] = 'store_api/page_my_courses';
 $route['store/api/v1/pages/lms_play'] = 'store_api/page_lms_play';
 
+$route['store/shipping_webhook'] = "store/shipping_webhook";
 $route['store/(:any)'] = "store/index/$1";
 $route['store/(:any)/(:any)'] = "store/index/$2/$1";
 /*Store - cart mode*/
