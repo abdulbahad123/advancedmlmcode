@@ -4080,7 +4080,7 @@ $lang['products_sold'] = 'Products sold';
 
 $lang['from_sales'] = 'From sales';
 
-$lang['affiliate_dashboard'] = 'Affiliate Dashboard';
+$lang['affiliate_dashboard'] = 'User Dashboard';
 
 $lang['vendor_dashboard'] = 'Vendor Dashboard';
 

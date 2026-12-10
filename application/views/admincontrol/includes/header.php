@@ -245,10 +245,6 @@
                     <!-- Left Side - Dynamic Page Title -->
                     <div class="topbar-left">
                         <a href="<?= base_url('admincontrol/dashboard') ?>" class="text-decoration-none d-flex align-items-center gap-3">
-                            <img src="<?= base_url('assets/images/nooryak_networkloog.png') ?>"
-                                 alt="<?= htmlspecialchars($SiteSetting['name'] ?? 'Nooryak Network') ?>"
-                                 style="height:46px;width:auto;object-fit:contain;">
-                            <span class="d-none d-md-inline-block" style="width:1px;height:20px;background:rgba(255,255,255,0.2);"></span>
                             <h4 class="mb-0 d-none d-md-block text-white">
                                 <?php 
                                 // Show dynamic page title from breadcrumb config, or fallback

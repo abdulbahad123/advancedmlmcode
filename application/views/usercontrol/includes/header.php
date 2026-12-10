@@ -660,7 +660,6 @@
             <nav class="navbar navbar-expand-lg shadow-sm bg-primary">
                 <div class="container-fluid px-3">
                     <a href="<?= base_url('usercontrol/dashboard') ?>" class="navbar-brand d-flex align-items-center text-white">
-                        <img src="<?= base_url('assets/images/nooryak_networkloog.png') ?>" alt="Nooryak Network" class="me-3" style="height:46px;width:auto;object-fit:contain;">
                         <span class="fw-bold d-none d-md-inline"><?= $loginUser['is_vendor'] == 1 ? __('user.vendor_dashboard') : __('user.affiliate_dashboard') ?></span>
                     </a>
 
