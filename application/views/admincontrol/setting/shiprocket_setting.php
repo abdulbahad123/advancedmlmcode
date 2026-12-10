@@ -7,7 +7,7 @@ $default_weight  = $shiprocket['default_weight'] ?? '0.5';
 $default_length  = $shiprocket['default_length'] ?? '15';
 $default_breadth = $shiprocket['default_breadth'] ?? '15';
 $default_height  = $shiprocket['default_height'] ?? '10';
-$webhook_url     = base_url('store/shiprocket_webhook');
+$webhook_url     = base_url('store/shipping_webhook');
 ?>
 
 <div class="container-fluid py-3">
