@@ -233,17 +233,513 @@ $review_list = $review_list ?? [];
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
 }
 .s26-product-info .product-title {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 10px;
+    color: #1e293b;
+    margin-bottom: 8px;
+    line-height: 1.25;
+}
+.s26-pdp-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.s26-pdp-rating-row .s26-star-single {
+    color: #f59e0b;
+    font-size: 15px;
+}
+.s26-pdp-rating-row .s26-rating-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+.s26-stock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+.s26-stock-pill--in {
+    background: #d1fae5;
+    color: #065f46;
+}
+.s26-stock-pill--low {
+    background: #fef3c7;
+    color: #92400e;
+}
+.s26-stock-pill--out {
+    background: #fee2e2;
+    color: #991b1b;
 }
 .s26-price-box {
-    background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
-    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 6px 0 12px;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+.s26-price-box .current-price {
+    font-size: 26px;
+    font-weight: 800;
+    color: #2563eb;
+    line-height: 1.1;
+}
+.s26-price-box .original-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: #64748b;
+    text-decoration: line-through;
+}
+.s26-pdp-short-desc {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.55;
+    margin-bottom: 12px;
+}
+.s26-sku-line {
+    font-size: 13.5px;
+    color: #334155;
+    margin-bottom: 14px;
+}
+.s26-sku-line strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+.s26-variation-group .s26-variation-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+}
+.s26-variation-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.s26-variation-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.s26-variation-chip:hover {
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+.s26-variation-chip.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+/* Single Row Action Bar */
+.product-action-single-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 16px 0 14px;
+}
+.product-action-single-row .s26-quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    height: 42px;
+    background: #fff;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.product-action-single-row .s26-quantity-selector button {
+    width: 34px;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.product-action-single-row .s26-quantity-selector button:hover {
+    background: #f8fafc;
+}
+.product-action-single-row .s26-quantity-selector input {
+    width: 36px;
+    height: 100%;
+    border: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    outline: none;
+    background: transparent;
+}
+.btn-add-to-cart-single {
+    height: 42px;
+    padding: 0 22px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+.btn-add-to-cart-single:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+.btn-wishlist-square {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+.btn-wishlist-square:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+.btn-wishlist-square.w-listed {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #ef4444;
+}
+/* High-Conversion BUY NOW Card */
+.product-buy-now-wrapper {
+    margin: 14px 0 18px;
+}
+.product-buy-now-card {
+    background: linear-gradient(135deg, #15552f 0%, #0e3d21 100%);
     border-radius: 14px;
-    padding: 16px 20px;
-    margin: 16px 0;
+    padding: 10px 16px 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(14, 61, 33, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #ffffff;
+}
+.product-buy-now-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(14, 61, 33, 0.3);
+}
+.product-buy-now-card .buy-now-shipping-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.product-buy-now-card .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #26e36d;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(38, 227, 109, 0.7);
+    animation: s26PulseGreen 1.8s infinite;
+}
+@keyframes s26PulseGreen {
+    0% { box-shadow: 0 0 0 0 rgba(38, 227, 109, 0.7); }
+    70% { box-shadow: 0 0 0 7px rgba(38, 227, 109, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(38, 227, 109, 0); }
+}
+.product-buy-now-card .buy-now-main-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+.product-buy-now-card .buy-now-left-col {
+    display: flex;
+    align-items: center;
+}
+.product-buy-now-card .buy-now-heading-text {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.product-buy-now-card .buy-now-arrow-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+.product-buy-now-card .buy-now-payment-capsule {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 30px;
+    padding: 3px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+.product-buy-now-card .pay-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+.product-buy-now-card .pay-logo-badge.gpay {
+    width: 22px;
+    height: 22px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+.product-buy-now-card .pay-logo-badge.phonepe {
+    background: #5f259f;
+    color: #ffffff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+.product-buy-now-card .pay-logo-badge.paytm {
+    background: #00b9f5;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 800;
+}
+.product-buy-now-card .buy-now-price-col {
+    display: flex;
+    align-items: center;
+}
+.product-buy-now-card .buy-now-v-divider {
+    width: 1px;
+    height: 34px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+.product-buy-now-card .buy-now-old-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: line-through;
+    margin-right: 6px;
+    white-space: nowrap;
+}
+.product-buy-now-card .buy-now-current-price {
+    font-size: 24px;
+    font-weight: 900;
+    color: #26e36d !important;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+.product-buy-now-card .buy-now-save-tag {
+    background: rgba(0, 0, 0, 0.42);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 3px;
+    white-space: nowrap;
+}
+.buy-now-trust-footer {
+    font-size: 12px;
+    color: #166534;
+    font-weight: 600;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+/* Horizontal Ticket Coupons */
+.product-coupons-wrapper {
+    width: 100%;
+    margin-top: 14px;
+    margin-bottom: 12px;
+}
+.coupons-scroll-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+.coupon-ticket-item {
+    flex: 0 0 auto;
+    min-width: 280px;
+    max-width: 315px;
+    background: #ffffff;
+    border: 1px solid #ede8e1;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 12px 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.coupon-ticket-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+.coupon-ticket-item .ticket-info-box {
+    flex: 1 1 auto;
+    padding-right: 6px;
+}
+.coupon-ticket-item .ticket-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    border-radius: 20px;
+    padding: 2px 6px 2px 4px;
+    margin-bottom: 6px;
+}
+.coupon-ticket-item .ticket-badge-pill span {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: #ffffff;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+.coupon-ticket-item .ticket-title-text {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 3px;
+    line-height: 1.25;
+}
+.coupon-ticket-item .ticket-desc-text {
+    font-size: 11px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.35;
+}
+.coupon-ticket-item .ticket-perforation {
+    width: 1px;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 10px;
+    min-height: 66px;
+}
+.coupon-ticket-item .ticket-perforation .dashed-stitch {
+    width: 1px;
+    height: 100%;
+    border-left: 1.5px dashed #cbd5e1;
+}
+.coupon-ticket-item .ticket-perforation .notch {
+    width: 14px;
+    height: 14px;
+    background-color: #faf7f2;
+    border-radius: 50%;
+    position: absolute;
+    left: -7px;
+    z-index: 2;
+    border: 1px solid #ede8e1;
+}
+.coupon-ticket-item .ticket-perforation .top-cut { top: -18px; }
+.coupon-ticket-item .ticket-perforation .bottom-cut { bottom: -18px; }
+.coupon-ticket-item .ticket-action-box {
+    flex: 0 0 auto;
+    text-align: center;
+    padding-left: 4px;
+    cursor: pointer;
+}
+.coupon-ticket-item .tap-copy-hint {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.coupon-ticket-item .coupon-code-pill {
+    border: 1.5px dashed #f97316;
+    background: #fff7ed;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #ea580c;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+}
+.coupon-ticket-item .coupon-code-pill:hover {
+    background: #ffedd5;
+    border-style: solid;
+}
+@media (max-width: 575px) {
+    .product-buy-now-card { padding: 7px 10px 8px; border-radius: 12px; }
+    .product-buy-now-card .buy-now-shipping-tag { font-size: 9.5px; }
+    .product-buy-now-card .buy-now-heading-text { font-size: 14px; }
+    .product-buy-now-card .buy-now-arrow-btn { width: 20px; height: 20px; font-size: 9px; margin-left: 4px; }
+    .product-buy-now-card .buy-now-payment-capsule { padding: 2px 6px; gap: 3px; margin-left: 5px; }
+    .product-buy-now-card .pay-logo-badge.gpay,
+    .product-buy-now-card .pay-logo-badge.phonepe { width: 17px; height: 17px; font-size: 9px; }
+    .product-buy-now-card .pay-logo-badge.paytm { font-size: 8px; padding: 1px 4px; }
+    .product-buy-now-card .buy-now-v-divider { height: 26px; margin-right: 6px; }
+    .product-buy-now-card .buy-now-old-price { font-size: 10.5px; }
+    .product-buy-now-card .buy-now-current-price { font-size: 17px; }
+    .product-buy-now-card .buy-now-save-tag { font-size: 8.5px; padding: 1px 5px; }
+    .buy-now-trust-footer { font-size: 11px; }
 }
 .s26-btn-addcart,
 .btn-cart-add {
@@ -267,8 +763,7 @@ $review_list = $review_list ?? [];
     .s26-gallery-thumbs { padding: 12px; }
     .s26-product-info { padding: 18px 16px; border-radius: 14px; }
     .s26-product-info .product-title { font-size: 20px; }
-    .s26-add-to-cart { flex-wrap: wrap; gap: 10px; }
-    .s26-add-to-cart .s26-btn-primary { width: 100%; }
+    .product-action-single-row.s26-add-to-cart { flex-wrap: nowrap !important; gap: 8px; }
     .s26-trust-strip { flex-wrap: wrap; gap: 10px; }
 }
 </style>
@@ -334,71 +829,41 @@ $review_list = $review_list ?? [];
                  RIGHT COLUMN — Product Info
                  ──────────────────────────────────────────────────── -->
             <div class="col-lg-6">
-                <div class="s26-product-info">
+                <div class="s26-product-info product-single-details" id="product-category"
+                     data-product_id="<?= $product['product_id'] ?>"
+                     data-category_id="<?= !empty($categories) ? $categories[0]['id'] ?? '' : '' ?>">
 
                     <!-- Product Name -->
                     <h1 class="product-title"><?= htmlspecialchars($product['product_name'] ?? '') ?></h1>
 
-                    <!-- Rating + Reviews Count -->
-                    <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
-                        <div class="s26-stars">
-                            <?php for ($i = 1; $i <= 5; $i++): ?>
-                                <i class="<?= $i <= $ratingAvgRounded ? 'fas' : 'far' ?> fa-star"></i>
-                            <?php endfor; ?>
-                        </div>
-                        <a href="#s26-reviews-tab" class="s26-pdp-review-link" style="font-size:13px;font-weight:600;color:var(--s26-text-muted)">
-                            <?= $numberOfRatings ?> <?= __('store.customer_reviews') ?>
+                    <!-- Single Row: ★ Rating + (X Reviews) + Green In Stock Badge -->
+                    <div class="s26-pdp-rating-row">
+                        <i class="fas fa-star s26-star-single"></i>
+                        <a href="#s26-reviews-tab" class="s26-pdp-review-link s26-rating-text">
+                            <?= number_format((float)$ratingAvg, 1) ?> (<?= (int)$numberOfRatings ?> <?= $numberOfRatings == 1 ? 'Review' : 'Reviews' ?>)
                         </a>
 
-                        <?php if (!empty($product['product_sku'])): ?>
-                        <span style="font-size:12px;color:var(--s26-text-muted)">
-                            <span style="opacity:.4">|</span>
-                            <?= __('store.sku') ?>: <?= $product['product_sku'] ?>
-                        </span>
-                        <?php endif; ?>
-                    </div>
-
-                    <!-- Seller & Category Meta -->
-                    <div class="s26-pdp-meta d-flex flex-wrap gap-2 mb-4" style="font-size:13px;color:var(--s26-text-muted);">
-                        <?php if (!empty($product['product_created_by_name'])): ?>
-                        <span>
-                            <i class="fas fa-user" style="font-size:11px;opacity:.5"></i>
-                            <a href="<?= base_url('store/productionstore/' . base64_encode($product['product_created_by'])) ?>" style="color:var(--s26-text-muted)">
-                                <?= htmlspecialchars($product['product_created_by_name']) ?>
-                            </a>
-                        </span>
-                        <span style="opacity:.3">|</span>
-                        <?php endif; ?>
-
-                        <?php if (isset($user) && !empty($user['username'])): ?>
-                        <span><?= __('store.promoted_by') ?>:
-                            <?php if (!empty($user['store_slug'])): ?>
-                                <a href="<?= base_url('store/' . $user['store_slug']) ?>" style="color:var(--s26-text-muted)"><?= $user['username'] ?></a>
+                        <?php if ($in_stock): ?>
+                            <?php if ((int) $product['product_quantity'] > 0 && (int) $product['product_quantity'] <= 10): ?>
+                            <span class="s26-stock-pill s26-stock-pill--low">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Only <?= (int)$product['product_quantity'] ?> left
+                            </span>
                             <?php else: ?>
-                                <?= $user['username'] ?>
+                            <span class="s26-stock-pill s26-stock-pill--in">
+                                <i class="fas fa-check"></i>
+                                <?= __('store.in_stock') ?? 'In Stock' ?>
+                            </span>
                             <?php endif; ?>
+                        <?php else: ?>
+                        <span class="s26-stock-pill s26-stock-pill--out">
+                            <i class="fas fa-times"></i>
+                            <?= __('store.out_of_stock') ?>
                         </span>
-                        <span style="opacity:.3">|</span>
                         <?php endif; ?>
-
-                        <span id="product-category"
-                              data-product_id="<?= $product['product_id'] ?>"
-                              data-category_id="<?= !empty($categories) ? $categories[0]['id'] ?? '' : '' ?>">
-                            <?= __('store.category') ?>:
-                            <?php
-                            $categotyAvailble = false;
-                            if (!empty($categories)) {
-                                foreach ($categories as $cat) {
-                                    $categotyAvailble = true;
-                                    echo '<a href="' . base_url('store/category/' . $cat['slug']) . '" style="color:var(--s26-primary)">' . htmlspecialchars($cat['name']) . '</a> ';
-                                }
-                            }
-                            if (!$categotyAvailble) echo __('store.not_available');
-                            ?>
-                        </span>
                     </div>
 
-                    <!-- Price Box -->
+                    <!-- Large Accent Price + Strikethrough MRP -->
                     <div class="s26-price-box">
                         <span class="current-price sale-price product-price" data-price="<?= $product['product_price'] ?>">
                             <?= (!empty($product['product_price'])) ? c_format($product['product_price']) : '' ?>
@@ -407,45 +872,28 @@ $review_list = $review_list ?? [];
                         <span class="original-price regular-price" data-price="<?= $product['product_msrp'] ?>">
                             <?= c_format($product['product_msrp']) ?>
                         </span>
-                        <span class="discount-pct">-<?= $discount_pct ?>%</span>
                         <?php endif; ?>
                     </div>
-
-                    <!-- Stock Status Badge -->
-                    <?php if ($in_stock): ?>
-                        <?php if ((int) $product['product_quantity'] > 0 && (int) $product['product_quantity'] <= 10): ?>
-                        <div class="s26-stock-badge s26-stock-badge--low mb-3">
-                            <i class="fas fa-exclamation-circle"></i>
-                            <?= __('store.only') ?? 'Only' ?> <?= $product['product_quantity'] ?> <?= __('store.left_in_stock') ?? 'left in stock' ?>
-                        </div>
-                        <?php else: ?>
-                        <div class="s26-stock-badge s26-stock-badge--in mb-3">
-                            <i class="fas fa-check-circle"></i>
-                            <?= __('store.in_stock') ?? 'In Stock' ?>
-                            <?php if ((int) $product['product_quantity'] > 0): ?>
-                                (<?= $product['product_quantity'] ?>)
-                            <?php endif; ?>
-                        </div>
-                        <?php endif; ?>
-                    <?php else: ?>
-                    <div class="s26-stock-badge s26-stock-badge--out mb-3">
-                        <i class="fas fa-times-circle"></i>
-                        <?= __('store.out_of_stock') ?>
-                    </div>
-                    <?php endif; ?>
 
                     <!-- Short Description -->
                     <?php if (!empty($product['product_short_description'])): ?>
-                    <div class="s26-pdp-short-desc mb-4">
+                    <div class="s26-pdp-short-desc">
                         <?= $product['product_short_description'] ?>
                     </div>
                     <?php endif; ?>
 
-                    <!-- ── Variations ─────────────────────────────── -->
+                    <!-- SKU Line -->
+                    <?php if (!empty($product['product_sku'])): ?>
+                    <div class="s26-sku-line">
+                        <strong>SKU :</strong> <?= htmlspecialchars($product['product_sku']) ?>
+                    </div>
+                    <?php endif; ?>
+
+                    <!-- Variations -->
                     <?php if (!empty($variations)):
                         foreach ($variations as $key => $value): ?>
                     <div class="s26-variation-group mb-3 variation-row <?= ($key != 'colors') ? 'ft-variation-row' : 'ft-color-row' ?>">
-                        <label class="s26-variation-label"><?= ucwords(strtolower($key)) ?></label>
+                        <label class="s26-variation-label">Select <?= ucwords(strtolower($key)) ?>:</label>
                         <div class="s26-variation-options variations">
                             <?php for ($i = 0; $i < sizeOf($value); $i++):
                                 $this_price = isset($value[$i]->price) ? $value[$i]->price : 0;
@@ -476,55 +924,154 @@ $review_list = $review_list ?? [];
                     <?php endforeach;
                     endif; ?>
 
-
-                    <!-- ── Quantity + Add to Cart ─────────────────── -->
-                    <div class="s26-add-to-cart">
-                        <!-- Quantity Selector -->
+                    <!-- Single-Row Action Bar: [- 1 +] + Add To Cart + Wishlist Heart -->
+                    <div class="product-action-single-row s26-add-to-cart">
                         <div class="s26-quantity-selector" id="field1">
                             <button type="button" id="sub" class="sub" <?= $is_digital ? 'disabled' : '' ?>>
-                                <i class="fas fa-minus" style="font-size:12px"></i>
+                                <i class="fas fa-minus" style="font-size:11px"></i>
                             </button>
                             <input type="text" id="product-quantity" min="1" name="quantity" value="1" <?= $is_digital ? 'disabled' : '' ?>>
                             <button type="button" id="add" class="add" <?= $is_digital ? 'disabled' : '' ?>>
-                                <i class="fas fa-plus" style="font-size:12px"></i>
+                                <i class="fas fa-plus" style="font-size:11px"></i>
                             </button>
                         </div>
 
-                        <!-- Add to Cart / Start Course / Out of Stock -->
                         <?php if (isset($order_id) && $order_id && $is_digital): ?>
                             <?php $urls = base_url('store/vieworderdetails/' . $order_id . '?referance=' . $product['product_id']); ?>
-                            <button class="s26-btn-primary flex-fill justify-content-center" onclick="location.href='<?= $urls ?>'">
+                            <button class="btn-add-to-cart-single" onclick="location.href='<?= $urls ?>'">
                                 <i class="fas fa-play-circle"></i>
-                                <?= __('store.start_course') ?>
+                                <span><?= __('store.start_course') ?></span>
                             </button>
                         <?php elseif ($in_stock): ?>
-                            <button class="s26-btn-primary flex-fill justify-content-center btn-cart"
+                            <button type="button" class="btn-add-to-cart-single btn-cart"
                                     data-product_id="<?= $product['product_id'] ?>"
                                     data-product_name="<?= htmlspecialchars($product['product_name'] ?? 'Product') ?>">
-                                <i class="fas fa-shopping-bag"></i>
-                                <?= __('store.add_to_cart') ?>
+                                <i class="fas fa-cart-plus"></i>
+                                <span>Add To Cart</span>
                             </button>
                         <?php else: ?>
-                            <button class="s26-btn-primary flex-fill justify-content-center" disabled style="opacity:.5;cursor:not-allowed">
+                            <button type="button" class="btn-add-to-cart-single" disabled style="opacity:.5;cursor:not-allowed">
                                 <i class="fas fa-ban"></i>
-                                <?= __('store.out_of_stock') ?>
+                                <span><?= __('store.out_of_stock') ?></span>
                             </button>
                         <?php endif; ?>
-                    </div>
 
-                    <!-- Wishlist + Share Row -->
-                    <div class="d-flex align-items-center gap-3 mb-4 mt-2">
-                        <button type="button" id="btn-add-to-wishlist" class="s26-action-btn <?= $is_wishlisted_class ?? '' ?>">
-                            <i class="fa fa-heart"></i>
-                            <span><?= __('store.wishlist') ?? 'Wishlist' ?></span>
-                        </button>
-                        <button type="button" class="s26-action-btn" data-social-share data-share-url="<?= $actual_link ?>">
-                            <i class="fas fa-share-alt"></i>
-                            <span><?= __('store.share') ?? 'Share' ?></span>
+                        <button type="button" id="btn-add-to-wishlist" class="btn-wishlist-square <?= $is_wishlisted_class ?? '' ?>" title="<?= __('store.wishlist') ?? 'Wishlist' ?>">
+                            <i class="far fa-heart"></i>
                         </button>
                     </div>
 
-                    <!-- Coupon Code -->
+                    <?php if ($in_stock && !(isset($order_id) && $order_id && $is_digital)): ?>
+                    <?php
+                        $buyNowCurrent = (float)($product['product_price'] ?? 0);
+                        $buyNowOld     = $has_msrp ? (float)($product['product_msrp'] ?? 0) : 0;
+                        $buyNowSavings = ($buyNowOld > $buyNowCurrent) ? ($buyNowOld - $buyNowCurrent) : 0;
+                    ?>
+                    <!-- High-Conversion Dark Green BUY NOW Banner -->
+                    <div class="product-buy-now-wrapper">
+                        <div class="product-buy-now-card" onclick="buyNowProductDetails()" role="button" tabindex="0" title="Click to Buy Now">
+                            <div class="buy-now-shipping-tag">
+                                <span class="pulse-dot"></span>
+                                <i class="fas fa-bolt text-warning"></i>
+                                <span>EXTRA FAST SHIPPING ON PREPAID ORDERS</span>
+                            </div>
+
+                            <div class="buy-now-main-row">
+                                <div class="buy-now-left-col">
+                                    <span class="buy-now-heading-text">BUY NOW</span>
+                                    <span class="buy-now-arrow-btn"><i class="fas fa-arrow-right"></i></span>
+
+                                    <div class="buy-now-payment-capsule">
+                                        <span class="pay-logo-badge gpay" title="Google Pay">
+                                            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3h3.88c2.27-2.09 3.66-5.17 3.66-9.09z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.1C3.27 21.43 7.35 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.32c-.25-.72-.38-1.49-.38-2.32s.13-1.6.38-2.32V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.1z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.27 2.57 1.25 6.58l4.03 3.1c.95-2.83 3.6-4.93 6.72-4.93z"/></svg>
+                                        </span>
+                                        <span class="pay-logo-badge phonepe" title="PhonePe">पे</span>
+                                        <span class="pay-logo-badge paytm" title="Paytm">Paytm</span>
+                                    </div>
+                                </div>
+
+                                <div class="buy-now-price-col">
+                                    <div class="buy-now-v-divider"></div>
+                                    <div class="text-end">
+                                        <div class="d-flex align-items-baseline justify-content-end gap-1">
+                                            <?php if ($buyNowOld > $buyNowCurrent): ?>
+                                            <span id="buy_now_old_price" class="buy-now-old-price regular-price-sync">
+                                                <?= c_format($buyNowOld) ?>
+                                            </span>
+                                            <?php endif; ?>
+                                            <span id="buy_now_current_price" class="buy-now-current-price sale-price-sync">
+                                                <?= c_format($buyNowCurrent) ?>
+                                            </span>
+                                        </div>
+                                        <?php if ($buyNowSavings > 0): ?>
+                                        <div id="buy_now_save_tag" class="buy-now-save-tag">
+                                            Save <?= c_format($buyNowSavings) ?>
+                                        </div>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="buy-now-trust-footer">
+                            <i class="fas fa-check-circle text-success"></i>
+                            <span>86% of customers choose Pay Online for faster, hassle-free delivery</span>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+
+                    <!-- Horizontal Coupon Offer Cards Strip -->
+                    <?php
+                        $activeCoupons = [];
+                        try {
+                            $CI =& get_instance();
+                            $today = date('Y-m-d');
+                            $activeCoupons = $CI->db->query(
+                                "SELECT * FROM `coupon` WHERE status = '1' AND (date_start = '0000-00-00' OR date_start <= ?) AND (date_end = '0000-00-00' OR date_end >= ?) ORDER BY coupon_id DESC LIMIT 6",
+                                [$today, $today]
+                            )->result_array();
+                        } catch (\Throwable $e) {
+                            $activeCoupons = [];
+                        }
+                        if (empty($activeCoupons)) {
+                            $activeCoupons = [
+                                ['code' => 'NEW100', 'name' => 'Flat ₹100 OFF', 'badge' => 'SPECIAL Offer 🎁', 'desc' => 'For All Prepaid Orders'],
+                                ['code' => 'SAVE10', 'name' => '10% Instant OFF', 'badge' => 'EXCLUSIVE Offer 🎁', 'desc' => 'On Orders Above ₹499']
+                            ];
+                        }
+                    ?>
+                    <div class="product-coupons-wrapper">
+                        <div class="coupons-scroll-track">
+                            <?php foreach ($activeCoupons as $cp):
+                                $cpCode  = $cp['code'] ?? '';
+                                $cpName  = !empty($cp['name']) ? $cp['name'] : (($cp['type'] ?? '') === 'P' ? (($cp['discount'] ?? 0) . '% OFF') : ('Flat ' . c_format($cp['discount'] ?? 0) . ' OFF'));
+                                $cpBadge = !empty($cp['badge']) ? $cp['badge'] : 'SPECIAL Offer 🎁';
+                                $cpDesc  = !empty($cp['desc']) ? $cp['desc'] : 'For All Prepaid Orders';
+                            ?>
+                            <div class="coupon-ticket-item">
+                                <div class="ticket-info-box">
+                                    <div class="ticket-badge-pill"><span><?= htmlspecialchars($cpBadge) ?></span></div>
+                                    <h4 class="ticket-title-text"><?= htmlspecialchars($cpName) ?></h4>
+                                    <p class="ticket-desc-text"><?= htmlspecialchars($cpDesc) ?></p>
+                                </div>
+                                <div class="ticket-perforation">
+                                    <span class="notch top-cut"></span>
+                                    <span class="dashed-stitch"></span>
+                                    <span class="notch bottom-cut"></span>
+                                </div>
+                                <div class="ticket-action-box" onclick="copyAndApplyCoupon('<?= htmlspecialchars($cpCode, ENT_QUOTES) ?>', this)" title="Click to copy &amp; apply">
+                                    <span class="tap-copy-hint">TAP TO COPY</span>
+                                    <div class="coupon-code-pill">
+                                        <span class="coupon-code-val"><?= htmlspecialchars($cpCode) ?></span>
+                                        <i class="far fa-copy copy-ico"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Code Manual Input (hidden or compact for apply) -->
                     <div class="s26-coupon-row">
                         <div class="s26-coupon-input-group">
                             <i class="fas fa-ticket-alt" style="color:var(--s26-text-muted);font-size:14px"></i>
@@ -1038,6 +1585,84 @@ function display_price_changes() {
             var obj = jQuery.parseJSON(response);
             $('.sale-price').text(obj.value1);
             $('.regular-price').text(obj.value2);
+            $('.sale-price-sync').text(obj.value1);
+            $('.regular-price-sync').text(obj.value2);
+        }
+    });
+}
+
+function copyAndApplyCoupon(code, elem) {
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code);
+    } else {
+        var ta = document.createElement('textarea');
+        ta.value = code;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+    }
+    var $hint = $(elem).find('.tap-copy-hint');
+    var origText = $hint.text();
+    $hint.text('COPIED!');
+    setTimeout(function() { $hint.text(origText); }, 1800);
+    $('.s26-coupon-input-group .coupon-code').val(code);
+    $('.btn-apply-coupon').trigger('click');
+}
+
+function buyNowProductDetails() {
+    var quantity = ($('input#product-quantity').length) ? $('input#product-quantity').val() : 1;
+    var product_id = '<?= $product['product_id'] ?>';
+    var variationNotSelected = [];
+    var variationSelected = {};
+
+    if ($('.variation-row .variations').length != 0) {
+        $('.variation-row .variations').each(function() {
+            var type = $(this).find('span:first-child').data('variation-type');
+            var optionSpan = $(this).find('.active');
+            if (optionSpan.length) {
+                variationSelected['price'] = optionSpan.data('variation-price');
+                if (type == 'colors') {
+                    variationSelected[type] = optionSpan.data('variation-code') + '-' + optionSpan.data('variation-name');
+                } else {
+                    variationSelected[type] = optionSpan.data('variation-option');
+                }
+            } else {
+                variationNotSelected.push(type);
+            }
+        });
+    }
+
+    if (variationNotSelected.length) {
+        var warningMessage = '<?= __('store.please_select') ?>' + ' ' + variationNotSelected.join(', ');
+        if (typeof setTooltip === 'function') {
+            setTooltip(warningMessage + ' <?= __('store.before_add_to_cart') ?>');
+        } else {
+            alert(warningMessage);
+        }
+        return;
+    }
+
+    $.ajax({
+        url: '<?= isset($add_tocart_url) ? $add_tocart_url : base_url("store/add_to_cart") ?>',
+        type: 'POST',
+        dataType: 'json',
+        data: {
+            quantity: quantity,
+            product_id: product_id,
+            variation: variationSelected
+        },
+        success: function(json) {
+            if (json && json['location']) {
+                window.location.href = '<?= base_url('store/checkout') ?>';
+            } else if (json && json['error']) {
+                alert(json['error']);
+            }
+        },
+        error: function() {
+            window.location.href = '<?= base_url('store/checkout') ?>';
         }
     });
 }
