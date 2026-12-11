@@ -763,7 +763,34 @@ $review_list = $review_list ?? [];
     .s26-gallery-thumbs { padding: 12px; }
     .s26-product-info { padding: 18px 16px; border-radius: 14px; }
     .s26-product-info .product-title { font-size: 20px; }
-    .product-action-single-row.s26-add-to-cart { flex-wrap: nowrap !important; gap: 8px; }
+    .product-action-single-row.s26-add-to-cart {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    .product-action-single-row.s26-add-to-cart .s26-quantity-selector {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+    .product-action-single-row.s26-add-to-cart .s26-quantity-selector button { width: 28px !important; }
+    .product-action-single-row.s26-add-to-cart .s26-quantity-selector input { width: 28px !important; }
+    .product-action-single-row.s26-add-to-cart .btn-add-to-cart-single {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+        padding: 0 12px !important;
+        font-size: 13px !important;
+    }
+    .product-action-single-row.s26-add-to-cart .btn-wishlist-square {
+        flex: 0 0 42px !important;
+        width: 42px !important;
+        margin: 0 !important;
+    }
     .s26-trust-strip { flex-wrap: wrap; gap: 10px; }
 }
 </style>
