@@ -130,6 +130,50 @@
 								</div>
 							</div>
 
+							<!-- Repurchase & Shopping Wallet Settings -->
+							<div class="col-12">
+								<div class="card border-0 bg-light">
+									<div class="card-header bg-transparent border-0 pb-0">
+										<h6 class="mb-0 text-primary">
+											<i class="fas fa-shopping-bag me-2"></i>Repurchase &amp; Shopping Wallet Settings
+										</h6>
+									</div>
+									<div class="card-body">
+										<div class="row g-3">
+											<div class="col-md-4">
+												<label class="form-label fw-semibold">Repurchase Status</label>
+												<select class="form-select" name="repurchase[repurchase_status]">
+													<option value="1" <?= (int)($repurchase['repurchase_status'] ?? 1) === 1 ? 'selected' : '' ?>>Enabled</option>
+													<option value="0" <?= (int)($repurchase['repurchase_status'] ?? 1) === 0 ? 'selected' : '' ?>>Disabled</option>
+												</select>
+											</div>
+											<div class="col-md-4">
+												<label class="form-label fw-semibold">Repurchase Wallet Split (%)</label>
+												<input name="repurchase[repurchase_split_percent]" value="<?= htmlspecialchars((string)($repurchase['repurchase_split_percent'] ?? '10')) ?>" class="form-control" type="number" min="0" max="50" step="0.01">
+												<div class="form-text">Portion of repurchase bonus credited to Shopping Wallet.</div>
+											</div>
+											<div class="col-md-4">
+												<label class="form-label fw-semibold">Self-Repurchase Cashback (%)</label>
+												<input name="repurchase[repurchase_cashback_percent]" value="<?= htmlspecialchars((string)($repurchase['repurchase_cashback_percent'] ?? '5')) ?>" class="form-control" type="number" min="0" max="50" step="0.01">
+												<div class="form-text">Cashback credited to buyer's Repurchase Wallet.</div>
+											</div>
+											<div class="col-md-4">
+												<label class="form-label fw-semibold">Level 1 Sponsor Bonus (%)</label>
+												<input name="repurchase[repurchase_level_1]" value="<?= htmlspecialchars((string)($repurchase['repurchase_level_1'] ?? '5')) ?>" class="form-control" type="number" min="0" max="50" step="0.01">
+											</div>
+											<div class="col-md-4">
+												<label class="form-label fw-semibold">Level 2 Sponsor Bonus (%)</label>
+												<input name="repurchase[repurchase_level_2]" value="<?= htmlspecialchars((string)($repurchase['repurchase_level_2'] ?? '3')) ?>" class="form-control" type="number" min="0" max="50" step="0.01">
+											</div>
+											<div class="col-md-4">
+												<label class="form-label fw-semibold">Level 3 Sponsor Bonus (%)</label>
+												<input name="repurchase[repurchase_level_3]" value="<?= htmlspecialchars((string)($repurchase['repurchase_level_3'] ?? '2')) ?>" class="form-control" type="number" min="0" max="50" step="0.01">
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
 							<!-- Action Buttons -->
 							<div class="col-12">
 								<div class="d-flex justify-content-end gap-2">

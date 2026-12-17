@@ -12100,7 +12100,7 @@ class Admincontrol extends MY_Controller {
 				public function wallet_setting(){
 					$userdetails = $this->userdetails();
 					if(empty($userdetails)){redirect($this->admin_domain_url);}
-					$commonSetting = array('referlevel', 'site');
+					$commonSetting = array('referlevel', 'site', 'repurchase');
 					$post = $this->input->post(null,true);
 					if(!empty($post))
 					{

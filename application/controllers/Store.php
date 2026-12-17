@@ -2056,6 +2056,9 @@ public function ajax_login(){
 		$defaultPaymntGateway = [];
 		foreach($allPaymentGateways as $key => $filename){
 			$paymentGateway = basename($filename,".php");
+			if ($paymentGateway === 'repurchase_wallet') {
+				continue;
+			}
 
 			$result = $this->Product_model->getSettings('payment_gateway_store_'.$paymentGateway,'status');
 			$install = $this->Product_model->getSettings('payment_gateway_'.$paymentGateway,'is_install');
@@ -2078,6 +2081,18 @@ public function ajax_login(){
 				}
 			}
 		}
+		$loggedUser = $this->Cart->is_logged();
+		$repurchaseSettings = $this->Product_model->getSettings('repurchase');
+		if (!empty($loggedUser) && (int)($repurchaseSettings['repurchase_status'] ?? 0) === 1) {
+			$uRow = $this->db->select('repurchase_balance')->where('id', (int)$loggedUser['id'])->get('users')->row_array();
+			$repBal = (float)($uRow['repurchase_balance'] ?? 0);
+			$activePaymentGateways['repurchase_wallet'] = [
+				'title' => 'Pay via Repurchase Wallet (' . c_format($repBal) . ')',
+				'icon'  => resolve_payment_gateway_icon_path('assets/payment_gateway/cod.png'),
+				'name'  => 'repurchase_wallet',
+			];
+		}
+
 		$data['payment_gateways'] = array_merge($defaultPaymntGateway,$activePaymentGateways);
 
 		$this->session->set_userdata('payment_gateways',$data['payment_gateways']);
