@@ -147,6 +147,8 @@ class Order_model extends MY_Model{
             $this->load->model('Milestone_model');
             $this->Milestone_model->evaluatePurchaseMilestonesForOrder((int)$order_id);
 
+            $this->processRepurchaseForOrder((int)$order_id);
+
             
 
             $order_info = $this->getOrder($order_id, 'store');
@@ -2161,5 +2163,126 @@ public function orderdelete($order_id, $transaction){
             $row['progress_percent']   = ($total > 0) ? round((max($completed, $started) / $total) * 100) : 0;
         }
         return $results;
+    }
+
+    /**
+     * Evaluate and credit Repurchase Cashback & Multi-Level Repurchase Commissions
+     * when a repeat order is marked Completed (status = 1).
+     */
+    public function processRepurchaseForOrder(int $order_id): void
+    {
+        $rows = $this->db->get_where('setting', ['setting_type' => 'repurchase'])->result_array();
+        $cfg  = [];
+        foreach ($rows as $r) {
+            $cfg[$r['setting_key']] = $r['setting_value'];
+        }
+
+        if (empty($cfg['repurchase_status']) || (int) $cfg['repurchase_status'] !== 1) {
+            return;
+        }
+
+        $order = $this->db->get_where('order', ['id' => $order_id])->row_array();
+        if (!$order || (int) ($order['user_id'] ?? 0) <= 1 || (float) ($order['total'] ?? 0) <= 0) {
+            return;
+        }
+
+        // Prevent duplicate repurchase payouts for the same order
+        $already = $this->db->where('reference_id_2', $order_id)
+            ->where_in('type', ['repurchase_cashback', 'repurchase_level_commission'])
+            ->count_all_results('wallet');
+        if ($already > 0) {
+            return;
+        }
+
+        $buyer = $this->db->get_where('users', ['id' => (int) $order['user_id']])->row_array();
+        if (!$buyer) {
+            return;
+        }
+
+        $hasPriorOrder = $this->db->where('user_id', (int) $buyer['id'])
+            ->where('id !=', $order_id)
+            ->where('status', 1)
+            ->count_all_results('order') > 0;
+
+        if ((int) ($buyer['plan_id'] ?? -1) <= 0 && !$hasPriorOrder) {
+            return;
+        }
+
+        $orderTotal = (float) $order['total'];
+        $now        = date('Y-m-d H:i:s');
+
+        // 1. Self-Repurchase Cashback into Repurchase Wallet
+        $cashbackPct = (float) ($cfg['repurchase_cashback_percent'] ?? 0);
+        if ($cashbackPct > 0) {
+            $cashback = round(($orderTotal * $cashbackPct) / 100, 2);
+            if ($cashback > 0) {
+                $this->db->set('repurchase_balance', 'repurchase_balance + ' . $cashback, false)
+                    ->where('id', (int) $buyer['id'])
+                    ->update('users');
+
+                $this->db->insert('wallet', [
+                    'user_id'        => (int) $buyer['id'],
+                    'from_user_id'   => (int) $buyer['id'],
+                    'amount'         => $cashback,
+                    'comment'        => 'Self-repurchase cashback (' . $cashbackPct . '%) on Order #' . $order_id,
+                    'type'           => 'repurchase_cashback',
+                    'status'         => 1,
+                    'reference_id'   => $order_id,
+                    'reference_id_2' => $order_id,
+                    'comm_from'      => 'store',
+                    'created_at'     => $now,
+                ]);
+            }
+        }
+
+        // 2. Multi-Level Sponsor Repurchase Commissions (Levels 1-3)
+        $splitPct = max(0.0, min(90.0, (float) ($cfg['repurchase_split_percent'] ?? 0)));
+        $levels   = [
+            1 => (float) ($cfg['repurchase_level_1'] ?? 0),
+            2 => (float) ($cfg['repurchase_level_2'] ?? 0),
+            3 => (float) ($cfg['repurchase_level_3'] ?? 0),
+        ];
+
+        $current = $buyer;
+        foreach ($levels as $lvl => $pct) {
+            $sponsorId = (int) ($current['refid'] ?? 0);
+            if ($sponsorId <= 1) {
+                break;
+            }
+            $sponsor = $this->db->get_where('users', ['id' => $sponsorId])->row_array();
+            if (!$sponsor) {
+                break;
+            }
+
+            if ($pct > 0) {
+                $bonus = round(($orderTotal * $pct) / 100, 2);
+                if ($bonus > 0) {
+                    $repShare  = $splitPct > 0 ? round(($bonus * $splitPct) / 100, 2) : 0;
+                    $mainShare = round($bonus - $repShare, 2);
+
+                    if ($repShare > 0) {
+                        $this->db->set('repurchase_balance', 'repurchase_balance + ' . $repShare, false)
+                            ->where('id', $sponsorId)
+                            ->update('users');
+                    }
+
+                    if ($mainShare > 0) {
+                        $this->db->insert('wallet', [
+                            'user_id'        => $sponsorId,
+                            'from_user_id'   => (int) $buyer['id'],
+                            'amount'         => $mainShare,
+                            'comment'        => 'Level ' . $lvl . ' repurchase bonus (' . $pct . '%) from ' . $buyer['username'] . ' (Order #' . $order_id . ')',
+                            'type'           => 'repurchase_level_commission',
+                            'status'         => 1,
+                            'reference_id'   => $order_id,
+                            'reference_id_2' => $order_id,
+                            'comm_from'      => 'store',
+                            'created_at'     => $now,
+                        ]);
+                    }
+                }
+            }
+            $current = $sponsor;
+        }
     }
 }
