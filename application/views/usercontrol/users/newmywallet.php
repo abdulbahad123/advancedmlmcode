@@ -5,7 +5,7 @@
 <div class="container-fluid py-2">
 
 <!-- ====== Stat Cards Row ====== -->
-<?php $isVendor = ($userdetails['is_vendor'] == 1); $statCol = $isVendor ? 'col-xl-3 col-md-6' : 'col-xl-4 col-md-4'; ?>
+<?php $isVendor = ($userdetails['is_vendor'] == 1); $statCol = $isVendor ? 'col-xl col-md-6' : 'col-xl-3 col-md-6'; ?>
 <div class="row g-2 mb-3">
     <div class="<?= $statCol ?>">
         <div class="card border-0 rounded-3 h-100 text-white wallet-grad wallet-grad--balance">
@@ -22,6 +22,18 @@
                     <small class="opacity-75"><?= __('user.paid_balance') ?>:</small>
                     <strong class="fs-6"><?= c_format($user_totals['wallet_accept_amount']); ?></strong>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="<?= $statCol ?>">
+        <div class="card border-0 rounded-3 h-100 text-white wallet-grad" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                    <small class="text-uppercase fw-bold opacity-75 wallet-grad-label">Repurchase Wallet</small>
+                    <i class="bi bi-bag-check fs-4 opacity-50"></i>
+                </div>
+                <h4 class="fw-bold mb-0"><?= c_format((float)($userdetails['repurchase_balance'] ?? 0)) ?></h4>
+                <small class="opacity-75">Shopping &amp; Cashback Balance</small>
             </div>
         </div>
     </div>
