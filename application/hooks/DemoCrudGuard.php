@@ -41,10 +41,32 @@ class DemoCrudGuard {
             'usercontrol/listproduct_ajax',
             'admincontrol/dashboard',
             'admincontrol/userslist',
+            'admincontrol/listorders',
+            'admincontrol/listproduct',
+            'admincontrol/listclients',
+            'admincontrol/wallet',
+            'admincontrol/all_transaction',
+            'admincontrol/incomereport',
+            'admincontrol/report',
+            'admincontrol/analytics',
+            'admincontrol/get_',
+            'usercontrol/get_',
+            'usercontrol/dashboard',
+            'usercontrol/store_orders',
+            'usercontrol/store_logs',
+            'usercontrol/mywallet',
         ];
 
-        foreach ($allowedPatterns as $pat) {
-            if (strpos($uri, $pat) !== false) {
+        $postAction = strtolower((string)($_POST['action'] ?? ''));
+        $isDestructivePostAction = in_array($postAction, ['process_approval', 'delete', 'remove', 'update', 'create', 'save'], true);
+
+        if (!$isDestructivePostAction) {
+            foreach ($allowedPatterns as $pat) {
+                if (strpos($uri, $pat) !== false) {
+                    return;
+                }
+            }
+            if ($method === 'POST' && preg_match('#/(list|get_|fetch|search|filter|datatable|chart|analytics|stats|load_|preview)#i', '/' . $uri)) {
                 return;
             }
         }
