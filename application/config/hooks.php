@@ -36,3 +36,10 @@ $hook['post_controller_constructor'][] = array(
     'filename' => 'DemoMode.php',
     'filepath' => 'hooks'
 );
+
+$hook['post_controller_constructor'][] = array(
+    'class'    => 'DemoCrudGuard',
+    'function' => 'restrictCrud',
+    'filename' => 'DemoCrudGuard.php',
+    'filepath' => 'hooks'
+);
