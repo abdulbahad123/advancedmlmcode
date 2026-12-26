@@ -59,7 +59,7 @@ class DemoCrudGuard {
             || (!empty($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false);
 
         if ($isAjax) {
-            header('HTTP/1.1 403 Forbidden');
+            header('HTTP/1.1 200 OK');
             header('Content-Type: application/json');
             echo json_encode([
                 'status'          => 'error',
@@ -134,9 +134,9 @@ class DemoCrudGuard {
     t=setTimeout(function(){toast.style.display='none';modal.style.display='flex';},3200);
   };
   var of=window.fetch;
-  if(of){window.fetch=function(){return of.apply(this,arguments).then(function(r){if(r&&r.status===403){r.clone().json().then(function(d){if(d&&d.demo_restricted)window.showDemoRestrictionPopups();}).catch(function(){});}return r;});};}
+  if(of){window.fetch=function(){return of.apply(this,arguments).then(function(r){if(r&&(r.status===403||r.status===200)){r.clone().json().then(function(d){if(d&&d.demo_restricted)window.showDemoRestrictionPopups();}).catch(function(){});}return r;});};}
   var os=XMLHttpRequest.prototype.send;
-  XMLHttpRequest.prototype.send=function(){this.addEventListener('load',function(){if(this.status===403){try{var d=JSON.parse(this.responseText||'{}');if(d&&d.demo_restricted)window.showDemoRestrictionPopups();}catch(e){}}});return os.apply(this,arguments);};
+  XMLHttpRequest.prototype.send=function(){this.addEventListener('load',function(){if(this.status===403||this.status===200){try{var d=JSON.parse(this.responseText||'{}');if(d&&d.demo_restricted)window.showDemoRestrictionPopups();}catch(e){}}});return os.apply(this,arguments);};
   {$flashJs}
 })();
 </script>
