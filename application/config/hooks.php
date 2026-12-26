@@ -15,7 +15,7 @@ require_once FCPATH."application/config/database.php";
 */
 
 
-$hook['post_controller_constructor'] = array(
+$hook['post_controller_constructor'][] = array(
     'class'    => 'Affiliate_Hook',
     'function' => 'sync_aff_session',
     'filename' => 'Affiliate_Hook.php',
